@@ -1,6 +1,6 @@
 # OpenCode
 
-Tambahkan ke `opencode.json` (global `~/.config/opencode/opencode.json` atau proyek):
+Add to `opencode.json` (global `~/.config/opencode/opencode.json` or project):
 
 ```json
 {
@@ -17,14 +17,14 @@ Tambahkan ke `opencode.json` (global `~/.config/opencode/opencode.json` atau pro
 }
 ```
 
-Cek koneksi:
+Check the connection:
 
 ```bash
 opencode mcp list
 ```
 
-Pada OpenCode V2, tool diberi nama `<server>_<tool>`, misalnya `awesome-vbox_status`. Secara default server masuk **Code Mode**, jadi tool dipanggil lewat `tools.awesome_vbox.status(...)`. Tambahkan `"codemode": false` pada entri server jika ingin tool langsung terlihat sebagai deklarasi native.
+In OpenCode V2, tools are named `<server>_<tool>`, e.g. `awesome-vbox_status`. By default the server enters **Code Mode**, so tools are invoked via `tools.awesome_vbox.status(...)`. Add `"codemode": false` to the server entry if you want the tools exposed directly as native declarations.
 
-Untuk server lama yang sudah bermasalah dengan handshake revisi baru, tambahkan `"protocol": "legacy"`. Untuk server ini, `"protocol": "auto"` (default) sudah cukup.
+For older servers that have trouble with the new revision's handshake, add `"protocol": "legacy"`. For this server, `"protocol": "auto"` (the default) is sufficient.
 
-Catatan: Windows path di JSON boleh memakai `/` atau `\\`. Jangan memakai `\` tunggal.
+Note: Windows paths in JSON may use `/` or `\\`. Do not use a single `\`.

@@ -1,26 +1,26 @@
 name: Report breakage
-description: Laporkan server yang mati, renamed, atau tidak lagi kompatibel.
+description: Report a server that is dead, renamed, or no longer compatible.
 title: "broken: <repo>"
 labels: ["breakage"]
 body:
   - type: input
     id: repo
     attributes:
-      label: Repo / entri yang bermasalah
-      placeholder: owner/repo atau docs/clients/xxx.md
+      label: Repo or affected entry
+      placeholder: owner/repo or docs/clients/xxx.md
     validations:
       required: true
   - type: dropdown
     id: kind
     attributes:
-      label: Jenis masalah
+      label: Type of issue
       options:
         - 404 / renamed
-        - Tidak bisa install
-        - Handshake MCP gagal
-        - Tool berubah / hilang
-        - Konfigurasi client usang
-        - Lainnya
+        - Installation fails
+        - MCP handshake fails
+        - Tools changed or missing
+        - Outdated client configuration
+        - Other
     validations:
       required: true
   - type: input
@@ -33,6 +33,6 @@ body:
   - type: textarea
     id: reproduction
     attributes:
-      label: Langkah & error
+      label: Steps and error
     validations:
       required: true

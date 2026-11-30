@@ -1,16 +1,16 @@
 name: Correct blindspot
-description: Koreksi atau tambahkan blindspot sebuah server.
+description: Correct or add a blind spot for a server.
 title: "blindspot: <repo>"
 labels: ["blindspot"]
 body:
   - type: dropdown
     id: action
     attributes:
-      label: Jenis perubahan
+      label: Type of change
       options:
-        - Tambah blindspot baru
-        - Koreksi blindspot yang salah
-        - Hapus blindspot yang sudah diperbaiki
+        - Add a new blind spot
+        - Correct an inaccurate blind spot
+        - Remove a blind spot that has been fixed
     validations:
       required: true
   - type: input
@@ -23,7 +23,7 @@ body:
   - type: textarea
     id: detail
     attributes:
-      label: Detail & bukti
-      description: Sertakan URL commit, issue, release, atau log yang mendukung perubahan.
+      label: Details and evidence
+      description: Include URLs for commits, issues, releases, or logs that support the change.
     validations:
       required: true

@@ -1,32 +1,32 @@
-# Profil developer → pilihan default
+# Developer profiles → default choices
 
-Pemetaan ini membantu memilih berdasarkan **kebiasaan kerja**, bukan sekadar jumlah star. Selalu cek [`matrix.md`](matrix.md) dan [`blindspots.md`](blindspots.md) sebelum memutuskan.
+This mapping helps you choose based on **work habits**, not just star counts. Always check [`matrix.md`](matrix.md) and [`blindspots.md`](blindspots.md) before deciding.
 
-| Profil developer | Default | Alternatif | Kenapa | Kapan jangan dipakai |
+| Developer profile | Default | Alternative | Why | When not to use |
 |---|---|---|---|---|
-| **Pragmatis Windows, ingin langsung jalan** | [`chryaner/mcp-virtualbox`](https://github.com/chryaner/mcp-virtualbox) | [`Rishaad-AWN/mcp-virtualbox`](https://github.com/Rishaad-AWN/mcp-virtualbox) | Paling teruji, ada e2e CI dan bukti host Windows 11 + VBox 7.2. | Shared folder guest Windows masih bermasalah; butuh USB tablet untuk mouse presisi. |
-| **Ingin tool paling banyak & kontrol serial** | [`Rishaad-AWN/mcp-virtualbox`](https://github.com/Rishaad-AWN/mcp-virtualbox) | `mb85/mcp-virtualbox` | 54 tools, serial console, GUI macro, `VBOX_READONLY`, preset client paling lengkap. | Repo sangat baru; beban schema besar untuk client tanpa lazy tool loading. |
-| **Security-first / lab forensik** | [`danielharderpi-png/mcp-virtualbox`](https://github.com/danielharderpi-png/mcp-virtualbox) | `bryanjbelanger/desktop-hypervisor-mcp` | Annotasi MCP, redaksi kredensial, rate limit, PCAP/memory dump, validasi flag injection. | Tidak ada global read-only switch; ada bias provisioning Kali. |
-| **Hemat token / suka registry** | [`bryanjbelanger/desktop-hypervisor-mcp`](https://github.com/bryanjbelanger/desktop-hypervisor-mcp) | `chryaner/mcp-virtualbox` | 9 tools, capability-based, ada di MCP Registry, `.mcpb`. | Tidak ada interaksi GUI screenshot→klik→ketik. |
-| **Satu server untuk banyak hypervisor** | [`sandraschi/virtualization-mcp`](https://github.com/sandraschi/virtualization-mcp) | `bryanjbelanger/desktop-hypervisor-mcp` | VirtualBox + Hyper-V + VMware + Proxmox + libvirt + Docker + noVNC + webapp. | Python 3.12/FastMCP berat; bus factor 2; bukan vision loop. |
-| **Developer Vagrant** | [`usemanusai/Virtualbox-mcp-server`](https://github.com/usemanusai/Virtualbox-mcp-server) | — | 38 tools, observabilitas dan sinkronisasi file, memang dibuat untuk Vagrant. | Wajib Vagrant 2.3+; stale; lisensi tidak jelas. |
-| **Linux low-level, suka Main API** | [`fajaryoedha/vbox-mcp`](https://github.com/fajaryoedha/vbox-mcp) | — | `vboxapi` langsung, scancode bekerja di boot screen, screenshot bisa crop/zoom. | XPCOM/Linux-oriented; pin `mcp` 1.x karena protokol baru memecah handshake. |
-| **Semua-dalam-satu Windows (VM + browser)** | [`nonoskygt/TCLLM`](https://github.com/nonoskygt/TCLLM) | — | REST + MCP + panel web + Playwright proxy + watchdog + auto-config agent. | Windows-only, docs Spanyol, scheduled task + API key + profil browser persisten. |
-| **Hanya butuh inventory VM** | [`carterlasalle/system_information_mcp`](https://github.com/carterlasalle/system_information_mcp) | mini-MCP repo ini | Ringan dan read-only. | Tidak bisa start/stop/screenshot VM. |
+| **Windows pragmatist, want something that just works** | [`chryaner/mcp-virtualbox`](https://github.com/chryaner/mcp-virtualbox) | [`Rishaad-AWN/mcp-virtualbox`](https://github.com/Rishaad-AWN/mcp-virtualbox) | Best tested, with e2e CI and evidence on Windows 11 + VBox 7.2 hosts. | Windows guest shared folders still problematic; needs a USB tablet for precise mouse input. |
+| **Want the most tools & serial control** | [`Rishaad-AWN/mcp-virtualbox`](https://github.com/Rishaad-AWN/mcp-virtualbox) | `mb85/mcp-virtualbox` | 54 tools, serial console, GUI macros, `VBOX_READONLY`, the most complete client presets. | Very new repo; large schema burden for clients without lazy tool loading. |
+| **Security-first / forensics lab** | [`danielharderpi-png/mcp-virtualbox`](https://github.com/danielharderpi-png/mcp-virtualbox) | `bryanjbelanger/desktop-hypervisor-mcp` | MCP annotations, credential redaction, rate limiting, PCAP/memory dumps, injection flag validation. | No global read-only switch; biased toward Kali provisioning. |
+| **Token-efficient / registry-friendly** | [`bryanjbelanger/desktop-hypervisor-mcp`](https://github.com/bryanjbelanger/desktop-hypervisor-mcp) | `chryaner/mcp-virtualbox` | 9 tools, capability-based, listed in the MCP Registry, `.mcpb`. | No screenshot→click→type GUI interaction. |
+| **One server for multiple hypervisors** | [`sandraschi/virtualization-mcp`](https://github.com/sandraschi/virtualization-mcp) | `bryanjbelanger/desktop-hypervisor-mcp` | VirtualBox + Hyper-V + VMware + Proxmox + libvirt + Docker + noVNC + webapp. | Heavy Python 3.12/FastMCP; bus factor 2; not a vision loop. |
+| **Vagrant developer** | [`usemanusai/Virtualbox-mcp-server`](https://github.com/usemanusai/Virtualbox-mcp-server) | — | 38 tools, observability and file sync, built specifically for Vagrant. | Requires Vagrant 2.3+; stale; unclear license. |
+| **Low-level Linux, prefer the Main API** | [`fajaryoedha/vbox-mcp`](https://github.com/fajaryoedha/vbox-mcp) | — | Direct `vboxapi`, scancodes work at the boot screen, screenshots can be cropped/zoomed. | XPCOM/Linux-oriented; pins `mcp` 1.x because the new protocol breaks the handshake. |
+| **All-in-one Windows (VM + browser)** | [`nonoskygt/TCLLM`](https://github.com/nonoskygt/TCLLM) | — | REST + MCP + web panel + Playwright proxy + watchdog + agent auto-config. | Windows-only, Spanish docs, scheduled task + API key + persistent browser profile. |
+| **Only need VM inventory** | [`carterlasalle/system_information_mcp`](https://github.com/carterlasalle/system_information_mcp) | this repo's mini-MCP | Lightweight and read-only. | Cannot start/stop/screenshot VMs. |
 
-## Hubungan dengan lapisan host
+## Relationship to the host layer
 
-Server-server di atas mengontrol **guest VM**. Jika agent Anda juga perlu mengklik desktop Windows host, membuka aplikasi, atau membaca UI tree, itu adalah lapisan terpisah (misalnya Windows-MCP). Kombinasi yang umum:
+The servers above control **guest VMs**. If your agent also needs to click the Windows host desktop, open applications, or read the UI tree, that is a separate layer (e.g. Windows-MCP). A common combination:
 
 ```text
 Windows-MCP (host Windows)  +  chryaner/Rishaad (guest VM)
 ```
 
-Jangan mengganti salah satu dengan yang lain; keduanya menjawab pertanyaan berbeda.
+Do not substitute one for the other; they answer different questions.
 
-## Cara berkontribusi sesuai profil Anda
+## How to contribute based on your profile
 
-- Anda pakai host Windows 11 + VBox 7.2.x? Tambahkan hasil smoke test ke issue `Report breakage` atau PR koreksi blindspot.
-- Anda pakai Linux/XPCOM? Uji `fajaryoedha/vbox-mcp` dengan protokol MCP terbaru dan laporkan hasilnya.
-- Anda peduli keamanan? Bantu buat threat model untuk `vboxwebsrv` anonim dan redaksi kredensial.
-- Anda pakai Vagrant? Jaga entri `usemanusai` tetap akurat atau ajukan status archived bila memang sudah tidak aktif.
+- Using a Windows 11 host + VBox 7.2.x? Add your smoke test results to the `Report breakage` issue or open a PR correcting a blind spot.
+- Using Linux/XPCOM? Test `fajaryoedha/vbox-mcp` with the latest MCP protocol and report the results.
+- Care about security? Help build a threat model for anonymous `vboxwebsrv` and credential redaction.
+- Using Vagrant? Keep the `usemanusai` entry accurate or propose archived status if it is truly inactive.

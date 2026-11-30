@@ -7,9 +7,14 @@ import {
   getBlindspots,
   listServers,
   loadLandscape,
-  recommendForClient,
   status,
 } from "./landscape.js";
+import {
+  assessEnvironment,
+  loadSteering,
+  ProfileInputSchema,
+  recommendWithSteering,
+} from "./steering.js";
 
 function result(text: string, structuredContent: Record<string, unknown>) {
   return {
@@ -27,6 +32,7 @@ const readOnlyAnnotations = {
 
 async function main(): Promise<void> {
   const landscape = await loadLandscape();
+  const steering = await loadSteering();
 
   const server = new McpServer(
     { name: "awesome-virtualbox-mcp", version: "1.0.0" },
@@ -36,14 +42,14 @@ async function main(): Promise<void> {
   server.registerTool(
     "list_virtualbox_mcp_servers",
     {
-      title: "Daftar MCP server VirtualBox",
+      title: "List VirtualBox MCP servers",
       description:
-        "Daftar komunitas MCP server VirtualBox beserta metrik aktivitas, fitur utama, dan kebutuhan idealnya. Hanya membaca indeks lokal.",
+        "List community VirtualBox MCP servers with activity metrics, key features, and who each is best for. Only reads the local index.",
       annotations: readOnlyAnnotations,
       inputSchema: {
-        format: z.enum(["text", "json"]).default("text").describe("Format keluaran."),
-        limit: z.number().int().min(1).max(50).default(20).describe("Jumlah maksimum server."),
-        need: z.string().optional().describe("Filter kata kunci, misalnya 'serial' atau 'forensik'."),
+        format: z.enum(["text", "json"]).default("text").describe("Return text or JSON output."),
+        limit: z.number().int().min(1).max(50).default(20).describe("Maximum number of servers."),
+        need: z.string().optional().describe("Keyword filter, for example 'serial' or 'forensics'."),
       },
     },
     async (args) => {
@@ -55,20 +61,20 @@ async function main(): Promise<void> {
   server.registerTool(
     "compare_servers",
     {
-      title: "Bandingkan MCP server VirtualBox",
+      title: "Compare VirtualBox MCP servers",
       description:
-        "Bandingkan dua sampai lima server berdasarkan metrik, runtime, dukungan client, dan matriks fitur.",
+        "Compare two to five servers by metrics, runtime, client support, and a feature matrix.",
       annotations: readOnlyAnnotations,
       inputSchema: {
         servers: z
           .array(z.string().min(1))
           .min(2)
           .max(5)
-          .describe("id, repo, atau nama server yang akan dibandingkan."),
+          .describe("Server id, repo, or name to compare."),
         dimensions: z
           .array(z.string().min(1))
           .optional()
-          .describe("Dimensi tertentu; kosongkan untuk matriks lengkap."),
+          .describe("Specific dimensions; leave empty for the full matrix."),
       },
     },
     async (args) => {
@@ -80,12 +86,12 @@ async function main(): Promise<void> {
   server.registerTool(
     "get_blindspots",
     {
-      title: "Blindspot MCP server VirtualBox",
+      title: "VirtualBox MCP server blind spots",
       description:
-        "Ambil blindspot lintas ekosistem atau blindspot spesifik sebuah server, lengkap dengan celah kontribusi.",
+        "Get cross-ecosystem blind spots or blind spots for a specific server, including opportunities to contribute.",
       annotations: readOnlyAnnotations,
       inputSchema: {
-        server: z.string().optional().describe("id, repo, atau nama server; kosongkan untuk semua."),
+        server: z.string().optional().describe("Server id, repo, or name; leave empty for all servers."),
       },
     },
     async (args) => {
@@ -95,23 +101,43 @@ async function main(): Promise<void> {
   );
 
   server.registerTool(
-    "recommend_for_client",
+    "assess_environment",
     {
-      title: "Rekomendasi MCP VirtualBox per client",
+      title: "Assess the user environment before recommending",
       description:
-        "Rekomendasi server berdasarkan client MCP dan kebutuhan (misalnya GUI, serial console, read-only, forensik, atau hemat token).",
+        "Validate the user's host, guest, workflow, client, safety, and constraint profile. Returns a JEV/Laya-shaped route: needs_input, review, or auto. Never infers missing values.",
       annotations: readOnlyAnnotations,
       inputSchema: {
-        client: z
-          .string()
-          .min(1)
-          .describe("Nama client: opencode, antigravity, claude-code, codex, gemini-cli, pi, cursor, vscode."),
-        need: z.string().optional().describe("Kebutuhan dalam bahasa alami."),
-        topK: z.number().int().min(1).max(10).default(3).describe("Jumlah rekomendasi."),
+        profile: ProfileInputSchema.describe(
+          "Confirmed environment profile. Required fields are defined in data/steering.json.",
+        ),
       },
     },
     async (args) => {
-      const output = recommendForClient(landscape, args);
+      const output = assessEnvironment(steering, args.profile);
+      return result(output.text, output.structured as Record<string, unknown>);
+    },
+  );
+
+  server.registerTool(
+    "recommend_for_client",
+    {
+      title: "Environment-gated VirtualBox MCP recommendations",
+      description:
+        "Recommend servers only from a confirmed environment profile. Returns needs_input or review instead of ranking when context is incomplete. Hard gates are enforced in code.",
+      annotations: readOnlyAnnotations,
+      inputSchema: {
+        profile: ProfileInputSchema.describe(
+          "Confirmed environment profile from assess_environment. No values are inferred.",
+        ),
+        topK: z.number().int().min(1).max(10).default(3).describe("Number of recommendations."),
+      },
+    },
+    async (args) => {
+      const output = recommendWithSteering(landscape, steering, {
+        profile: args.profile,
+        topK: args.topK,
+      });
       return result(output.text, output.structured as Record<string, unknown>);
     },
   );
@@ -119,8 +145,8 @@ async function main(): Promise<void> {
   server.registerTool(
     "status",
     {
-      title: "Status data landscape",
-      description: "Umur data, jumlah server, dan sumber metrik dari indeks awesome-virtualbox-mcp.",
+      title: "Landscape data status",
+      description: "Data age, server count, and metric sources from the awesome-virtualbox-mcp index.",
       annotations: readOnlyAnnotations,
       inputSchema: {},
     },
@@ -134,6 +160,6 @@ async function main(): Promise<void> {
 }
 
 main().catch((error: unknown) => {
-  console.error("Gagal menjalankan awesome-virtualbox-mcp:", error);
+  console.error("Failed to start awesome-virtualbox-mcp:", error);
   process.exitCode = 1;
 });

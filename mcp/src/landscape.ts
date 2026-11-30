@@ -13,10 +13,10 @@ export const FEATURE_LABELS: Record<string, string> = {
   serial: "Serial console",
   snapshot: "Snapshot",
   network: "Network",
-  forensics: "Forensik",
+  forensics: "Forensics",
   multiHypervisor: "Multi-hypervisor",
-  readOnlyMode: "Mode read-only",
-  toolAnnotations: "Annotasi tool",
+  readOnlyMode: "Read-only mode",
+  toolAnnotations: "Tool annotations",
 };
 
 const nullableCount = z.number().int().min(0).nullable().optional();
@@ -117,11 +117,11 @@ export function resolveServer(landscape: Landscape, reference: string): ServerEn
   if (partial.length === 1) return partial[0]!;
   if (partial.length > 1) {
     throw new Error(
-      `Referensi "${reference}" ambigu: ${partial.map((server) => server.repo).join(", ")}`,
+      `Ambiguous reference "${reference}": ${partial.map((server) => server.repo).join(", ")}`,
     );
   }
   throw new Error(
-    `Server "${reference}" tidak ditemukan. Contoh: ${landscape.servers
+    `Server "${reference}" not found. Examples: ${landscape.servers
       .slice(0, 3)
       .map((server) => server.id)
       .join(", ")}`,
@@ -167,10 +167,10 @@ export function listServers(landscape: Landscape, options: ListOptions = {}) {
     .slice(0, limit);
 
   const text = [
-    `Data as of ${landscape.generatedAt}. Menampilkan ${servers.length} dari ${landscape.servers.length} server.`,
+    `Data as of ${landscape.generatedAt}. Showing ${servers.length} of ${landscape.servers.length} servers.`,
     "",
     renderTable(
-      ["ID", "Repo", "★", "Commit/90h", "Tools", "Push", "Cocok untuk"],
+      ["ID", "Repo", "★", "Commits/90 days", "Tools", "Last push", "Best for"],
       servers.map((server) => [
         server.id,
         server.repo,
@@ -182,7 +182,7 @@ export function listServers(landscape: Landscape, options: ListOptions = {}) {
       ]),
     ),
     "",
-    `Catatan: ${landscape.note ?? "-"}`,
+    `Note: ${landscape.note ?? "-"}`,
   ].join("\n");
 
   return {
@@ -237,20 +237,20 @@ function metricValue(server: ServerEntry, dimension: string): string {
 }
 
 const METRIC_LABELS: Record<string, string> = {
-  stars: "Star",
-  forks: "Fork",
-  contributors: "Kontributor",
-  commits90d: "Commit/90 hari",
-  releases: "Release",
-  pushedAt: "Push terakhir",
-  toolCount: "Jumlah tool",
-  language: "Bahasa",
-  license: "Lisensi",
+  stars: "Stars",
+  forks: "Forks",
+  contributors: "Contributors",
+  commits90d: "Commits/90 days",
+  releases: "Releases",
+  pushedAt: "Last push",
+  toolCount: "Tool count",
+  language: "Language",
+  license: "License",
   runtime: "Runtime",
   transport: "Transport",
-  os: "Sistem operasi",
-  clients: "Client",
-  bestFor: "Cocok untuk",
+  os: "Operating system",
+  clients: "Clients",
+  bestFor: "Best for",
 };
 
 export function compareServers(landscape: Landscape, options: CompareOptions) {
@@ -276,10 +276,10 @@ export function compareServers(landscape: Landscape, options: CompareOptions) {
   }));
 
   const text = [
-    `Perbandingan ${picked.map((server) => server.repo).join(" vs ")} — data ${landscape.generatedAt}`,
+    `Comparison of ${picked.map((server) => server.repo).join(" vs ")} — data as of ${landscape.generatedAt}`,
     "",
     renderTable(
-      ["Dimensi", ...picked.map((server) => server.name)],
+      ["Dimension", ...picked.map((server) => server.name)],
       values.map((item) => [item.label, ...picked.map((server) => item.values[server.id] ?? "—")]),
     ),
   ].join("\n");
@@ -301,9 +301,9 @@ export interface BlindspotOptions {
 export function getBlindspots(landscape: Landscape, options: BlindspotOptions = {}) {
   if (options.server) {
     const server = resolveServer(landscape, options.server);
-    const items = server.blindspots.length ? server.blindspots : ["Belum ada blindspot tercatat."];
+    const items = server.blindspots.length ? server.blindspots : ["No known blind spots recorded."];
     return {
-      text: [`Blindspot ${server.name} (${server.repo}):`, "", ...items.map((item) => `- ${item}`)].join(
+      text: [`Blind spots for ${server.name} (${server.repo}):`, "", ...items.map((item) => `- ${item}`)].join(
         "\n",
       ),
       structured: {
@@ -319,15 +319,15 @@ export function getBlindspots(landscape: Landscape, options: BlindspotOptions = 
     blindspots: server.blindspots,
   }));
   const sections = [
-    "## Blindspot lintas ekosistem",
+    "## Cross-ecosystem blind spots",
     ...(landscape.crossEcosystemBlindspots.length
       ? landscape.crossEcosystemBlindspots.map((item) => `- ${item}`)
-      : ["- Belum ada data."]),
+      : ["- No data available."]),
     "",
-    "## Blindspot per server",
+    "## Blind spots by server",
     ...landscape.servers.flatMap((server) => [
       `### ${server.name} (${server.repo})`,
-      ...(server.blindspots.length ? server.blindspots.map((item) => `- ${item}`) : ["- Belum ada data."]),
+      ...(server.blindspots.length ? server.blindspots.map((item) => `- ${item}`) : ["- No data available."]),
       "",
     ]),
   ];
@@ -351,16 +351,13 @@ export interface RecommendOptions {
 
 const NEED_FEATURE_HINTS: Record<string, string[]> = {
   active: ["commits90d"],
-  aktif: ["commits90d"],
   screen: ["screen"],
   screenshot: ["screen"],
   vision: ["screen", "mouse", "keyboard"],
   gui: ["screen", "mouse", "keyboard"],
   mouse: ["mouse"],
-  klik: ["mouse"],
   click: ["mouse"],
   keyboard: ["keyboard"],
-  ketik: ["keyboard"],
   type: ["keyboard"],
   exec: ["guestExec"],
   command: ["guestExec"],
@@ -369,18 +366,15 @@ const NEED_FEATURE_HINTS: Record<string, string[]> = {
   serial: ["serial"],
   snapshot: ["snapshot"],
   network: ["network"],
-  jaringan: ["network"],
   hypervisor: ["multiHypervisor"],
   proxmox: ["multiHypervisor"],
   vmware: ["multiHypervisor"],
   libvirt: ["multiHypervisor"],
   docker: ["multiHypervisor"],
-  forensik: ["forensics"],
   forensics: ["forensics"],
   pcap: ["forensics"],
   memory: ["forensics"],
   readonly: ["readOnlyMode"],
-  aman: ["readOnlyMode", "toolAnnotations"],
   safe: ["readOnlyMode", "toolAnnotations"],
   annotations: ["toolAnnotations"],
 };
@@ -402,26 +396,26 @@ export function recommendForClient(landscape: Landscape, options: RecommendOptio
 
       if (clients.some((value) => norm(value) === client)) {
         score += 35;
-        reasons.push(`${options.client} didukung eksplisit`);
+        reasons.push(`${options.client} explicitly supported`);
       } else if (clients.some((value) => norm(value) === "any-mcp-client")) {
         score += 12;
-        reasons.push("client generik didukung");
+        reasons.push("generic MCP client supported");
       }
 
       const activity = Math.min(12, Math.round((server.commits90d ?? 0) / 8));
       if (activity > 0) {
         score += activity;
-        reasons.push(`${server.commits90d} commit/90 hari`);
+        reasons.push(`${server.commits90d} commits/90 days`);
       }
       if ((server.stars ?? 0) >= 5) score += 3;
       if (server.toolCount) score += Math.min(10, Math.round(server.toolCount / 6));
       if (server.features.readOnlyMode) {
         score += 8;
-        reasons.push("mode read-only");
+        reasons.push("read-only mode");
       }
       if (server.features.toolAnnotations) {
         score += 6;
-        reasons.push("annotasi tool");
+        reasons.push("tool annotations");
       }
 
       for (const token of tokens) {
@@ -429,25 +423,28 @@ export function recommendForClient(landscape: Landscape, options: RecommendOptio
         for (const key of hints) {
           if (server.features[key]) {
             score += 5;
-            reasons.push(`fitur ${FEATURE_LABELS[key] ?? key}`);
+            reasons.push(`${FEATURE_LABELS[key] ?? key} feature`);
           }
         }
-        if ((token === "aktif" || token === "active") && (server.commits90d ?? 0) >= 20) score += 10;
+        if (token === "active" && (server.commits90d ?? 0) >= 20) score += 10;
         if (token === "vagrant" && server.repo.toLowerCase().includes("usemanusai")) {
           score += 20;
-          reasons.push("berbasis Vagrant");
+          reasons.push("Vagrant-based");
         }
         if ((token === "boot" || token === "scancode") && server.id.includes("fajaryoedha")) {
           score += 15;
-          reasons.push("scancode saat boot");
+          reasons.push("scancode at boot");
         }
         if ((token === "browser" || token === "playwright") && server.id.includes("tcllm")) {
           score += 15;
-          reasons.push("proxy Playwright");
+          reasons.push("Playwright proxy");
         }
-        if ((token === "token" || token === "hemat" || token === "registry") && (server.toolCount ?? 99) <= 12) {
+        if (
+          (token === "token" || token === "token-efficient" || token === "registry") &&
+          (server.toolCount ?? 99) <= 12
+        ) {
           score += 15;
-          reasons.push("schema ringan");
+          reasons.push("lightweight schema");
         }
       }
 
@@ -461,15 +458,15 @@ export function recommendForClient(landscape: Landscape, options: RecommendOptio
     .slice(0, options.topK ?? 3);
 
   const text = [
-    `Rekomendasi untuk client "${options.client}"${need ? ` dengan kebutuhan "${need}"` : ""} — data ${landscape.generatedAt}`,
+    `Recommendations for client "${options.client}"${need ? ` with need "${need}"` : ""} — data as of ${landscape.generatedAt}`,
     "",
     ...ranked.flatMap((item, index) => [
-      `${index + 1}. ${item.server.name} (${item.server.repo}) — skor ${item.score}`,
-      `   Cocok: ${item.server.bestFor ?? "-"}`,
-      `   Alasan: ${item.reasons.join("; ") || "cocokan umum"}`,
+      `${index + 1}. ${item.server.name} (${item.server.repo}) — score ${item.score}`,
+      `   Best for: ${item.server.bestFor ?? "-"}`,
+      `   Reasons: ${item.reasons.join("; ") || "general match"}`,
       "",
     ]),
-    "Skor adalah heuristik, bukan benchmark. Baca docs/verdicts.md sebelum memutuskan.",
+    "Scores are heuristic, not a benchmark. Read docs/verdicts.md before deciding.",
   ].join("\n");
 
   return {
@@ -501,10 +498,10 @@ export function status(landscape: Landscape) {
     sources: landscape.sources ?? {},
   };
   const text = [
-    `awesome-virtualbox-mcp — data as of ${landscape.generatedAt} (${structured.dataAgeDays} hari).`,
-    `${structured.serverCount} server tercatat; ${structured.deadOrRenamedCount} entri mati/renamed.`,
-    `Sumber: ${Object.entries(structured.sources).map(([key, value]) => `${key}=${value}`).join(", ") || "tidak tercantum"}.`,
-    "Server discovery ini read-only dan tidak memanggil VBoxManage.",
+    `awesome-virtualbox-mcp — data as of ${landscape.generatedAt} (${structured.dataAgeDays} days).`,
+    `${structured.serverCount} servers indexed; ${structured.deadOrRenamedCount} dead or renamed entries.`,
+    `Sources: ${Object.entries(structured.sources).map(([key, value]) => `${key}=${value}`).join(", ") || "not listed"}.`,
+    "This discovery server is read-only and never invokes VBoxManage.",
   ].join("\n");
   return { text, structured };
 }

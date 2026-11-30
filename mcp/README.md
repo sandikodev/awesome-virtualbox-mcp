@@ -1,23 +1,24 @@
 # awesome-virtualbox-mcp discovery server
 
-Server MCP kecil, **read-only**, yang menjawab pertanyaan "MCP VirtualBox mana yang cocok untuk saya?" langsung dari dalam agent.
+A small, **read-only** MCP server that answers "Which VirtualBox MCP server is best for me?" from inside your agent.
 
-- Tidak memanggil `VBoxManage`.
-- Tidak mengubah VM.
-- Tidak menyimpan kredensial.
-- Satu sumber data: [`../data/servers.json`](../data/servers.json).
+- Never invokes `VBoxManage`.
+- Does not modify VMs.
+- Does not store credentials.
+- Local data only: [`../data/servers.json`](../data/servers.json) and [`../data/steering.json`](../data/steering.json).
 
-## Tool
+## Tools
 
-| Tool | Fungsi |
+| Tool | Purpose |
 |---|---|
-| `list_virtualbox_mcp_servers` | Daftar server + metrik, dengan filter kata kunci opsional. |
-| `compare_servers` | Bandingkan 2–5 server per metrik dan matriks fitur. |
-| `get_blindspots` | Blindspot lintas ekosistem atau per server. |
-| `recommend_for_client` | Rekomendasi berdasarkan client + kebutuhan bahasa alami. |
-| `status` | Umur data, jumlah entri, dan sumber metrik. |
+| `list_virtualbox_mcp_servers` | List servers and metrics, with optional keyword filtering. |
+| `compare_servers` | Compare 2–5 servers by metrics and a feature matrix. |
+| `get_blindspots` | Cross-ecosystem blind spots or blind spots for a single server. |
+| `assess_environment` | Validate a host/guest/workflow profile and return a typed `needs_input`, `review`, or `auto` route. |
+| `recommend_for_client` | Recommend servers only from a confirmed profile; otherwise return `needs_input`/`review` with no ranking. |
+| `status` | Data age, entry count, and metric sources. |
 
-Semua tool punya anotasi MCP `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: false`.
+All tools carry the MCP annotations `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: false`.
 
 ## Build & test
 
@@ -26,18 +27,18 @@ npm install
 npm test
 ```
 
-Menjalankan manual:
+Run manually:
 
 ```bash
 npm run build
 node dist/index.js
 ```
 
-Server memakai stdio. Log error ditulis ke stderr, bukan stdout.
+The server uses stdio. Error logs go to stderr, not stdout.
 
-## Konfigurasi client
+## Client configuration
 
-Lihat [`../docs/clients/`](../docs/clients/). Contoh paling umum:
+See [`../docs/clients/`](../docs/clients/). The most common example:
 
 ```json
 {
@@ -50,8 +51,12 @@ Lihat [`../docs/clients/`](../docs/clients/). Contoh paling umum:
 }
 ```
 
-VS Code memakai key `servers`, bukan `mcpServers`.
+VS Code uses the `servers` key instead of `mcpServers`.
 
-## Path data
+## Environment-first recommendations
 
-Secara default server membaca `../../data/servers.json` relatif terhadap `dist/index.js`. Untuk testing atau fork, set environment variable `AWESOME_VBOX_DATA` ke path JSON lain.
+`recommend_for_client` is gated. Agents must collect the user's confirmed host, guest, workflow, client, and safety facts, call `assess_environment`, and only rank when the route is `auto`. Missing or unconfirmed facts return `needs_input` or `review` with `recommendations: []`. Exact requirements (host OS, client, license, read-only, credentials, token budget) are enforced in code; only soft fit signals are scored. See [`../docs/steering.md`](../docs/steering.md).
+
+## Data paths
+
+By default, the server reads `../../data/servers.json` and `../../data/steering.json` relative to `dist/index.js`. For testing or forks, override with `AWESOME_VBOX_DATA` and `AWESOME_VBOX_STEERING`.

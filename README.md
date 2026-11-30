@@ -4,43 +4,46 @@
 [![data](https://img.shields.io/badge/data%20as%20of-2026--11--30-blue)](data/servers.json)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-Peta komunitas **MCP server untuk VirtualBox**: siapa paling aktif, siapa paling lengkap, blindspot masing-masing, dan mana yang cocok untuk client Anda (OpenCode, Antigravity App/IDE/CLI, Claude Code, Codex, Gemini CLI, Pi, Cursor, VS Code).
+A neutral, community-maintained map of **MCP servers for VirtualBox**: which projects are most active, which have the broadest feature coverage, what blind spots they carry, and which one fits your client (OpenCode, Antigravity App/IDE/CLI, Claude Code, Codex, Gemini CLI, Pi, Cursor, VS Code).
 
-Repo ini bukan fork dari server mana pun. Ia adalah **indeks netral + mini MCP server discovery** yang bisa di-install dan dipanggil langsung dari agent Anda.
+This repository is not a fork of any individual server. It is a **neutral index plus an installable read-only MCP discovery server** that agents can query directly.
 
 ---
 
-## 🇮🇩 Bahasa Indonesia
+## TL;DR — choose one
 
-### TL;DR — pilih mana?
-
-| Kebutuhan | Pilihan |
+| Need | Pick |
 |---|---|
-| Komunitas paling aktif & cakupan hypervisor terluas | [`sandraschi/virtualization-mcp`](https://github.com/sandraschi/virtualization-mcp) |
-| Paling teruji, instalasi OS dari ISO via vision loop | [`chryaner/mcp-virtualbox`](https://github.com/chryaner/mcp-virtualbox) |
-| Jumlah tool terbanyak + serial console + multi-client | [`Rishaad-AWN/mcp-virtualbox`](https://github.com/Rishaad-AWN/mcp-virtualbox) |
-| Paling aman (annotasi, redaksi kredensial, forensik) | [`danielharderpi-png/mcp-virtualbox`](https://github.com/danielharderpi-png/mcp-virtualbox) |
-| Multi-hypervisor, hemat token, ada di MCP Registry | [`bryanjbelanger/desktop-hypervisor-mcp`](https://github.com/bryanjbelanger/desktop-hypervisor-mcp) |
-| Semua-dalam-satu di Windows (VM + browser + jendela) | [`nonoskygt/TCLLM`](https://github.com/nonoskygt/TCLLM) |
-| Hanya ingin tahu VM apa yang terdaftar | [`carterlasalle/system_information_mcp`](https://github.com/carterlasalle/system_information_mcp) |
+| Most active community and widest hypervisor coverage | [`sandraschi/virtualization-mcp`](https://github.com/sandraschi/virtualization-mcp) |
+| Most tested, OS installation from ISO via a vision loop | [`chryaner/mcp-virtualbox`](https://github.com/chryaner/mcp-virtualbox) |
+| Largest tool set + serial console + multi-client config | [`Rishaad-AWN/mcp-virtualbox`](https://github.com/Rishaad-AWN/mcp-virtualbox) |
+| Safest by design (annotations, credential redaction, forensics) | [`danielharderpi-png/mcp-virtualbox`](https://github.com/danielharderpi-png/mcp-virtualbox) |
+| Multi-hypervisor, token-efficient, listed in the MCP Registry | [`bryanjbelanger/desktop-hypervisor-mcp`](https://github.com/bryanjbelanger/desktop-hypervisor-mcp) |
+| All-in-one on Windows (VM + browser + windows) | [`nonoskygt/TCLLM`](https://github.com/nonoskygt/TCLLM) |
+| Only need to know which VMs are registered | [`carterlasalle/system_information_mcp`](https://github.com/carterlasalle/system_information_mcp) |
 
-Detail lengkap: [`docs/matrix.md`](docs/matrix.md) · blindspot: [`docs/blindspots.md`](docs/blindspots.md) · cara nilai: [`docs/verdicts.md`](docs/verdicts.md) · profil developer: [`docs/profiles.md`](docs/profiles.md).
+Full detail: [`docs/matrix.md`](docs/matrix.md) · known blind spots: [`docs/blindspots.md`](docs/blindspots.md) · scoring method: [`docs/verdicts.md`](docs/verdicts.md) · developer profiles: [`docs/profiles.md`](docs/profiles.md).
 
-### Mini MCP server
+## Environment-first steering
 
-Lima tool, semuanya **read-only**, sumber datanya [`data/servers.json`](data/servers.json):
+Recommendations are gated by a JEV/Laya-shaped decision layer: the agent must first collect the user's host, guest, workflow, client, and safety context, then call `assess_environment`. Missing required facts return `needs_input` and stop the ranking. See [`docs/steering.md`](docs/steering.md) and [`data/steering.json`](data/steering.json).
 
-| Tool | Fungsi |
+## Mini MCP server
+
+Six tools, all **read-only**, backed only by the local [`data/`](data/) snapshot:
+
+| Tool | Purpose |
 |---|---|
-| `list_virtualbox_mcp_servers` | Daftar server + metrik terakhir |
-| `compare_servers` | Bandingkan beberapa server per dimensi |
-| `get_blindspots` | Ambil blindspot + ide kontribusi |
-| `recommend_for_client` | Rekomendasi berdasarkan client & kebutuhan |
-| `status` | Umur data dan sumber metrik |
+| `list_virtualbox_mcp_servers` | List servers with the latest metrics |
+| `compare_servers` | Compare servers across metrics and feature dimensions |
+| `get_blindspots` | Retrieve blind spots and contribution ideas |
+| `recommend_for_client` | Recommend a server from a confirmed environment profile |
+| `assess_environment` | Validate the profile and return a typed `route` decision |
+| `status` | Report data age and metric sources |
 
-Server ini **tidak menjalankan VBoxManage**, tidak menyimpan kredensial, dan tidak mengubah VM. Ia hanya membaca indeks.
+This server **never invokes `VBoxManage`**, stores no credentials, and never changes a VM. It only reads the local index.
 
-### Pasang di client
+## Install in your client
 
 ```json
 {
@@ -53,30 +56,24 @@ Server ini **tidak menjalankan VBoxManage**, tidak menyimpan kredensial, dan tid
 }
 ```
 
-Contoh spesifik: [`docs/clients/`](docs/clients/) dan [`mcp/README.md`](mcp/README.md). VS Code memakai key `servers`, bukan `mcpServers`. Antigravity memakai `mcp_config.json` dengan key `mcpServers`; Pi memakai `~/.pi/agent/mcp.json` atau `pi mcp add`. Agent juga bisa membaca ringkasan melalui [`llms.txt`](llms.txt) / [`llms-full.txt`](llms-full.txt).
+Client-specific examples live in [`docs/clients/`](docs/clients/) and [`mcp/README.md`](mcp/README.md). VS Code uses the `servers` key, not `mcpServers`. Antigravity uses `mcp_config.json` with the `mcpServers` key; Pi uses `~/.pi/agent/mcp.json` or `pi mcp add`. Agents can also read the compact summaries in [`llms.txt`](llms.txt) and [`llms-full.txt`](llms-full.txt).
 
-### Sumber data
+## Data sources
 
-Metrik (star, fork, kontributor, commit 90 hari, release, tanggal push) diambil dari GitHub API pada **2026-11-30**. Jumlah tool diambil dari README masing-masing repo. Workflow [`refresh.yml`](.github/workflows/refresh.yml) memperbarui data tiap minggu via PR otomatis.
+Metrics (stars, forks, contributors, commits in 90 days, releases, push dates) come from the GitHub API as of **2026-11-30**. Tool counts come from each project's README. The [`refresh.yml`](.github/workflows/refresh.yml) workflow updates the data weekly through an automated pull request.
 
-### Kontribusi
+## Contributing
 
-Lihat [`CONTRIBUTING.md`](CONTRIBUTING.md). Kontribusi paling berharga: koreksi blindspot, bukti e2e di host Windows, dan penambahan server baru yang benar-benar aktif.
+See [`CONTRIBUTING.md`](CONTRIBUTING.md). The most valuable contributions are blind-spot corrections, e2e evidence from Windows hosts, and additions of genuinely active servers.
 
----
+## Repository map
 
-## 🇬🇧 English
-
-A neutral, community-maintained map of **VirtualBox MCP servers**: activity, feature coverage, blind spots, and client-specific recommendations. It ships with a small read-only MCP discovery server so agents can query the map directly.
-
-- Start with the [decision table](#tldr--pilih-mana) above.
-- Full comparison: [`docs/matrix.md`](docs/matrix.md).
-- Known gaps: [`docs/blindspots.md`](docs/blindspots.md).
-- Scoring method: [`docs/verdicts.md`](docs/verdicts.md).
-- Developer profiles: [`docs/profiles.md`](docs/profiles.md).
-- Agent-readable summary: [`llms.txt`](llms.txt) / [`llms-full.txt`](llms-full.txt).
-- Ready-to-use external list submissions: [`prs/`](prs/).
-
-The discovery server only reads [`data/servers.json`](data/servers.json). It never invokes `VBoxManage` and stores no credentials.
+- Machine-readable snapshot: [`data/servers.json`](data/servers.json)
+- Metric and feature matrix: [`docs/matrix.md`](docs/matrix.md)
+- Blind spots and contribution gaps: [`docs/blindspots.md`](docs/blindspots.md)
+- Heuristic scores and rubric: [`docs/verdicts.md`](docs/verdicts.md)
+- Developer profile mapping: [`docs/profiles.md`](docs/profiles.md)
+- Agent-readable summaries: [`llms.txt`](llms.txt) / [`llms-full.txt`](llms-full.txt)
+- Ready-to-use external list submissions: [`prs/`](prs/)
 
 MIT licensed. Maintained by [@sandikodev](https://github.com/sandikodev).

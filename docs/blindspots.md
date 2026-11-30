@@ -1,76 +1,76 @@
-# Blindspot & celah kontribusi
+# Blind spots & contribution gaps
 
-Dokumen ini sengaja memuat hal-hal yang **tidak** terdapat di README upstream atau baru diketahui saat survey 2026-11-30.
+This document deliberately includes things that are **not** in the upstream READMEs or that only came to light during the 2026-11-30 survey.
 
 ## Per server
 
 ### sandraschi/virtualization-mcp
-- Python 3.12+ dan FastMCP adalah beban instalasi terberat di daftar ini.
-- VirtualBox hanya salah satu backend; tidak ada *vision loop* klik/ketik.
-- Dua kontributor saja menyumbang 137 commit/90 hari → bus factor rendah.
+- Python 3.12+ and FastMCP are the heaviest installation burden on this list.
+- VirtualBox is only one backend; there is no click/type *vision loop*.
+- Just two contributors account for 137 commits/90 days → low bus factor.
 
 ### chryaner/mcp-virtualbox
-- Shared folder pada guest Windows tercatat **gagal** di README-nya sendiri.
-- Belum ada switch `VBOX_READONLY`; pengamanan harus dilakukan di sisi client.
-- Mouse absolut presisi butuh USB tablet untuk VM yang dibuat di luar `vm_create`.
+- Shared folders on Windows guests are recorded as **failing** in its own README.
+- There is no `VBOX_READONLY` switch yet; safeguards must be applied on the client side.
+- Precise absolute mouse input requires a USB tablet for VMs created outside `vm_create`.
 
 ### Rishaad-AWN/mcp-virtualbox
-- Sangat baru (Nov 2026), 0 star, belum ada bukti CI/e2e publik.
-- 54 tools → beban schema besar; perlu lazy/deferred tool exposure di client.
-- Satu kontributor.
+- Very new (Nov 2026), 0 stars, no public CI/e2e evidence yet.
+- 54 tools → large schema burden; requires lazy/deferred tool exposure in the client.
+- Single contributor.
 
 ### mb85/mcp-virtualbox
-- Tidak ada commit sejak 24 Jul 2026.
-- Lisensi `NOASSERTION` → perlu klarifikasi sebelum adopsi produksi.
-- Masih berbagi lineage dengan chryaner.
+- No commits since 24 Jul 2026.
+- `NOASSERTION` license → needs clarification before production adoption.
+- Still shares lineage with chryaner.
 
 ### danielharderpi-png/mcp-virtualbox
-- Belum punya release tag.
-- Ada bias provisioning Kali Linux agent VM.
-- Mengandalkan annotasi MCP, bukan read-only global switch.
+- No release tag yet.
+- Has a bias toward provisioning Kali Linux agent VMs.
+- Relies on MCP annotations rather than a global read-only switch.
 
 ### bryanjbelanger/desktop-hypervisor-mcp
-- Tanpa screenshot→klik→ketik; operasi tertentu lewat `execute_command`.
-- Tidak ada commit sejak 16 Aug 2026 meski 8 release.
+- No screenshot→click→type loop; certain operations go through `execute_command`.
+- No commits since 16 Aug 2026 despite 8 releases.
 
 ### usemanusai/Virtualbox-mcp-server
-- Wajib Vagrant 2.3+, jadi tidak cocok untuk VM existing di luar Vagrant.
-- Lisensi tidak tercantum.
-- Stale sejak Feb 2026.
+- Requires Vagrant 2.3+, so it is not suitable for existing VMs outside Vagrant.
+- No license listed.
+- Stale since Feb 2026.
 
 ### axcel-blade/VirtualBox-MCP
-- Dokumentasi sangat tipis; jumlah tools pastinya tidak jelas.
-- Tidak ada mode read-only dan belum ada release.
+- Very thin documentation; the exact tool count is unclear.
+- No read-only mode and no releases yet.
 
 ### fajaryoedha/vbox-mcp
-- Berorientasi Linux/XPCOM; host Windows belum terdokumentasi.
-- Mem-`pin` `mcp` 1.x karena protokol `2026-07-28` memecah handshake Claude Code.
-- Sangat baru, satu kontributor.
+- Linux/XPCOM-oriented; Windows hosts are undocumented.
+- Pins `mcp` 1.x because the `2026-07-28` protocol breaks the Claude Code handshake.
+- Very new, single contributor.
 
 ### nonoskygt/TCLLM
-- Windows-only dan dokumentasi berbahasa Spanyol.
-- Installer membuat scheduled task, API key, dan profil browser persisten → permukaan kepercayaan lebih besar.
-- 7 release tapi 0 star komunitas.
+- Windows-only with Spanish-language documentation.
+- The installer creates a scheduled task, API key, and persistent browser profile → larger trust surface.
+- 7 releases but 0 community stars.
 
 ### carterlasalle/system_information_mcp
-- Hanya inventory/deteksi, bukan kontrol VM.
-- Satu commit dalam 90 hari.
+- Inventory/detection only, not VM control.
+- One commit in 90 days.
 
-## Blindspot lintas ekosistem
+## Ecosystem-wide blind spots
 
-1. **Tidak ada server resmi Oracle.** Semua proyek komunitas dan hampir semuanya bus factor 1.
-2. **Host vs guest kabur.** Mayoritas server mengontrol guest via VBoxManage, bukan desktop host Windows. Pemetaan ini harus eksplisit agar agent tidak salah memilih.
-3. **`vboxwebsrv` untuk mouse** sering dijalankan dengan `websrvauthlibrary null` → autentikasi anonim pada port 18083. Perlu threat model.
-4. **Kredensial guest** di beberapa server dikirim sebagai argumen `VBoxManage guestcontrol` → berisiko muncul di log/error.
-5. **Drift protokol MCP.** Revisi `2026-07-28` sudah memecah sebagian client; `fajaryoedha` terpaksa pin 1.x.
-6. **Jumlah tool ≠ cakupan.** 54 tools belum terverifikasi; 9 tools tapi ada di registry dan hemat token.
-7. **Path Windows & lokalisasi.** Backslash di JSON (`C:\\...`) dan docs non-Inggris masih sering jadi sumber error.
-8. **Link rot.** `violet-05/xiaozhi-butler-` tercantum di direktori Glama tetapi sudah 404 pada 2026-11-30.
+1. **No official Oracle server.** All are community projects, and nearly all have a bus factor of 1.
+2. **Host vs. guest is blurry.** Most servers control guests via VBoxManage, not the Windows host desktop. This mapping must be explicit so agents do not pick the wrong layer.
+3. **`vboxwebsrv` for mouse input** is often run with `websrvauthlibrary null` → anonymous authentication on port 18083. Needs a threat model.
+4. **Guest credentials** on some servers are passed as `VBoxManage guestcontrol` arguments → risk appearing in logs/errors.
+5. **MCP protocol drift.** The `2026-07-28` revision has already broken some clients; `fajaryoedha` was forced to pin 1.x.
+6. **Tool count ≠ coverage.** 54 tools are unverified; 9 tools but present in the registry and token-efficient.
+7. **Windows paths & localization.** Backslashes in JSON (`C:\\...`) and non-English docs remain common sources of errors.
+8. **Link rot.** `violet-05/xiaozhi-butler-` is listed in the Glama directory but was already 404 on 2026-11-30.
 
-## Ide kontribusi
+## Contribution ideas
 
-- Tambahkan matrix e2e reproduksibel untuk host Windows 11 + VBox 7.2.x.
-- Uji kompatibilitas tiap server terhadap MCP protokol `2026-07-28`.
-- Buatkan skrip deteksi `vboxwebsrv` yang berjalan tanpa auth anonim.
-- Terjemahkan README TCLLM ke Inggris/Indonesia.
-- Klaim/perbarui entri Glama yang sudah mati.
+- Add a reproducible e2e matrix for Windows 11 hosts + VBox 7.2.x.
+- Test each server's compatibility with MCP protocol `2026-07-28`.
+- Write a detection script for `vboxwebsrv` running without anonymous auth.
+- Translate the TCLLM README into English.
+- Claim/update dead Glama entries.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refresh metrik GitHub untuk data/servers.json lalu tulis file jika berubah."""
+"""Refresh GitHub metrics for data/servers.json and write the file only if it changes."""
 
 from __future__ import annotations
 
@@ -87,7 +87,7 @@ def main() -> int:
                 if pushed:
                     server["pushedAt"] = str(pushed)[:10]
         except urllib.error.HTTPError as exc:
-            print(f"WARNING: gagal meta {repo}: HTTP {exc.code}")
+            print(f"WARNING: metadata failed for {repo}: HTTP {exc.code}")
             continue
 
         try:
@@ -95,14 +95,14 @@ def main() -> int:
                 f"/repos/{repo}/contributors", token, {"per_page": "100", "anon": "false"}, "id"
             )
         except urllib.error.HTTPError as exc:
-            print(f"WARNING: gagal contributors {repo}: HTTP {exc.code}")
+            print(f"WARNING: contributors failed for {repo}: HTTP {exc.code}")
 
         try:
             server["releases"] = count_items(
                 f"/repos/{repo}/releases", token, {"per_page": "100"}, "id"
             )
         except urllib.error.HTTPError as exc:
-            print(f"WARNING: gagal releases {repo}: HTTP {exc.code}")
+            print(f"WARNING: releases failed for {repo}: HTTP {exc.code}")
 
         try:
             server["commits90d"] = count_items(
@@ -112,7 +112,7 @@ def main() -> int:
                 "sha",
             )
         except urllib.error.HTTPError as exc:
-            print(f"WARNING: gagal commits {repo}: HTTP {exc.code}")
+            print(f"WARNING: commits failed for {repo}: HTTP {exc.code}")
 
         server["lastChecked"] = now.date().isoformat()
         print(f"OK {repo}: ★{server.get('stars', '—')} commit90d={server.get('commits90d', '—')}")
@@ -120,7 +120,7 @@ def main() -> int:
     data["generatedAt"] = now.date().isoformat()
     data.setdefault("sources", {})["metrics"] = f"GitHub REST API, {now.date().isoformat()}"
     DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print("Selesai. data/servers.json diperbarui.")
+    print("Done. data/servers.json updated.")
     return 0
 
 

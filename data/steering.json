@@ -1,0 +1,202 @@
+{
+  "version": "1.0.0",
+  "asOf": "2026-11-30",
+  "pattern": "JEV/Laya-shaped typed decisions with deterministic hard gates",
+  "enginePolicy": {
+    "hardGates": "Enforced in code; never delegated to a generative model.",
+    "softSignals": "Typed choice, score, and noul decisions combined by composite scoring.",
+    "gateOn": "route",
+    "neverGateOn": "raw confidence",
+    "explanation": "A generative model may explain a decision, but it may not decide compatibility, licensing, or safety."
+  },
+  "requiredProfileFields": [
+    "host.os",
+    "host.virtualboxVersion",
+    "host.accessMode",
+    "host.privileges",
+    "guest.os",
+    "guest.mode",
+    "workflow.taskClass",
+    "client.name",
+    "safety.readOnlyRequired",
+    "safety.allowGuestCredentials",
+    "constraints.tokenBudget"
+  ],
+  "optionalProfileFields": [
+    "host.vboxwebsrvAllowed",
+    "host.networkPolicy",
+    "guest.existingVmUuid",
+    "guest.installFromIso",
+    "workflow.needsSerial",
+    "workflow.needsVisionLoop",
+    "workflow.needsForensics",
+    "client.protocolRevision",
+    "client.lazyToolLoading",
+    "constraints.productionUse",
+    "constraints.maxBusFactor",
+    "evidence.requireE2e"
+  ],
+  "autoRequiredOptional": [
+    "client.protocolRevision",
+    "client.lazyToolLoading",
+    "host.vboxwebsrvAllowed",
+    "constraints.productionUse",
+    "evidence.requireE2e"
+  ],
+  "questions": {
+    "environment_readiness": {
+      "type": "score",
+      "instructions": "How complete is the environment profile before any recommendation is made?",
+      "criteria": ["missing", "partial", "complete"]
+    },
+    "task_class": {
+      "type": "choice",
+      "instructions": "Which workflow class best matches the user's request?",
+      "criteria": {
+        "lifecycle": "Start, stop, snapshot, or inspect VMs only",
+        "iso_install": "Install an OS from ISO through a GUI vision loop",
+        "gui_automation": "Screenshot, click, and type interaction in the guest",
+        "serial": "Serial console access",
+        "forensics": "PCAP, memory dumps, and credential-safe evidence collection",
+        "vagrant": "Vagrant-managed development environments",
+        "inventory": "Read VM inventory only",
+        "multi_hypervisor": "One MCP across several hypervisors",
+        "browser_orchestration": "VM plus browser or window automation"
+      }
+    },
+    "host_support": {
+      "type": "noul",
+      "instructions": "Is the stated host OS supported by this candidate?"
+    },
+    "client_compatibility": {
+      "type": "noul",
+      "instructions": "Is this candidate compatible with the stated client and protocol revision?"
+    },
+    "license_acceptable": {
+      "type": "noul",
+      "instructions": "Is this candidate's license acceptable for the stated use?"
+    },
+    "read_only_satisfied": {
+      "type": "noul",
+      "instructions": "Does this candidate satisfy the stated read-only policy?"
+    },
+    "credential_exposure_safe": {
+      "type": "noul",
+      "instructions": "Does this candidate avoid guest credentials in process arguments when prohibited?"
+    },
+    "protocol_compatible": {
+      "type": "noul",
+      "instructions": "Does this candidate work with the client's MCP protocol revision?"
+    },
+    "token_fit": {
+      "type": "score",
+      "instructions": "How well does this candidate fit the stated token budget?",
+      "criteria": ["over_budget", "near_limit", "within_budget"]
+    },
+    "evidence_strength": {
+      "type": "score",
+      "instructions": "How strong is the verification evidence for this candidate?",
+      "criteria": ["unverified", "readme_claim", "ci_or_e2e"]
+    },
+    "activity": {
+      "type": "score",
+      "instructions": "How active is this candidate in the last 90 days?",
+      "criteria": ["stale", "low", "active"]
+    },
+    "workflow_fit": {
+      "type": "score",
+      "instructions": "How well do this candidate's features match the workflow class?",
+      "criteria": ["poor", "partial", "strong"]
+    }
+  },
+  "hardGates": [
+    {
+      "id": "host_os",
+      "when": "candidate.os does not include profile.host.os",
+      "action": "disqualify",
+      "reason": "The stated host OS is not supported."
+    },
+    {
+      "id": "client_support",
+      "when": "candidate.clients does not include profile.client.name and profile.client.name is not any-mcp-client",
+      "action": "disqualify",
+      "reason": "The stated MCP client is not documented for this candidate."
+    },
+    {
+      "id": "protocol_revision",
+      "when": "profile.client.protocolRevision is 2026-07-28 and candidate requires an mcp 1.x pin",
+      "action": "disqualify",
+      "reason": "The candidate does not support the client's protocol revision."
+    },
+    {
+      "id": "license",
+      "when": "constraints.productionUse is true and candidate.license is NOASSERTION or null",
+      "action": "disqualify",
+      "reason": "License is not clear enough for production use."
+    },
+    {
+      "id": "read_only",
+      "when": "safety.readOnlyRequired is true and candidate has neither a read-only mode nor tool annotations",
+      "action": "disqualify",
+      "reason": "The candidate cannot satisfy the required read-only policy."
+    },
+    {
+      "id": "guest_credentials",
+      "when": "safety.allowGuestCredentials is false and candidate passes guest credentials as VBoxManage guestcontrol arguments",
+      "action": "disqualify",
+      "reason": "Credential exposure is prohibited by the stated policy."
+    },
+    {
+      "id": "vboxwebsrv_auth",
+      "when": "host.vboxwebsrvAllowed is false and candidate requires anonymous vboxwebsrv on port 18083",
+      "action": "disqualify",
+      "reason": "Anonymous vboxwebsrv is prohibited by the stated network policy."
+    },
+    {
+      "id": "token_budget",
+      "when": "candidate.toolCount is greater than constraints.tokenBudget",
+      "action": "disqualify",
+      "reason": "The candidate exceeds the stated tool-schema budget."
+    },
+    {
+      "id": "required_evidence",
+      "when": "evidence.requireE2e is true and candidate has no CI/e2e evidence",
+      "action": "disqualify",
+      "reason": "The stated policy requires e2e evidence."
+    },
+    {
+      "id": "vagrant_requirement",
+      "when": "workflow.taskClass is not vagrant and candidate requires Vagrant 2.3+ with an existing non-Vagrant VM",
+      "action": "disqualify",
+      "reason": "The candidate requires Vagrant-managed VMs."
+    }
+  ],
+  "compositeScoring": {
+    "weights": {
+      "workflowFit": 0.3,
+      "evidenceStrength": 0.2,
+      "safety": 0.2,
+      "activity": 0.1,
+      "tokenFit": 0.1,
+      "portability": 0.05,
+      "docs": 0.05
+    },
+    "normalize": "Each signal is normalized to 0..1, then multiplied by its weight and summed.",
+    "tieBreak": ["lastChecked", "stars", "repo"]
+  },
+  "routes": {
+    "needs_input": "Ask for every missing required field. Do not rank and do not infer values.",
+    "review": "Ranking is allowed only with explicit assumptions and human confirmation.",
+    "auto": "Return ranked recommendations with evidence and next checks."
+  },
+  "thresholds": {
+    "requiredEnvironmentScore": "complete",
+    "maxAssumptionsForAuto": 0,
+    "minEvidenceForAuto": "readme_claim"
+  },
+  "sources": {
+    "decisionModels": "https://runware.ai/blog/jev-laya-and-the-emerging-role-of-decision-models",
+    "laya": "https://github.com/NandhaKishorM/laya",
+    "localLandscape": "data/servers.json"
+  }
+}

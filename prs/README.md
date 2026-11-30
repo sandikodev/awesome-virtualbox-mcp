@@ -1,12 +1,12 @@
-# Paket PR eksternal
+# External PR package
 
-Folder ini berisi siaran pers/entri yang siap dipakai setelah repo `sandikodev/awesome-virtualbox-mcp` publik dan auth GitHub sudah beralih ke `sandikodev`.
+This folder contains ready-to-use PRs/entries for after the `sandikodev/awesome-virtualbox-mcp` repo is public and GitHub auth has switched to `sandikodev`.
 
-Urutan:
+Order:
 
-1. [`mcpHQ-entry.json`](mcpHQ-entry.json) — sisipkan di **tengah** array `data/servers.json` mcpHQ, lalu jalankan `npm run validate && npm run generate && npm run check-generated`.
-2. [`tensorblock-entry.md`](tensorblock-entry.md) — tambahkan baris ke `docs/developer-productivity--utilities.md`.
-3. [`punkpeye-entry.md`](punkpeye-entry.md) — tambahkan ke bagian *Aggregators*/README setelah ada backlink Glama.
-4. Tambahkan pointer di `sandikodev/awesome-mcp-servers`.
+1. [`mcpHQ-entry.json`](mcpHQ-entry.json) — insert it into the **middle** of the mcpHQ `data/servers.json` array, then run `npm run validate && npm run generate && npm run check-generated`.
+2. [`tensorblock-entry.md`](tensorblock-entry.md) — add a row to `docs/developer-productivity--utilities.md`.
+3. [`punkpeye-entry.md`](punkpeye-entry.md) — add to the *Aggregators*/README section once the Glama backlink exists.
+4. Add a pointer in `sandikodev/awesome-mcp-servers`.
 
-Jangan kirim PR dari akun `amalshalih`; repo tujuan dan author harus konsisten dengan identitas `sandikodev`.
+Do not send PRs from the `amalshalih` account; the target repo and author must be consistent with the `sandikodev` identity.

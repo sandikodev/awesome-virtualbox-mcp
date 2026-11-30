@@ -1,49 +1,56 @@
 # awesome-virtualbox-mcp — full context
 
-Snapshot data: 2026-11-30. Sumber metrik: GitHub REST API. Jumlah tool: README masing-masing repo.
+Data snapshot: 2026-11-30. Metrics source: GitHub REST API. Tool counts: each project's README.
 
-## Kesimpulan cepat
+## Quick verdicts
 
-- Komunitas paling aktif: sandraschi/virtualization-mcp (20 star, 137 commit/90 hari, 6 release). Angka 137 hasil pagination GitHub API; hitungan awal 100 hanya halaman pertama.
-- Paling teruji: chryaner/mcp-virtualbox (33 tools, e2e CI, uji manual Windows 11 + VBox 7.2).
-- Tool terbanyak: Rishaad-AWN/mcp-virtualbox (54 tools, serial console, read-only, banyak preset client).
-- Paling aman secara desain: danielharderpi-png/mcp-virtualbox (annotasi MCP, redaksi kredensial, rate limit, PCAP/memory dump).
-- Paling hemat token & terdaftar di MCP Registry: bryanjbelanger/desktop-hypervisor-mcp (9 tools).
-- All-in-one Windows: nonoskygt/TCLLM (MCP HTTP+stdio, REST/OpenAPI, panel web, proxy Playwright, watchdog).
+- Most active community: sandraschi/virtualization-mcp (20 stars, 137 commits/90 days, 6 releases). The figure of 137 comes from GitHub API pagination; the initial count of 100 covered only the first page.
+- Most tested: chryaner/mcp-virtualbox (33 tools, e2e CI, manual testing on Windows 11 + VBox 7.2).
+- Largest tool set: Rishaad-AWN/mcp-virtualbox (54 tools, serial console, read-only mode, many client presets).
+- Safest by design: danielharderpi-png/mcp-virtualbox (MCP annotations, credential redaction, rate limiting, PCAP/memory dumps).
+- Most token-efficient and listed in the MCP Registry: bryanjbelanger/desktop-hypervisor-mcp (9 tools).
+- All-in-one on Windows: nonoskygt/TCLLM (MCP HTTP+stdio, REST/OpenAPI, web panel, Playwright proxy, watchdog).
 
-## Daftar server
+## Server list
 
-1. sandraschi/virtualization-mcp — Python 3.12/FastMCP; VirtualBox + Hyper-V + VMware + Proxmox + libvirt + Windows Sandbox + Docker; webapp + noVNC; MIT.
-2. chryaner/mcp-virtualbox — npm mcp-virtualbox; TypeScript; 33 tools; vision loop; MIT; shared folder guest Windows bermasalah.
-3. Rishaad-AWN/mcp-virtualbox — Go binary; 54 tools; serial console; GUI macro; VBOX_READONLY; MIT; konfigurasi untuk Claude/Antigravity/Cursor/VS Code/Gemini CLI/Codex.
-4. mb85/mcp-virtualbox — Go port 41 tools; VBOX_READONLY; WinRM; lisensi NOASSERTION; stale sejak Jul 2026.
-5. danielharderpi-png/mcp-virtualbox — Python; 32 tools; vbox://vms; annotasi tool; redaksi kredensial; rate limit; forensik; MIT.
-6. bryanjbelanger/desktop-hypervisor-mcp — Go; 9 tools; MCP Registry; .mcpb; VirtualBox + VMware; MIT; tanpa vision loop.
-7. usemanusai/Virtualbox-mcp-server — TypeScript; 38 tools; wajib Vagrant 2.3+; tanpa lisensi; stale sejak Feb 2026.
-8. axcel-blade/VirtualBox-MCP — TypeScript; Guest Control + terminal persisten; MIT; dokumentasi tipis.
-9. fajaryoedha/vbox-mcp — Python + vboxapi; scancode bekerja di boot screen; Linux/XPCOM; pin mcp 1.x.
-10. nonoskygt/TCLLM — Node/Windows; 7 release; REST + MCP + panel + Playwright proxy + watchdog; docs Spanyol.
-11. carterlasalle/system_information_mcp — Python; inventory/deteksi VirtualBox saja, bukan kontrol VM.
+1. sandraschi/virtualization-mcp — Python 3.12/FastMCP; VirtualBox + Hyper-V + VMware + Proxmox + libvirt + Windows Sandbox + Docker; web app + noVNC; MIT.
+2. chryaner/mcp-virtualbox — npm mcp-virtualbox; TypeScript; 33 tools; vision loop; MIT; Windows guest shared folders are problematic.
+3. Rishaad-AWN/mcp-virtualbox — Go binary; 54 tools; serial console; GUI macros; VBOX_READONLY; MIT; configs for Claude/Antigravity/Cursor/VS Code/Gemini CLI/Codex.
+4. mb85/mcp-virtualbox — Go port with 41 tools; VBOX_READONLY; WinRM; NOASSERTION license; stale since Jul 2026.
+5. danielharderpi-png/mcp-virtualbox — Python; 32 tools; vbox://vms; tool annotations; credential redaction; rate limiting; forensics; MIT.
+6. bryanjbelanger/desktop-hypervisor-mcp — Go; 9 tools; MCP Registry; .mcpb; VirtualBox + VMware; MIT; no vision loop.
+7. usemanusai/Virtualbox-mcp-server — TypeScript; 38 tools; requires Vagrant 2.3+; no license listed; stale since Feb 2026.
+8. axcel-blade/VirtualBox-MCP — TypeScript; Guest Control + persistent terminal; MIT; thin documentation.
+9. fajaryoedha/vbox-mcp — Python + vboxapi; scancodes work at the boot screen; Linux/XPCOM; pins mcp 1.x.
+10. nonoskygt/TCLLM — Node/Windows; 7 releases; REST + MCP + panel + Playwright proxy + watchdog; Spanish documentation.
+11. carterlasalle/system_information_mcp — Python; VirtualBox detection and VM inventory only, not VM control.
 
-## Blindspot lintas ekosistem
+## Cross-ecosystem blind spots
 
-- Tidak ada server resmi Oracle; bus factor umumnya 1.
-- Guest VM sering tertukar dengan desktop host Windows.
-- vboxwebsrv tanpa auth pada port 18083.
-- Kredensial guest bisa bocor lewat argumen VBoxManage guestcontrol.
-- Drift protokol MCP 2026-07-28 memecah sebagian client.
-- Jumlah tool tidak sama dengan kualitas atau verifikasi.
-- Path Windows dan dokumentasi non-Inggris sering menyebabkan error config.
-- Link rot: violet-05/xiaozhi-butler- sudah 404.
+- No official Oracle MCP server; the usual bus factor is 1.
+- Guest VMs are often confused with the Windows host desktop.
+- vboxwebsrv runs anonymously on port 18083.
+- Guest credentials can leak through VBoxManage guestcontrol arguments.
+- The 2026-07-28 MCP protocol revision breaks some clients.
+- Tool count does not equal quality or verification.
+- Windows paths and non-English documentation often cause configuration errors.
+- Link rot: violet-05/xiaozhi-butler- is already 404.
+
+## Environment-first steering
+
+Recommendations are gated by a JEV/Laya-shaped decision layer. The agent must first collect the user's confirmed host, guest, workflow, client, and safety facts, then call assess_environment. Missing required fields return needs_input; unconfirmed gate facts return review. Only route=auto permits ranking. Exact requirements are enforced by deterministic hard gates in data/steering.json; only soft fit signals are scored. Never infer a value from stars, README tone, or a previous session.
+
+Read docs/steering.md and data/steering.json for the full agent contract, required fields, gates, and weights.
 
 ## Mini MCP server
 
-Lima tool read-only, tidak memanggil VBoxManage:
+Six read-only tools backed by local data only; it never invokes VBoxManage:
 
 - list_virtualbox_mcp_servers
 - compare_servers
 - get_blindspots
+- assess_environment
 - recommend_for_client
 - status
 
-Baca docs/matrix.md, docs/blindspots.md, docs/verdicts.md, dan docs/clients/ untuk detail.
+Read docs/matrix.md, docs/blindspots.md, docs/verdicts.md, docs/steering.md, and docs/clients/ for detail.

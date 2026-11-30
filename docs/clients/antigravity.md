@@ -1,6 +1,6 @@
 # Google Antigravity (App / IDE / CLI)
 
-Antigravity memakai `mcp_config.json` dengan key `mcpServers`.
+Antigravity uses `mcp_config.json` with the `mcpServers` key.
 
 - App/IDE: `Customizations → MCP Servers → View raw config`
 - CLI: `~/.gemini/config/mcp_config.json`
@@ -17,6 +17,6 @@ Antigravity memakai `mcp_config.json` dengan key `mcpServers`.
 }
 ```
 
-Di CLI, jalankan `agy` lalu `/mcp` untuk melihat status. Antigravity melakukan lazy loading untuk tool secara default, jadi 5 tool ini tidak membebani system prompt.
+In the CLI, run `agy` then `/mcp` to see the status. Antigravity lazy-loads tools by default, so these 6 tools do not burden the system prompt.
 
-Opsi berguna: `enabledTools`, `disabledTools`, `timeoutSeconds`, dan `tools.<name>.eager`.
+Useful options: `enabledTools`, `disabledTools`, `timeoutSeconds`, and `tools.<name>.eager`.

@@ -35,11 +35,11 @@ jobs:
           delete-branch: true
           title: "chore: refresh VirtualBox MCP metrics"
           body: |
-            Metrik star, fork, kontributor, release, commit 90 hari, dan tanggal push
-            di-refresh otomatis dari GitHub REST API.
+            Stars, forks, contributors, releases, commits/90 days, and push dates
+            were refreshed automatically from the GitHub REST API.
 
-            - [x] Data divalidasi oleh `scripts/validate_data.py`
-            - [ ] Maintainer meninjau perubahan yang tidak wajar
+            - [x] Data validated by `scripts/validate_data.py`
+            - [ ] Maintainer reviews unexpected changes
           labels: automation, data
           committer: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
           author: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>

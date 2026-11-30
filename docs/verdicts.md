@@ -1,8 +1,8 @@
-# Verdict (heuristik, bukan benchmark)
+# Verdict (heuristic, not a benchmark)
 
-Skor di bawah ini adalah **pendekatan** untuk membantu memilih, bukan pengukuran laboratorium. Toleransi ±5 poin. Bobot: Activity 25 · Coverage 25 · Verified 20 · Safety 15 · Portability 10 · Docs 5.
+The scores below are **approximations** to help with selection, not laboratory measurements. Tolerance ±5 points. Weights: Activity 25 · Coverage 25 · Verified 20 · Safety 15 · Portability 10 · Docs 5.
 
-| Server | Act | Cov | Ver | Safe | Port | Docs | Total | Kelas |
+| Server | Act | Cov | Ver | Safe | Port | Docs | Total | Class |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
 | chryaner/mcp-virtualbox | 22 | 22 | 20 | 8 | 9 | 5 | **86** | A |
 | sandraschi/virtualization-mcp | 25 | 21 | 16 | 8 | 8 | 5 | **83** | A |
@@ -16,16 +16,16 @@ Skor di bawah ini adalah **pendekatan** untuk membantu memilih, bukan pengukuran
 | fajaryoedha/vbox-mcp | 8 | 14 | 6 | 6 | 5 | 3 | **42** | C |
 | usemanusai/Virtualbox-mcp-server | 4 | 14 | 6 | 6 | 6 | 4 | **40** | C |
 
-## Cara membaca
+## How to read this
 
-- **A** — layak jadi default untuk mayoritas pengguna.
-- **B** — kuat di satu dimensi, tapi ada trade-off jelas.
-- **C** — masih bisa dipakai untuk kebutuhan sempit; periksa blindspot dulu.
+- **A** — suitable as the default for most users.
+- **B** — strong in one dimension, but with clear trade-offs.
+- **C** — still usable for narrow needs; check the known blind spots first.
 
-Tiga kesimpulan yang paling sering salah paham:
+Three conclusions that are most often misunderstood:
 
-1. **Paling aktif ≠ paling lengkap.** `sandraschi` menang activity, `Rishaad-AWN` menang jumlah tool.
-2. **Paling banyak tool ≠ paling teruji.** `chryaner` menang verified lewat e2e CI dan uji manual Windows.
-3. **Paling aman ≠ paling populer.** `danielharderpi-png` menang safety berkat annotasi + redaksi kredensial, tapi star-nya 0.
+1. **Most active ≠ most complete.** `sandraschi` wins on activity, `Rishaad-AWN` wins on tool count.
+2. **Most tools ≠ best verified.** `chryaner` wins on verified via e2e CI and manual Windows testing.
+3. **Safest ≠ most popular.** `danielharderpi-png` wins on safety thanks to annotations + credential redaction, but has 0 stars.
 
-Perbarui skor ini saat workflow `refresh.yml` mengubah metrik. Sertakan tanggal di setiap perubahan.
+Update these scores when the `refresh.yml` workflow changes metrics. Include a date with every change.

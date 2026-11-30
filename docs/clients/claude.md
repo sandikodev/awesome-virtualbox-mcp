@@ -6,7 +6,7 @@
 claude mcp add --scope user awesome-vbox -- node C:\mcp\awesome-virtualbox-mcp\mcp\dist\index.js
 ```
 
-Atau di `.mcp.json` proyek:
+Or in the project's `.mcp.json`:
 
 ```json
 {
@@ -21,9 +21,9 @@ Atau di `.mcp.json` proyek:
 
 ## Claude Desktop
 
-Sunting `claude_desktop_config.json` dengan blok `mcpServers` yang sama, lalu restart aplikasi.
+Edit `claude_desktop_config.json` with the same `mcpServers` block, then restart the app.
 
-Permission yang disarankan di `.claude/settings.json`:
+Recommended permissions in `.claude/settings.json`:
 
 ```json
 {

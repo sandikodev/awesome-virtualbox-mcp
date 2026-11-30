@@ -2,7 +2,7 @@
 
 ## Cursor
 
-`~/.cursor/mcp.json` (global) atau `.cursor/mcp.json` (proyek):
+`~/.cursor/mcp.json` (global) or `.cursor/mcp.json` (project):
 
 ```json
 {
@@ -18,9 +18,9 @@
 
 ## VS Code
 
-Perhatikan: VS Code memakai key **`servers`**, bukan `mcpServers`.
+Note: VS Code uses the **`servers`** key, not `mcpServers`.
 
-`.vscode/mcp.json` atau lewat *MCP: Open User Configuration*:
+`.vscode/mcp.json` or via *MCP: Open User Configuration*:
 
 ```json
 {

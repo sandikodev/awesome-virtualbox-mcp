@@ -6,7 +6,7 @@ import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js"
 const entry = new URL("../dist/index.js", import.meta.url).pathname;
 const cleanEnv = Object.fromEntries(Object.entries(process.env).filter(([, value]) => value !== undefined));
 
-test("server stdio mengekspos lima tool read-only", async (t) => {
+test("stdio server exposes six read-only tools", async (t) => {
   const client = new Client({ name: "awesome-virtualbox-mcp-test", version: "1.0.0" });
   const transport = new StdioClientTransport({
     command: process.execPath,
@@ -20,6 +20,7 @@ test("server stdio mengekspos lima tool read-only", async (t) => {
   assert.deepEqual(
     tools.map((tool) => tool.name).sort(),
     [
+      "assess_environment",
       "compare_servers",
       "get_blindspots",
       "list_virtualbox_mcp_servers",
@@ -33,4 +34,12 @@ test("server stdio mengekspos lima tool read-only", async (t) => {
   assert.equal(response.isError, undefined);
   assert.match(response.content[0].text, /awesome-virtualbox-mcp/);
   assert.equal(response.structuredContent.serverCount, 11);
+
+  const gated = await client.callTool({
+    name: "recommend_for_client",
+    arguments: { profile: {} },
+  });
+  assert.equal(gated.isError, undefined);
+  assert.equal(gated.structuredContent.route, "needs_input");
+  assert.deepEqual(gated.structuredContent.recommendations, []);
 });

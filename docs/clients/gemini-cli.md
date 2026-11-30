@@ -4,7 +4,7 @@
 gemini mcp add -s user awesome-vbox node C:\mcp\awesome-virtualbox-mcp\mcp\dist\index.js
 ```
 
-Atau tambahkan ke `~/.gemini/settings.json`:
+Or add to `~/.gemini/settings.json`:
 
 ```json
 {
@@ -17,4 +17,4 @@ Atau tambahkan ke `~/.gemini/settings.json`:
 }
 ```
 
-Cek dengan `/mcp` di dalam sesi Gemini CLI.
+Check with `/mcp` inside a Gemini CLI session.

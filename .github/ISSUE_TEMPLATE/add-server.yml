@@ -1,5 +1,5 @@
 name: Add MCP server
-description: Usulkan server MCP VirtualBox baru ke indeks ini.
+description: Propose a new VirtualBox MCP server for this index.
 title: "add: <repo/server>"
 labels: ["new-server"]
 body:
@@ -20,21 +20,21 @@ body:
   - type: textarea
     id: scope
     attributes:
-      label: Mengapa ini MCP server VirtualBox?
-      description: Sertakan transport, tool utama, dan client yang didukung.
+      label: Why is this a VirtualBox MCP server?
+      description: Include the transport, main tools, and supported clients.
     validations:
       required: true
   - type: textarea
     id: evidence
     attributes:
-      label: Bukti aktif & terverifikasi
-      description: Tanggal push terakhir, release, CI/e2e, atau hasil uji di host Windows/Linux.
+      label: Evidence of activity and verification
+      description: Last push date, releases, CI/e2e results, or test results on Windows/Linux hosts.
     validations:
       required: true
   - type: textarea
     id: blindspots
     attributes:
-      label: Blindspot yang diketahui
-      description: Kapan sebaiknya server ini TIDAK dipakai?
+      label: Known blind spots
+      description: When should this server NOT be used?
     validations:
       required: true

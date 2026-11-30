@@ -1,6 +1,6 @@
 # Pi coding agent
 
-Pi mendukung MCP secara native (stdio dan streamable HTTP).
+Pi supports MCP natively (stdio and streamable HTTP).
 
 ```bash
 pi mcp add awesome-vbox -- node C:/mcp/awesome-virtualbox-mcp/mcp/dist/index.js
@@ -8,7 +8,7 @@ pi mcp list
 pi
 ```
 
-Atau sunting `~/.pi/agent/mcp.json` (user) / `.pi/mcp.json` (proyek, perlu project trust):
+Or edit `~/.pi/agent/mcp.json` (user) / `.pi/mcp.json` (project, requires project trust):
 
 ```json
 {
@@ -16,10 +16,10 @@ Atau sunting `~/.pi/agent/mcp.json` (user) / `.pi/mcp.json` (proyek, perlu proje
     "awesome-vbox": {
       "command": "node",
       "args": ["C:/mcp/awesome-virtualbox-mcp/mcp/dist/index.js"],
-      "description": "Peta netral MCP server VirtualBox: fitur, aktivitas, dan blindspot."
+      "description": "Neutral map of VirtualBox MCP servers: features, activity, and blind spots."
     }
   }
 }
 ```
 
-Pi memakai exposure `codemode` secara default. Jika ingin tool terlihat langsung, set `"exposure": "direct"` atau `"toolExposure"` untuk tool tertentu. `/reload` setelah mengubah config di luar sesi.
+Pi uses `codemode` exposure by default. If you want tools visible directly, set `"exposure": "direct"` or `"toolExposure"` for specific tools. Run `/reload` after changing config outside the session.
