@@ -4,119 +4,76 @@ This file was published as [LiberNT issue #1083](https://github.com/LiberNT/Libe
 
 ## Title
 
-Installed system partition is 1.9 GiB on a 16 GiB GPT disk after upgrade-style setup; ISO boot path needs workarounds in VirtualBox on a Hyper-V host
+Bootable ISO does not boot when an installed VHD is also attached, even with boot priority set
 
 ## Body
 
 ### Summary
 
-When running LiberNT in VirtualBox 7.2.22 with a 16 GiB GPT virtual disk, the installed guest reported only a 1.9 GiB NTFS system partition. The virtual disk capacity was correct, but the installed partition did not use the available space. Booting the installer ISO also required optical/DVD attachment and, for WinPE testing, a temporary switch from EFI to BIOS firmware. The installed OS itself booted normally after the partition was extended offline.
+I installed LiberNT into a small (~2 GB) VHD initially, only to test the installer ISO with the smallest practical VM specification. That installation completed normally. I then raised the VM resources step by step — CPU, VRAM, processor count, RAM, and finally the disk size up to 16 GB — to find a stable minimal configuration.
 
-I am reporting this as an investigation request rather than asserting a single root cause. The workaround succeeded, but it may be compensating for an installer sizing issue, boot-media handling issue, a VirtualBox-on-Hyper-V firmware issue, or a combination of these.
+After the disk was enlarged, Disk Management inside the installed LiberNT sees the 16 GB disk correctly, but the volume that contains the OS is still about 2 GB. The virtual disk grew; the system volume did not, so it needs to be stretched.
 
-### Environment
+My intended next step was to stretch that volume from a bootable recovery environment, the same way I would with a mainstream Windows or Linux system using recovery/WinPE media. This is where the actual problem starts: when the installed VHD and the LiberNT bootable ISO are both attached to the VM, the machine will not boot from the ISO, even after I set the ISO as the boot device. I do not know the cause.
 
-- Architecture: amd64
-- Build type: release, clang
-- Build shown by setup: `LiberNT CIAA 7-amd64-dev 20261128-80f8bbe`
-- Build identifier from the ISO name: `LiberNT-clang-amd64-release-80f8bbea540.iso`
-- Host: Windows 11, VirtualBox 7.2.22r175245
-- Host virtualization: Hyper-V is active; `VBox.log` contains `Provider = "HyperV"`, `NEM:` lines, and `CPUM: Enabled fixed-range MTRRs and 16 (virtualized) variable-range MTRRs`
-- VM: `LiberNT`, firmware EFI, Secure Boot off, no snapshots
-- Virtual disk: `LiberNT.vdi`, 16384 MB, GPT
-- Storage controller: AHCI port 0 for the installed disk
+As a workaround I extended the VHD from the Windows host with `diskpart`. The same installed system then booted normally with a ~15.9 GiB volume. That confirms the OS and its partition were healthy and could be extended, but it does not solve the bootable-media problem. Booting into the LiberNT bootable environment is the issue I want to raise here, not the resize itself.
+
+### Chronology
+
+1. Created a VM with a ~2 GB VHD and installed LiberNT from the ISO. The goal was only to test the installer with minimal specs, and the install succeeded.
+2. Gradually increased CPU, VRAM, processor count, RAM, and the virtual disk size, ending at a 16 GB disk, to reach a stable minimal configuration.
+3. Booted the installed system and checked Disk Management: the disk is 16 GB, but the OS volume is still ~2 GB. It needs to be stretched.
+4. To stretch a system volume, I expected to boot from a bootable/recovery environment, as is common with Windows and Linux recovery or WinPE media.
+5. Attached the LiberNT bootable ISO while the installed VHD remained attached, and set the ISO as the first boot device. The VM still did not boot into the bootable ISO. Changing boot priority did not help.
+6. Workaround: on the Windows host running VirtualBox, I attached the VHD with elevated `diskpart`, extended the partition and NTFS volume, detached it, and booted the VM again. The OS booted normally at ~15.9 GiB.
 
 ### Expected behavior
 
-1. `INSTALL.md` says Setup can create, delete, format, shrink, and extend partitions. On a 16 GiB target disk, I expected the installed system partition to use the disk, or the documented reason for keeping it at 1.9 GiB to be visible.
-2. The bootable ISO should boot through a documented, supported firmware and attachment path.
-3. After installation, a 16 GiB virtual disk should not leave roughly 14 GiB unallocated without explanation.
-
-I am not claiming that LiberNT Setup cannot resize partitions in general. PR #122 verified shrink/grow behavior on LiberNT against Windows 11. This report asks why that capability did not produce a full-disk partition in this detected-installation path.
+With the installed VHD and the LiberNT bootable ISO both attached, selecting the ISO as the boot device should boot into the LiberNT bootable/recovery environment, where the system volume can be extended. I would also like to know the supported way to extend the system volume after an installed VHD has been enlarged.
 
 ### Actual behavior
 
-Before the fix, the disk layout was:
+The VM continues to boot into the installed system instead of the bootable ISO. Setting the ISO as the first boot device does not change this. I could only complete the volume stretch from the Windows host with `diskpart`, not from the bootable environment I expected to use.
+
+Layout evidence before and after the workaround:
 
 ```text
-Disk: 33554432 sectors, 16.0 GiB
+Before:
+Disk: 33554432 sectors, 16.0 GiB, GPT
 P1: 2048    - 206847   100.0 MiB  EF00  EFI system partition
 P2: 206848  - 239615   16.0 MiB   0C01  Microsoft reserved
-P3: 239616  - 4192255  1.9 GiB    0700  Basic data partition
-```
+P3: 239616  - 4192255  1.9 GiB    0700  Basic data partition (OS volume)
 
-The installed OS was on partition 3. WinPE setup identified it as:
-
-```text
-Drive 0 Partition 3 - LiberNT 7-amd64-dev 20261128-80F8bbe
-```
-
-The ISO contained Windows PE-style installer media:
-
-```text
-boot.wim
-bootmgr
-setup.exe
-EFI/boot/bootx64.efi
-EFI/LiberNT/Boot/winload.efi
-```
-
-Boot observations:
-
-- ISO attached through a USB-storage path was marked `temp eject`; boot fell through to the installed disk.
-- ISO attached as optical/DVD media was reachable.
-- A temporary BIOS firmware boot reached the WinPE installer environment.
-- Restoring EFI firmware preserved the installed OS boot path.
-- GUI input inside WinPE was unreliable; one accidental installer click caused a runaway setup process and the VM was powered off without applying an install.
-
-The VirtualBox log evidence overlaps with the Hyper-V/MTRR issue described in #68. I am not claiming that this is the same failure: the installed EFI OS booted successfully here, while the boot ISO path was the fragile part. I include the log details because they may explain part of the boot behavior.
-
-Documentation note: `INSTALL.md` states that Setup can create, delete, format, shrink, and extend partitions, and PR #122 verified shrink/grow behavior. The WinPE run here detected an existing installation and offered only the upgrade-style path on the 1.9 GiB partition. I did not find a supported in-guest step in that path to extend it into the remaining free space, so I used the offline host-side method described below.
-
-### Workaround used
-
-No guest credentials were passed in command-line arguments. No snapshot or installer change was applied.
-
-1. Backed up the VDI.
-2. Cloned VDI to VHD with `VBoxManage clonehd`.
-3. Attached the VHD on the Windows host with elevated `diskpart`.
-4. Ran `select disk`, `select partition 3`, `extend`.
-5. Verified partition and NTFS sizes, detached the VHD.
-6. Verified GPT offline with `gdisk`.
-7. Cloned the VHD back to VDI and swapped the VM to it.
-8. Booted the installed OS successfully.
-
-After the workaround:
-
-```text
-P3: 239616 - 33554398, 15.9 GiB
+After the host-side extend:
+P3: 239616  - 33554398  15.9 GiB
 NTFS volume: 17057167360 bytes
 ```
 
-The same installed system booted to the desktop afterward.
+The installed system booted normally after the extend. No installer or snapshot change was applied, and no guest credentials were passed in command-line arguments.
 
 ### Questions for maintainers
 
-1. Is a 1.9 GiB system partition expected when installing to a larger disk?
-2. Given that Setup documents shrink/extend support, why did this upgrade-style path leave roughly 14 GiB unallocated?
-3. Is there a supported in-guest extend step for an already installed system on GPT/NTFS?
-4. Which ISO boot paths are supported in VirtualBox: USB storage, optical/DVD, EFI, BIOS, or a subset?
-5. Is `EFI/LiberNT/Boot/winload.efi` intended to be the normal EFI boot entry for this ISO?
-6. Are there known WinPE input issues under VirtualBox that should be documented?
-7. Does LiberNT distinguish between VHD and VDI boot layouts, or is the format irrelevant to the boot manager?
+1. Why does the bootable ISO not boot when the installed VHD is also attached, even with boot priority set to the ISO?
+2. Which attachment path and firmware combination is supported for booting the ISO on a VM that already has an installed disk (USB storage, optical/DVD, EFI, BIOS, or a subset)?
+3. What is the supported way to extend the system volume after enlarging an installed VHD — from the bootable/WinPE environment, or in-guest?
+4. Is `EFI/LiberNT/Boot/winload.efi` the intended EFI boot entry for this ISO?
+5. Does LiberNT treat VHD and VDI boot layouts differently, or is the disk format irrelevant to the boot path?
+
+### Environment notes
+
+- Architecture: amd64, release build (clang)
+- Build shown by setup: `LiberNT CIAA 7-amd64-dev 20261128-80f8bbe`
+- ISO name: `LiberNT-clang-amd64-release-80f8bbea540.iso`
+- Host: Windows 11, VirtualBox 7.2.22r175245
+- VM firmware: EFI, Secure Boot off, no snapshots
+- The host had Hyper-V active; `VBox.log` shows `Provider = "HyperV"`, `NEM:` lines, and `CPUM: Enabled fixed-range MTRRs and 16 (virtualized) variable-range MTRRs`. I am listing this as environment context only, not as a conclusion about the cause. The installed EFI OS itself booted fine.
 
 ### Related issues reviewed
 
-- #591 — ISO bootcd installer image fails to boot properly in UEFI mode on real hardware. A maintainer noted that the UEFI boot store and `winload.efi` were added to the ISO tree in builds from 2026-11-25 onward. This report uses a 20261128 build and VirtualBox rather than a real-hardware USB writer, so it may be distinct.
-- #717 — Boot hang/freeze/loop with a second-stage issue when booting the ISO from USB, while CD/Ventoy paths behaved differently. This is the closest match to the USB-versus-optical observation here, though on different hardware/hypervisors.
-- #68 — UEFI boot mode not supported on VirtualBox. It documents a VirtualBox firmware MTRR crash on Hyper-V hosts and the `VBoxInternal/CPUM/MtrrVarCountIsVirtual` workaround. The VM log here shows the same Hyper-V/NEM and 16-variable-MTRR environment, but the installed EFI OS booted successfully, so this report does not duplicate the black-screen case.
-- #572 — Setup from bootcd on BIOS fails at "Installing the bootloader" on a VHDX target, works on VHD. It confirms that virtual disk format and sector geometry can affect bootloader installation. This report used VDI/VHD conversions only for offline repair and did not observe that exact setup error.
-- #678 — Feature request to let the Windows-hosted installer select an existing partition. It is related to the upgrade-only behavior seen in WinPE setup, but this report is about partition sizing and boot media rather than partition selection UI.
-- PR #122 — Verified NTFS shrink and grow inside LiberNT against Windows 11. This is why the report asks about the specific upgrade-style path rather than claiming that resize support is absent.
-- PR #784 — Current live media carries `boot.wim` and behaves like Windows PE, matching the ISO structure observed here.
+- #591 — UEFI ISO boot failures on real hardware, with `winload.efi` and the boot store added to ISO builds from 2026-11-25 onward. This report uses a 20261128 build in VirtualBox, so it may be distinct.
+- #717 — Second-stage boot problems when booting the ISO from USB while CD/Ventoy paths behaved differently. Close to the boot-media observation here, though on different hardware/hypervisors.
+- #68 — VirtualBox UEFI black screen on Hyper-V hosts involving MTRR behavior. The host environment overlaps, but the installed EFI OS booted here, so this is not the same observed failure.
+- #572 — Bootloader installation differs between VHDX and VHD on BIOS Hyper-V VMs. Relevant to media-format sensitivity, not the same error.
+- #678 — Installer partition-selection feature request. Related to existing-installation handling, but not the bootable-media problem described here.
 
-### Evidence notes
-
-The resize result was verified offline with `gdisk` and in Windows with `Get-Partition` / `Get-Volume`. The VM booted successfully after the swap. The original VDI and temporary repair files were retained during verification and removed only afterward at the operator's request.
-
-I can provide additional logs, raw GPT dumps, or a minimal reproduction ISO/disk set if useful.
+The resize result was verified offline with `gdisk` and in Windows with `Get-Partition` / `Get-Volume`. I can provide additional logs, raw GPT dumps, or a minimal reproduction set if useful.
