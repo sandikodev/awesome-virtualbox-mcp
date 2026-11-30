@@ -23,7 +23,7 @@ Offline fixtures make the discovery logic testable without network access. Netwo
 
 ## Latest run
 
-The `2026-11-30` run found 23 entries: 12 new candidates for review, 10 known repositories seen again, and 1 self-excluded entry. Glama was skipped because no API key was configured. See [`docs/discovery-report.md`](../discovery-report.md) for the dated table.
+The `2026-11-30` run found 23 entries: 12 new candidates for review, 10 known repositories seen again, and 1 self-excluded entry. Glama was skipped because no API key was configured. See [`docs/discovery-report.md`](discovery-report.md) for the dated table.
 
 Newly surfaced examples include `guimadaleno/vma`, `sandraschi/vmcraft`, `centimos01/vbox-mcp`, and `kazuyakuza/vm-ssh-mcp`. None were promoted automatically. Each needs a license check, tool-list check, client-support check, and evidence review before entering the curated index.
 
@@ -32,8 +32,8 @@ Newly surfaced examples include `guimadaleno/vma`, `sandraschi/vmcraft`, `centim
 - All HTTP calls are `GET` requests to public APIs. No tokens are sent to GitHub or the Registry.
 - Glama requires an API key and its data license requires visible attribution and a link to each Glama listing wherever it is displayed. The report includes that notice.
 - `no_github_repo`, `license_unknown`, `stale`, and `registry_claim_unverified` risk flags make weak candidates obvious.
-- Promotion into `data/servers.json` remains a human decision with a reviewable diff.
+- Promotion into `data/servers.json` remains a human decision with a reviewable diff from [`docs/promotion.md`](promotion.md).
 
 ## Next step
 
-After a candidate is promoted, the decision engine ranks it under the same hard gates as every other server. Discovery does not relax those gates.
+Use `scripts/promote_candidate.py --candidate <repo>` to print a proposed patch after manual review. The tool refuses weak entries and never writes the curated index. After a candidate is promoted, the decision engine ranks it under the same hard gates as every other server. Discovery does not relax those gates.

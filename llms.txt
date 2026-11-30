@@ -10,12 +10,14 @@
 - [Capabilities and boundaries](docs/capabilities.md): what works today and what does not.
 - [Architecture and roadmap](docs/architecture.md): discovery, decision, provisioning, verification, operations layers.
 - [Live discovery](docs/discovery.md): read-only GitHub/Registry/Glama review queue.
+- [Promotion](docs/promotion.md): reviewable index diff; no automatic snapshot edits.
 - [Decision adapter](docs/decision-adapter.md): typed soft judgments that cannot override hard gates.
 - [Provisioning](docs/provisioning.md): pinned plan, explicit approval, backup, rollback.
-- [Verification](docs/verification.md): post-install MCP smoke test with evidence log.
+- [Verification](docs/verification.md): post-install smoke test with evidence and advisory feedback.
 - [Environment-first steering](docs/steering.md): agent contract for gated recommendations.
 - [100-case simulation results](docs/simulations.md): executed validation with captured evidence in simulations/.
 - [Disk-expansion runbook](docs/runbooks/disk-expansion.md): first end-to-end operator scenario.
+- [Guest operations contract](docs/guest-operations.md): approval-bound, non-executing operation scaffold.
 - [Data](data/servers.json): server index source of truth.
 - [Steering rules](data/steering.json): required profile fields, hard gates, and weights.
 - [Mini MCP server](mcp/README.md): six read-only discovery tools.

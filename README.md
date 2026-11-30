@@ -26,7 +26,7 @@ Full detail: [`docs/matrix.md`](docs/matrix.md) · known blind spots: [`docs/bli
 
 ## Architecture, capabilities, and runbooks
 
-This repository is the decision core of a larger agentic workflow. The read-only MCP server decides which external MCP to use; the surrounding scripts implement the rest of the loop with explicit approval gates. See [`docs/capabilities.md`](docs/capabilities.md) for what works today, [`docs/architecture.md`](docs/architecture.md) for the layer map, [`docs/discovery.md`](docs/discovery.md) for live candidate discovery, [`docs/decision-adapter.md`](docs/decision-adapter.md) for the optional Jev/Laya-shaped adapter, [`docs/provisioning.md`](docs/provisioning.md) for consent-gated installation, [`docs/verification.md`](docs/verification.md) for post-install smoke tests, [`docs/simulations.md`](docs/simulations.md) plus [`simulations/`](simulations/) for the completed 100-case validation, and [`docs/runbooks/disk-expansion.md`](docs/runbooks/disk-expansion.md) for the first end-to-end operator scenario.
+This repository is the decision core of a larger agentic workflow. The read-only MCP server decides which external MCP to use; the surrounding scripts implement the rest of the loop with explicit approval gates. See [`docs/capabilities.md`](docs/capabilities.md) for what works today, [`docs/architecture.md`](docs/architecture.md) for the layer map, [`docs/discovery.md`](docs/discovery.md) for live candidate discovery, [`docs/promotion.md`](docs/promotion.md) for review-only index patches, [`docs/decision-adapter.md`](docs/decision-adapter.md) for the optional Jev/Laya-shaped adapter, [`docs/provisioning.md`](docs/provisioning.md) for consent-gated installation, [`docs/verification.md`](docs/verification.md) for post-install smoke tests and advisory feedback, [`docs/simulations.md`](docs/simulations.md) plus [`simulations/`](simulations/) for the completed 100-case validation, [`docs/runbooks/disk-expansion.md`](docs/runbooks/disk-expansion.md) for the first end-to-end operator scenario, and [`docs/guest-operations.md`](docs/guest-operations.md) for the non-executing operation contract.
 
 ## Environment-first steering
 
@@ -80,11 +80,13 @@ See [`CONTRIBUTING.md`](CONTRIBUTING.md). The most valuable contributions are bl
 - Capabilities and boundaries: [`docs/capabilities.md`](docs/capabilities.md)
 - Architecture and roadmap: [`docs/architecture.md`](docs/architecture.md)
 - Live discovery: [`docs/discovery.md`](docs/discovery.md) and [`docs/discovery-report.md`](docs/discovery-report.md)
+- Review-only promotion: [`docs/promotion.md`](docs/promotion.md)
 - Optional decision adapter: [`docs/decision-adapter.md`](docs/decision-adapter.md)
 - Consent-gated provisioning: [`docs/provisioning.md`](docs/provisioning.md)
 - Post-install verification: [`docs/verification.md`](docs/verification.md)
 - 100-case simulation results: [`docs/simulations.md`](docs/simulations.md) and [`simulations/`](simulations/)
 - Disk-expansion runbook: [`docs/runbooks/disk-expansion.md`](docs/runbooks/disk-expansion.md)
+- Guest operations contract: [`docs/guest-operations.md`](docs/guest-operations.md)
 - Agent-readable summaries: [`llms.txt`](llms.txt) / [`llms-full.txt`](llms-full.txt)
 - Ready-to-use external list submissions: [`prs/`](prs/)
 

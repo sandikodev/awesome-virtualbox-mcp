@@ -5,17 +5,24 @@ import { spawn } from "node:child_process";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
 import os from "node:os";
+import { buildFeedback } from "./lib/verify-feedback.mjs";
 
 const CONFIG = process.env.OPENCODE_CONFIG ?? path.join(os.homedir(), ".config", "opencode", "opencode.json");
 const serverName = process.argv[2] ?? process.env.AWESOME_VBOX_VERIFY_SERVER;
 if (!serverName) {
-  console.error("usage: node scripts/verify_install.mjs <server-name> [--out PATH]");
+  console.error("usage: node scripts/verify_install.mjs <server-name> [--out PATH] [--feedback PATH]");
   process.exit(2);
 }
 const outIndex = process.argv.indexOf("--out");
 const OUT = outIndex >= 0
   ? process.argv[outIndex + 1]
   : path.join(os.tmpdir(), "opencode", `verify-${serverName}.json`);
+const feedbackIndex = process.argv.indexOf("--feedback");
+const FEEDBACK = feedbackIndex >= 0
+  ? process.argv[feedbackIndex + 1]
+  : OUT.endsWith(".json")
+    ? OUT.replace(/\.json$/, "-feedback.json")
+    : `${OUT}.feedback.json`;
 
 const config = JSON.parse(readFileSync(CONFIG, "utf8"));
 const entry = config?.mcp?.servers?.[serverName];
@@ -127,7 +134,11 @@ try {
 }
 
 mkdirSync(path.dirname(OUT), { recursive: true });
+mkdirSync(path.dirname(FEEDBACK), { recursive: true });
 writeFileSync(OUT, JSON.stringify({ report, transcript: log }, null, 2) + "\n", "utf8");
+const feedback = buildFeedback(report, OUT);
+writeFileSync(FEEDBACK, JSON.stringify(feedback, null, 2) + "\n", "utf8");
 console.log(JSON.stringify(report, null, 2));
 console.log(`Evidence: ${OUT}`);
+console.log(`Feedback: ${FEEDBACK}`);
 if (report.verdict !== "pass") process.exitCode = 1;

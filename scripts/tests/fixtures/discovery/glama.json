@@ -1,0 +1,14 @@
+{
+  "data": [
+    {
+      "slug": "glama-vbox",
+      "description": "A VirtualBox MCP server listed on Glama",
+      "url": "https://glama.ai/mcp/servers/glama-vbox"
+    },
+    {
+      "slug": "glama-calendar",
+      "description": "A calendar server with no virtualization terms",
+      "url": "https://glama.ai/mcp/servers/glama-calendar"
+    }
+  ]
+}

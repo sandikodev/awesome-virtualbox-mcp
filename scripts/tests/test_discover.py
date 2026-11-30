@@ -22,8 +22,15 @@ def digest(path: Path) -> str:
 
 
 class DiscoveryTests(unittest.TestCase):
-    def run_script(self, fixtures: Path, out_json: Path, out_md: Path) -> subprocess.CompletedProcess[str]:
+    def run_script(
+        self,
+        fixtures: Path,
+        out_json: Path,
+        out_md: Path,
+        extra_env: dict[str, str] | None = None,
+    ) -> subprocess.CompletedProcess[str]:
         env = {key: value for key, value in os.environ.items() if key != "GLAMA_API_KEY"}
+        env.update(extra_env or {})
         return subprocess.run(
             [
                 sys.executable,
@@ -64,6 +71,25 @@ class DiscoveryTests(unittest.TestCase):
             self.assertIn("https://github.com/example/new-vbox-mcp", report)
             self.assertNotIn("api.github.com/search", report)
         self.assertEqual(digest(SERVERS), before)
+
+    def test_glama_is_attributed_when_a_key_is_present(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            output = Path(temp)
+            result = self.run_script(
+                FIXTURES,
+                output / "candidates.json",
+                output / "report.md",
+                extra_env={"GLAMA_API_KEY": "test-key"},
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            payload = json.loads((output / "candidates.json").read_text(encoding="utf-8"))
+            self.assertTrue(payload["sources"]["glama"]["status"].startswith("ok"))
+            glama_items = [item for item in payload["candidates"] if item["source"] == "glama"]
+            self.assertEqual(len(glama_items), 1)
+            self.assertIn("no_github_repo", glama_items[0]["riskFlags"])
+            report = (output / "report.md").read_text(encoding="utf-8")
+            self.assertIn("Glama attribution", report)
+            self.assertIn("https://glama.ai/mcp/servers/glama-vbox", report)
 
     def test_missing_fixture_is_recorded_not_fatal(self) -> None:
         with tempfile.TemporaryDirectory() as temp:

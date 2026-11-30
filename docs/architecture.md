@@ -1,6 +1,6 @@
 # Architecture and roadmap
 
-Status: **layers 1–4 implemented; layer 5 partially implemented (read-only diagnosis and planning, no guest mutation)**. This document records the architecture for turning `awesome-virtualbox-mcp` from a read-only index into the decision core of a larger agentic workflow. It is based on the design discussion of `2026-11-30`.
+Status: **layers 1–4 implemented; layer 5 has read-only diagnosis, planning, and a contract scaffold, but no guest mutation**. This document records the architecture for turning `awesome-virtualbox-mcp` from a read-only index into the decision core of a larger agentic workflow. It is based on the design discussion of `2026-11-30`.
 
 ## Goal
 
@@ -13,29 +13,30 @@ An operator should be able to describe a real problem in natural language — fo
 5. execute only the approved steps,
 6. verify the result and record evidence.
 
-Steps 1–4 and 6 are implemented. Step 5 is deliberately split: host provisioning is available behind explicit approval, while guest mutation stays with the separately selected MCP.
+Steps 1–4 and 6 are implemented, including a reviewable promotion diff and advisory verification feedback. Step 5 is deliberately split: host provisioning is available behind explicit approval, while guest mutation stays with the separately selected MCP and is currently contract-only.
 
 ## Layer map
 
 | Layer | Responsibility | Status |
 |---|---|---|
-| 1. Discovery | Curated candidate set plus live evidence-backed review queue | **Implemented**: 11-server snapshot in `data/servers.json`; live GitHub + MCP Registry + optional Glama connector in `scripts/discover_candidates.py`. See [`docs/discovery.md`](discovery.md). |
+| 1. Discovery | Curated candidate set plus live evidence-backed review queue | **Implemented**: 11-server snapshot in `data/servers.json`; live GitHub + MCP Registry + optional Glama connector in `scripts/discover_candidates.py`; review-only promotion diff in `scripts/promote_candidate.py`. See [`docs/discovery.md`](discovery.md) and [`docs/promotion.md`](promotion.md). |
 | 2. Decision | Environment assessment, 12 hard gates, composite scoring, typed route | **Implemented and validated**: `mcp/src/steering.ts`, `data/steering.json`, six tools, 100-case regression simulation. Optional Jev/Laya-shaped adapter in [`docs/decision-adapter.md`](decision-adapter.md). |
 | 3. Provisioning | Install a pinned version of the selected MCP and register it with the client | **Implemented**: `scripts/provision_mcp.py` with plan/show/apply/rollback, SHA pinning, hash verification, config backup, and explicit approval token. See [`docs/provisioning.md`](provisioning.md). |
-| 4. Verification | Smoke-test the installed MCP and record typed evidence | **Implemented**: `scripts/verify_install.mjs`. See [`docs/verification.md`](verification.md). |
-| 5. Operations | Task-specific runbooks, starting with guest disk expansion | **Partially implemented**: `scripts/plan_disk_expansion.py` performs read-only diagnosis, gated step planning, and host verification. Guest mutation requires the selected MCP and is not executed here. See [`docs/runbooks/disk-expansion.md`](runbooks/disk-expansion.md). |
+| 4. Verification | Smoke-test the installed MCP and record typed evidence | **Implemented**: `scripts/verify_install.mjs` writes an evidence transcript plus advisory index feedback. See [`docs/verification.md`](verification.md). |
+| 5. Operations | Task-specific runbooks, starting with guest disk expansion | **Partially implemented**: `scripts/plan_disk_expansion.py` performs read-only diagnosis, gated step planning, and host verification; `scripts/guest_operations.py` validates approval-bound contracts but refuses execution. See [`docs/runbooks/disk-expansion.md`](runbooks/disk-expansion.md) and [`docs/guest-operations.md`](guest-operations.md). |
 
 Data flow:
 
 ```text
 operator need
    → [1] discovery candidates (review queue) + curated snapshot
+   → [1] promotion diff, reviewed by a human before any index edit
    → [2] environment assessment + hard gates → needs_input | review | auto
    → [2] optional soft-signal adapter (cannot change gates)
    → [5] task runbook + read-only diagnostics + gated step plan
    → explicit approval
-   → [3] provision pinned MCP (or [5] guest steps via that MCP)
-   → [4] verify + evidence log → feedback into [1]
+   → [3] provision pinned MCP (or [5] guest contract via that MCP)
+   → [4] verify + evidence log + advisory feedback → human review into [1]
 ```
 
 ## Why the layers are separate
@@ -54,6 +55,8 @@ Therefore:
 - Exact requirements stay in **deterministic code gates**. A decision model may interpret soft signals; it may not authorize compatibility, licensing, or safety.
 - Provisioning requires an **explicit approval token**, a pinned commit, a hash-checked plan, and a config backup.
 - The disk planner runs only read commands and emits approval-gated steps; it never mutates a VM.
+- Guest operations produce contracts with distinct approval IDs; the `execute` command is refused until a secure channel is designed.
+- Verification feedback and promotion output are advisory; neither edits the curated index.
 - Guest credentials must never be passed in process arguments.
 
 ## The Jev/Laya inspiration, precisely
@@ -84,12 +87,12 @@ The adapter documented in [`docs/decision-adapter.md`](decision-adapter.md) supp
 | 2. Live discovery | Read-only GitHub/Registry/Glama connector producing evidence-backed candidates | **Done**: 23 candidates in the first run; Glama supported when an API key is set |
 | 3. Optional model adapter | Local Laya/Jev-shaped soft-signals only; hard gates unchanged | **Done**: typed local adapter plus optional remote endpoint with abstain/fallback |
 | 4. Consent-gated provisioning and verification | Pinned install plan, approval token, rollback, post-install smoke test | **Done in code**: plan executed for `chryaner/mcp-virtualbox`; no plan was applied |
-| 5. Guest operations | Execute approved guest partition/filesystem steps through the selected MCP | **Pending**: the read-only planner is implemented; mutation needs a guest channel and per-step approval |
+| 5. Guest operations | Execute approved guest partition/filesystem steps through the selected MCP | **Contract only**: read-only planner and approval-bound contract scaffold are implemented; mutation still needs a guest channel and explicit per-step approval |
 
 ## Current evidence
 
 - Public repository: https://github.com/sandikodev/awesome-virtualbox-mcp
 - Latest implementation commit at the time of writing: see `git log -1`; all commits are authored `Sandikodev <33443311+sandikodev@users.noreply.github.com>`.
-- Tests: 24 Node tests and 9 Python unit tests.
+- Tests: 26 Node tests and 13 Python unit tests.
 - OpenCode integration: `opencode mcp list` reports `awesome-vbox` and `windows` connected; `verify_install.mjs` reports `pass` for `awesome-vbox`.
 - External submissions: mcpHQ PR [#1131](https://github.com/mcpHQ/awesome-mcp-servers/pull/1131) and TensorBlock PR [#7378](https://github.com/TensorBlock/awesome-mcp-servers/pull/7378), both open and mergeable. punkpeye is deferred until a Glama listing backlink exists.

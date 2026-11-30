@@ -22,9 +22,19 @@ node scripts/verify_install.mjs chryaner-mcp-virtualbox --out /tmp/opencode/veri
 
 A server fails verification if it advertises no tools, reports `readOnly: false`, or reports `invokesVBoxManage: true`.
 
+## Advisory feedback file
+
+Every run also writes a separate feedback JSON, by default `verify-<server>-feedback.json` next to the evidence file. It contains:
+
+- `suggestions`: proposed corrections such as `features.readOnlyMode` or an added blind spot;
+- `observations`: protocol, tools, environment key names, and reported safety flags;
+- `changesApplied: false`, because the verifier never edits `data/servers.json`.
+
+Use `--feedback PATH` to choose another location. This file is the input to a human review, not an automatic index update.
+
 ## Real run
 
-`node scripts/verify_install.mjs awesome-vbox` returned `verdict: pass`, negotiated protocol `2025-11-25`, all six tools, `serverCount: 11`, `readOnly: true`, and `invokesVBoxManage: false`. Evidence: `/tmp/opencode/verify-awesome-vbox.json`.
+`node scripts/verify_install.mjs awesome-vbox` returned `verdict: pass`, negotiated protocol `2025-11-25`, all six tools, `serverCount: 11`, `readOnly: true`, and `invokesVBoxManage: false`. Evidence: `/tmp/opencode/verify-awesome-vbox.json`. Advisory feedback: `/tmp/opencode/verify-awesome-vbox-feedback.json` with zero suggestions.
 
 ## Limits
 

@@ -21,10 +21,10 @@ For real VM work — start a VM, take a screenshot, install an OS from ISO — y
 
 | Expectation | Reality on `2026-11-30` |
 |---|---|
-| Find the best MCP from the internet or GitHub automatically | Live read-only discovery produces a review queue from GitHub and the MCP Registry; Glama is supported with an API key. Promotion into the curated snapshot is still a human decision. |
+| Find the best MCP from the internet or GitHub automatically | Live read-only discovery produces a review queue from GitHub and the MCP Registry; Glama is supported with an API key. Promotion prints a review diff but never edits the curated snapshot. |
 | A Laya/Jev-style model chooses the server | A typed `choice`/`score`/`noul`/`abstain`/`route` adapter exists in local deterministic mode and optional remote mode. It reads soft signals only and cannot change hard gates. |
 | Auto-install the chosen MCP and register it in the client | A consent-gated plan/apply/rollback provisioner exists. Applying requires an explicit approval token and a hash-checked plan. No plan was applied in the recorded test. |
-| Use the chosen MCP on a VM | The decision layer recommends which external MCP to use. A read-only disk planner emits approval-gated steps; guest mutation still belongs to the selected MCP. |
+| Use the chosen MCP on a VM | The decision layer recommends which external MCP to use. A read-only disk planner emits approval-gated steps and a contract scaffold validates them; execution is refused until a secure guest channel is selected. |
 
 The MCP server itself remains a **map plus gatekeeper**, not an installer. The surrounding scripts form the rest of the loop, but every state-changing step is separated from the read-only decision layer.
 
@@ -68,9 +68,11 @@ See [`docs/steering.md`](steering.md) and [`data/steering.json`](../data/steerin
 | Need | Component |
 |---|---|
 | Surface new candidates without changing the snapshot | [`docs/discovery.md`](discovery.md) |
+| Print a reviewable promotion diff | [`docs/promotion.md`](promotion.md) |
 | Optional typed decision model that cannot override gates | [`docs/decision-adapter.md`](decision-adapter.md) |
 | Install a pinned MCP with approval and rollback | [`docs/provisioning.md`](provisioning.md) |
-| Smoke-test an installed MCP and save evidence | [`docs/verification.md`](verification.md) |
+| Smoke-test an installed MCP and save evidence and advisory feedback | [`docs/verification.md`](verification.md) |
 | Diagnose and plan disk expansion read-only | [`docs/runbooks/disk-expansion.md`](runbooks/disk-expansion.md) |
+| Validate approval-bound operation contracts without executing them | [`docs/guest-operations.md`](guest-operations.md) |
 
 Validation results are in [`docs/simulations.md`](simulations.md). The full layer map and remaining guest-execution gap are in [`docs/architecture.md`](architecture.md).

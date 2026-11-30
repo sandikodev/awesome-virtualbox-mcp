@@ -1,6 +1,6 @@
 # Live discovery report
 
-Generated: 2026-11-30T03:59:45+00:00
+Generated: 2026-11-30T04:45:00+00:00
 Snapshot reference: 2026-11-30
 
 This report is **read-only**. Nothing here was added to `data/servers.json`.
