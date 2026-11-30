@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { z } from "zod";
 import { FEATURE_LABELS, type Landscape, type ServerEntry } from "./landscape.js";
+import { localDecision } from "./decision-adapter.js";
 
 const SteeringSchema = z
   .object({
@@ -523,6 +524,7 @@ export function recommendWithSteering(
       route: "auto",
       assumptions: [] as string[],
       decisionModel: assessment.structured.decisionModel,
+      decisionAdapter: localDecision(ranked[0]?.signal ?? {}),
       profile,
       environment_readiness: assessment.structured.environment_readiness,
       task_class: assessment.structured.task_class,

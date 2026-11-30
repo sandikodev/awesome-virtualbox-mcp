@@ -1,6 +1,6 @@
 # Architecture and roadmap
 
-Status: **layer 1 and 2 implemented; layers 3–5 planned**. This document records the target architecture for turning `awesome-virtualbox-mcp` from a read-only index into the decision core of a larger agentic workflow. It is based on the design discussion of `2026-11-30`.
+Status: **layers 1–4 implemented; layer 5 partially implemented (read-only diagnosis and planning, no guest mutation)**. This document records the architecture for turning `awesome-virtualbox-mcp` from a read-only index into the decision core of a larger agentic workflow. It is based on the design discussion of `2026-11-30`.
 
 ## Goal
 
@@ -13,27 +13,28 @@ An operator should be able to describe a real problem in natural language — fo
 5. execute only the approved steps,
 6. verify the result and record evidence.
 
-The current repository covers steps 1–2 and part of step 3. Steps 4–6 require separate, consent-gated components.
+Steps 1–4 and 6 are implemented. Step 5 is deliberately split: host provisioning is available behind explicit approval, while guest mutation stays with the separately selected MCP.
 
 ## Layer map
 
 | Layer | Responsibility | Status |
 |---|---|---|
-| 1. Discovery | Curated candidate set with activity, features, blind spots, and evidence | **Implemented**: static snapshot of 11 servers in `data/servers.json`. **Planned**: live GitHub API + MCP Registry + Glama connector. |
-| 2. Decision | Environment assessment, hard gates, composite scoring, typed route | **Implemented and validated**: `mcp/src/steering.ts`, `data/steering.json`, `assess_environment`, gated `recommend_for_client`, plus 12 hard gates and a 100-case regression simulation. **Planned**: optional real Laya/Jev adapter for soft signals only. |
-| 3. Provisioning | Install a pinned version of the selected MCP and register it with the client | **Planned**: dry-run, explicit approval, version pinning, rollback. |
-| 4. Verification | Smoke-test the installed MCP, record which MCP was actually used, feed findings back | **Planned**. |
-| 5. Operations | Task-specific runbooks, starting with guest disk expansion | **Planned**: see [`docs/runbooks/disk-expansion.md`](runbooks/disk-expansion.md). |
+| 1. Discovery | Curated candidate set plus live evidence-backed review queue | **Implemented**: 11-server snapshot in `data/servers.json`; live GitHub + MCP Registry + optional Glama connector in `scripts/discover_candidates.py`. See [`docs/discovery.md`](discovery.md). |
+| 2. Decision | Environment assessment, 12 hard gates, composite scoring, typed route | **Implemented and validated**: `mcp/src/steering.ts`, `data/steering.json`, six tools, 100-case regression simulation. Optional Jev/Laya-shaped adapter in [`docs/decision-adapter.md`](decision-adapter.md). |
+| 3. Provisioning | Install a pinned version of the selected MCP and register it with the client | **Implemented**: `scripts/provision_mcp.py` with plan/show/apply/rollback, SHA pinning, hash verification, config backup, and explicit approval token. See [`docs/provisioning.md`](provisioning.md). |
+| 4. Verification | Smoke-test the installed MCP and record typed evidence | **Implemented**: `scripts/verify_install.mjs`. See [`docs/verification.md`](verification.md). |
+| 5. Operations | Task-specific runbooks, starting with guest disk expansion | **Partially implemented**: `scripts/plan_disk_expansion.py` performs read-only diagnosis, gated step planning, and host verification. Guest mutation requires the selected MCP and is not executed here. See [`docs/runbooks/disk-expansion.md`](runbooks/disk-expansion.md). |
 
 Data flow:
 
 ```text
 operator need
-   → [1] discovery candidates (static now, live later)
+   → [1] discovery candidates (review queue) + curated snapshot
    → [2] environment assessment + hard gates → needs_input | review | auto
-   → [5] task runbook + read-only diagnostics
-   → approval
-   → [3] provision / execute (separate component, consent-gated)
+   → [2] optional soft-signal adapter (cannot change gates)
+   → [5] task runbook + read-only diagnostics + gated step plan
+   → explicit approval
+   → [3] provision pinned MCP (or [5] guest steps via that MCP)
    → [4] verify + evidence log → feedback into [1]
 ```
 
@@ -51,7 +52,8 @@ Therefore:
 
 - The discovery server stays **read-only** and never invokes `VBoxManage`.
 - Exact requirements stay in **deterministic code gates**. A decision model may interpret soft signals; it may not authorize compatibility, licensing, or safety.
-- Provisioning and execution require **explicit approval**, pinned commits/tags, and a rollback path.
+- Provisioning requires an **explicit approval token**, a pinned commit, a hash-checked plan, and a config backup.
+- The disk planner runs only read commands and emits approval-gated steps; it never mutates a VM.
 - Guest credentials must never be passed in process arguments.
 
 ## The Jev/Laya inspiration, precisely
@@ -64,32 +66,30 @@ This repository borrows the **output shape and routing discipline**, not a hoste
 - `needs_input` and `review` are first-class outcomes;
 - exact constraints are enforced in code before any scoring.
 
-An optional future adapter could replace soft-signal heuristics with real local Laya decisions, provided it keeps the same profile contract, the same hard gates, and an explicit abstain path. It would still not install anything.
+The adapter documented in [`docs/decision-adapter.md`](decision-adapter.md) supports a local deterministic mode and an optional remote endpoint. In both modes it only reads soft signals; hard gates remain in code.
 
 ## Discussion record (2026-11-30)
 
-The following questions were asked and answered during the design discussion:
-
 1. **"What can I use it for?"** → Six read-only tools; see [`docs/capabilities.md`](capabilities.md). It decides which external MCP to use; it does not control VMs.
 2. **"Will it choose the right MCP for my need?"** → Yes, conditionally. It refuses to guess; hard gates plus weighted soft scoring produce a ranked result with evidence. Real test: `1 of 11` passed under a strict Windows/GUI/e2e profile.
-3. **"Can we create 100 simulations and track which MCP gets hit?"** → Yes. Design and record schema are in [`docs/simulations.md`](simulations.md).
-4. **"Is this one repo enough to auto-discover, auto-install, and auto-use the best MCP?"** → No. It is the decision layer, not the installer. The four missing layers are listed above.
-5. **"Can it help when I add a VHD but the guest OS still shows the old space?"** → That is the first end-to-end scenario. See the runbook. Note that the VirtualBox Extension Pack is **not** the solution for disk expansion.
+3. **"Can we create 100 simulations and track which MCP gets hit?"** → Yes. Results and evidence are in [`docs/simulations.md`](simulations.md).
+4. **"Is this one repo enough to auto-discover, auto-install, and auto-use the best MCP?"** → Not by itself. It was the decision layer, not the installer. Layers 1–4 are now implemented here, but discovery output stays a review queue and installation still requires explicit approval. Guest execution remains with the selected MCP.
+5. **"Can it help when I add a VHD but the guest OS still shows the old space?"** → Yes for diagnosis, planning, and host verification. The VirtualBox Extension Pack is **not** the solution for disk expansion. Guest partition/filesystem mutation needs the selected MCP and an approval token.
 
 ## Roadmap
 
 | Phase | Deliverable | Status |
 |---|---|---|
-| 1. Validate decisions | 100 stratified simulations with raw logs and a baseline hash file | **Done**: 400 tool calls, 100/100 deterministic, five assertions passed; see `simulations/` |
-| 2. Live discovery | Read-only GitHub/Registry/Glama connector producing evidence-backed candidates | Planned |
-| 3. Optional model adapter | Local Laya/Jev-shaped soft-signals only; hard gates unchanged | Planned |
-| 4. Consent-gated provisioning | Install pinned MCP, register with client, dry-run and rollback | Planned |
-| 5. Verification and feedback | Smoke test, evidence log, index correction | Planned |
+| 1. Validate decisions | 100 stratified simulations with raw logs and a baseline hash file | **Done**: 400 tool calls, 100/100 deterministic, five assertions passed |
+| 2. Live discovery | Read-only GitHub/Registry/Glama connector producing evidence-backed candidates | **Done**: 23 candidates in the first run; Glama supported when an API key is set |
+| 3. Optional model adapter | Local Laya/Jev-shaped soft-signals only; hard gates unchanged | **Done**: typed local adapter plus optional remote endpoint with abstain/fallback |
+| 4. Consent-gated provisioning and verification | Pinned install plan, approval token, rollback, post-install smoke test | **Done in code**: plan executed for `chryaner/mcp-virtualbox`; no plan was applied |
+| 5. Guest operations | Execute approved guest partition/filesystem steps through the selected MCP | **Pending**: the read-only planner is implemented; mutation needs a guest channel and per-step approval |
 
 ## Current evidence
 
 - Public repository: https://github.com/sandikodev/awesome-virtualbox-mcp
-- Latest verified commit at the time of writing: `5fd24af`, author `Sandikodev <33443311+sandikodev@users.noreply.github.com>`.
-- CI: green on both `data` and `mcp` jobs.
-- OpenCode integration: `opencode mcp list` reports `awesome-vbox` and `windows` connected.
+- Latest implementation commit at the time of writing: see `git log -1`; all commits are authored `Sandikodev <33443311+sandikodev@users.noreply.github.com>`.
+- Tests: 24 Node tests and 9 Python unit tests.
+- OpenCode integration: `opencode mcp list` reports `awesome-vbox` and `windows` connected; `verify_install.mjs` reports `pass` for `awesome-vbox`.
 - External submissions: mcpHQ PR [#1131](https://github.com/mcpHQ/awesome-mcp-servers/pull/1131) and TensorBlock PR [#7378](https://github.com/TensorBlock/awesome-mcp-servers/pull/7378), both open and mergeable. punkpeye is deferred until a Glama listing backlink exists.

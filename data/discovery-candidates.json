@@ -1,0 +1,432 @@
+{
+  "generatedAt": "2026-11-30T03:59:45+00:00",
+  "asOf": "2026-11-30",
+  "snapshotReference": "2026-11-30",
+  "readOnly": true,
+  "sources": {
+    "github": {
+      "status": "ok",
+      "endpoints": [
+        "https://api.github.com/search/repositories?q=virtualbox+mcp+in%3Aname%2Cdescription&per_page=50&sort=updated",
+        "https://api.github.com/search/repositories?q=vbox+mcp+in%3Aname%2Cdescription&per_page=50&sort=updated"
+      ]
+    },
+    "registry": {
+      "status": "ok",
+      "endpoints": [
+        "https://registry.modelcontextprotocol.io/v0.1/servers?limit=100",
+        "https://registry.modelcontextprotocol.io/v0.1/servers?limit=100&cursor=ai.2kw%2Fmcp-server%3A7.3.2",
+        "https://registry.modelcontextprotocol.io/v0.1/servers?limit=100&cursor=ai.agent-bev%2Fbev-door%3A0.2.4"
+      ]
+    },
+    "glama": {
+      "status": "skipped: GLAMA_API_KEY is not set",
+      "endpoints": []
+    }
+  },
+  "summary": {
+    "total": 23,
+    "new_review": 12,
+    "known": 10,
+    "excluded_self": 1,
+    "errors": 0
+  },
+  "candidates": [
+    {
+      "repo": "sandikodev/awesome-virtualbox-mcp",
+      "source": "github",
+      "url": "https://github.com/sandikodev/awesome-virtualbox-mcp",
+      "description": "Neutral VirtualBox MCP landscape + read-only discovery server",
+      "pushedAt": "2026-11-30",
+      "license": "MIT",
+      "stars": 0,
+      "evidence": [
+        "https://api.github.com/search/repositories?q=virtualbox+mcp+in%3Aname%2Cdescription&per_page=50&sort=updated",
+        "https://github.com/sandikodev/awesome-virtualbox-mcp"
+      ],
+      "freshnessDays": 0,
+      "status": "excluded_self",
+      "riskFlags": []
+    },
+    {
+      "repo": "Rishaad-AWN/mcp-virtualbox",
+      "source": "github",
+      "url": "https://github.com/Rishaad-AWN/mcp-virtualbox",
+      "description": "MCP server that lets AI assistants create, install and control VirtualBox VMs: screenshots, keyboard/mouse, SSH, WinRM, serial console, networking and snapshots. Single Go binary.",
+      "pushedAt": "2026-11-07",
+      "license": "MIT",
+      "stars": 0,
+      "evidence": [
+        "https://api.github.com/search/repositories?q=virtualbox+mcp+in%3Aname%2Cdescription&per_page=50&sort=updated",
+        "https://github.com/Rishaad-AWN/mcp-virtualbox"
+      ],
+      "freshnessDays": 23,
+      "status": "known",
+      "riskFlags": []
+    },
+    {
+      "repo": "axcel-blade/VirtualBox-MCP",
+      "source": "github",
+      "url": "https://github.com/axcel-blade/VirtualBox-MCP",
+      "description": "A Model Context Protocol server that lets AI applications and agents manage Oracle VirtualBox virtual machines. It can also run commands inside Linux and Windows guests through Bash, POSIX sh, PowerShell and CMD.",
+      "pushedAt": "2026-11-02",
+      "license": "MIT",
+      "stars": 0,
+      "evidence": [
+        "https://api.github.com/search/repositories?q=virtualbox+mcp+in%3Aname%2Cdescription&per_page=50&sort=updated",
+        "https://github.com/axcel-blade/VirtualBox-MCP"
+      ],
+      "freshnessDays": 28,
+      "status": "known",
+      "riskFlags": []
+    },
+    {
+      "repo": "bryanjbelanger/desktop-hypervisor-mcp",
+      "source": "github",
+      "url": "https://github.com/bryanjbelanger/desktop-hypervisor-mcp",
+      "description": "MCP server for VirtualBox: full VBoxManage coverage in 11 domain tools, verified OS image catalog, bundled Claude Code skills",
+      "pushedAt": "2026-08-16",
+      "license": "MIT",
+      "stars": 0,
+      "evidence": [
+        "https://api.github.com/search/repositories?q=virtualbox+mcp+in%3Aname%2Cdescription&per_page=50&sort=updated",
+        "https://github.com/bryanjbelanger/desktop-hypervisor-mcp"
+      ],
+      "freshnessDays": 106,
+      "status": "known",
+      "riskFlags": []
+    },
+    {
+      "repo": "chryaner/mcp-virtualbox",
+      "source": "github",
+      "url": "https://github.com/chryaner/mcp-virtualbox",
+      "description": "Let AI see, click, type, and fully operate virtual machines",
+      "pushedAt": "2026-11-26",
+      "license": "MIT",
+      "stars": 9,
+      "evidence": [
+        "https://api.github.com/search/repositories?q=virtualbox+mcp+in%3Aname%2Cdescription&per_page=50&sort=updated",
+        "https://github.com/chryaner/mcp-virtualbox"
+      ],
+      "freshnessDays": 4,
+      "status": "known",
+      "riskFlags": []
+    },
+    {
+      "repo": "danielharderpi-png/mcp-virtualbox",
+      "source": "github",
+      "url": "https://github.com/danielharderpi-png/mcp-virtualbox",
+      "description": "A lightweight Model Context Protocol (MCP) server that gives AI assistants direct control over your local VirtualBox environment to manage VMs, snapshots, and guest execution.",
+      "pushedAt": "2026-11-23",
+      "license": "MIT",
+      "stars": 0,
+      "evidence": [
+        "https://api.github.com/search/repositories?q=virtualbox+mcp+in%3Aname%2Cdescription&per_page=50&sort=updated",
+        "https://github.com/danielharderpi-png/mcp-virtualbox"
+      ],
+      "freshnessDays": 7,
+      "status": "known",
+      "riskFlags": []
+    },
+    {
+      "repo": "fajaryoedha/vbox-mcp",
+      "source": "github",
+      "url": "https://github.com/fajaryoedha/vbox-mcp",
+      "description": "MCP server that lets AI agents see and control VirtualBox guests: screenshots, mouse, keyboard, power, guest exec",
+      "pushedAt": "2026-11-22",
+      "license": "MIT",
+      "stars": 0,
+      "evidence": [
+        "https://api.github.com/search/repositories?q=vbox+mcp+in%3Aname%2Cdescription&per_page=50&sort=updated",
+        "https://github.com/fajaryoedha/vbox-mcp"
+      ],
+      "freshnessDays": 8,
+      "status": "known",
+      "riskFlags": []
+    },
+    {
+      "repo": "mb85/mcp-virtualbox",
+      "source": "github",
+      "url": "https://github.com/mb85/mcp-virtualbox",
+      "description": "Go port of mcp-virtualbox: a single-binary MCP server for full VirtualBox VM control (30 tools, vision loop + text mode)",
+      "pushedAt": "2026-07-24",
+      "license": null,
+      "stars": 1,
+      "evidence": [
+        "https://api.github.com/search/repositories?q=virtualbox+mcp+in%3Aname%2Cdescription&per_page=50&sort=updated",
+        "https://github.com/mb85/mcp-virtualbox"
+      ],
+      "freshnessDays": 129,
+      "status": "known",
+      "riskFlags": [
+        "license_unknown"
+      ]
+    },
+    {
+      "repo": "nonoskygt/TCLLM",
+      "source": "github",
+      "url": "https://github.com/nonoskygt/TCLLM",
+      "description": "TCLLM \u2014 Total Control for LLMs: control remoto de VMs VirtualBox y navegadores Playwright para cualquier LLM/agente (API REST, MCP, panel, monitor de servicios). Windows.",
+      "pushedAt": "2026-10-07",
+      "license": "MIT",
+      "stars": 0,
+      "evidence": [
+        "https://api.github.com/search/repositories?q=virtualbox+mcp+in%3Aname%2Cdescription&per_page=50&sort=updated",
+        "https://github.com/nonoskygt/TCLLM"
+      ],
+      "freshnessDays": 54,
+      "status": "known",
+      "riskFlags": []
+    },
+    {
+      "repo": "sandraschi/virtualization-mcp",
+      "source": "github",
+      "url": "https://github.com/sandraschi/virtualization-mcp",
+      "description": "MCP Server and Webapp for VirtualBox, Hyper-V and Windows sandbox.  VM operations, networking, storage, snapshots, and security features.",
+      "pushedAt": "2026-11-20",
+      "license": "MIT",
+      "stars": 20,
+      "evidence": [
+        "https://api.github.com/search/repositories?q=virtualbox+mcp+in%3Aname%2Cdescription&per_page=50&sort=updated",
+        "https://github.com/sandraschi/virtualization-mcp"
+      ],
+      "freshnessDays": 10,
+      "status": "known",
+      "riskFlags": []
+    },
+    {
+      "repo": "usemanusai/Virtualbox-mcp-server",
+      "source": "github",
+      "url": "https://github.com/usemanusai/Virtualbox-mcp-server",
+      "description": "Multi-purpose MCP server to manage Virtualbox/Vagrant VMs (Monorepo/NPM)",
+      "pushedAt": "2026-02-05",
+      "license": null,
+      "stars": 8,
+      "evidence": [
+        "https://api.github.com/search/repositories?q=virtualbox+mcp+in%3Aname%2Cdescription&per_page=50&sort=updated",
+        "https://github.com/usemanusai/Virtualbox-mcp-server"
+      ],
+      "freshnessDays": 298,
+      "status": "known",
+      "riskFlags": [
+        "license_unknown",
+        "stale"
+      ]
+    },
+    {
+      "repo": "DzIbupro/MCP-Claw-Analyzer",
+      "source": "github",
+      "url": "https://github.com/DzIbupro/MCP-Claw-Analyzer",
+      "description": "\u57fa\u4e8eMCP+OpenClaw AI Agent\u7684\u667a\u80fd\u6076\u610f\u4ee3\u7801\u81ea\u52a8\u5316\u5206\u6790\u5e73\u53f0\uff0c\u96c6\u6210VirtualBox\u9694\u79bb\u6c99\u7bb1\uff0c\u652f\u6301\u62d6\u62fd\u4e0a\u4f20\u3001\u4e00\u952e\u5168\u6d41\u7a0b\u5206\u6790\uff08\u9884\u5904\u7406\u2192\u9759\u6001\u5206\u6790\u2192\u52a8\u6001\u6c99\u7bb1\u2192\u60c5\u62a5\u5173\u8054\u2192\u53ef\u89c6\u5316\u62a5\u544a\uff09",
+      "pushedAt": "2026-05-20",
+      "license": null,
+      "stars": 1,
+      "evidence": [
+        "https://api.github.com/search/repositories?q=virtualbox+mcp+in%3Aname%2Cdescription&per_page=50&sort=updated",
+        "https://github.com/DzIbupro/MCP-Claw-Analyzer"
+      ],
+      "freshnessDays": 194,
+      "status": "new_review",
+      "riskFlags": [
+        "license_unknown",
+        "stale"
+      ]
+    },
+    {
+      "repo": "bryanjbelanger/talos-mcp-server",
+      "source": "github",
+      "url": "https://github.com/bryanjbelanger/talos-mcp-server",
+      "description": "MCP server for Talos Linux: cluster bring-up as one thin typed tool over the official machine API, with the talos-cluster skill for VirtualBox",
+      "pushedAt": "2026-08-16",
+      "license": null,
+      "stars": 0,
+      "evidence": [
+        "https://api.github.com/search/repositories?q=virtualbox+mcp+in%3Aname%2Cdescription&per_page=50&sort=updated",
+        "https://github.com/bryanjbelanger/talos-mcp-server"
+      ],
+      "freshnessDays": 106,
+      "status": "new_review",
+      "riskFlags": [
+        "license_unknown"
+      ]
+    },
+    {
+      "repo": "centimos01/vbox-mcp",
+      "source": "github",
+      "url": "https://github.com/centimos01/vbox-mcp",
+      "description": "Sic seben",
+      "pushedAt": "2026-11-10",
+      "license": null,
+      "stars": 0,
+      "evidence": [
+        "https://api.github.com/search/repositories?q=vbox+mcp+in%3Aname%2Cdescription&per_page=50&sort=updated",
+        "https://github.com/centimos01/vbox-mcp"
+      ],
+      "freshnessDays": 20,
+      "status": "new_review",
+      "riskFlags": [
+        "license_unknown"
+      ]
+    },
+    {
+      "repo": "cesarscifoni/ai-linux-vm-terminal",
+      "source": "github",
+      "url": "https://github.com/cesarscifoni/ai-linux-vm-terminal",
+      "description": "Standalone MCP Server for AI Agent remote Linux VM terminal execution via VirtualBox & SSH",
+      "pushedAt": "2026-10-03",
+      "license": null,
+      "stars": 1,
+      "evidence": [
+        "https://api.github.com/search/repositories?q=virtualbox+mcp+in%3Aname%2Cdescription&per_page=50&sort=updated",
+        "https://github.com/cesarscifoni/ai-linux-vm-terminal"
+      ],
+      "freshnessDays": 58,
+      "status": "new_review",
+      "riskFlags": [
+        "license_unknown"
+      ]
+    },
+    {
+      "repo": "gatzo23/adlosmcp",
+      "source": "github",
+      "url": "https://github.com/gatzo23/adlosmcp",
+      "description": "Adlos MCP Host-Server & Multi-Rechner E2EE Steuerung f\u00fcr Ubuntu/Linux (VirtualBox, Docker, Security Updates, Desktop)",
+      "pushedAt": "2026-10-30",
+      "license": null,
+      "stars": 0,
+      "evidence": [
+        "https://api.github.com/search/repositories?q=virtualbox+mcp+in%3Aname%2Cdescription&per_page=50&sort=updated",
+        "https://github.com/gatzo23/adlosmcp"
+      ],
+      "freshnessDays": 31,
+      "status": "new_review",
+      "riskFlags": [
+        "license_unknown"
+      ]
+    },
+    {
+      "repo": "guimadaleno/vma",
+      "source": "github",
+      "url": "https://github.com/guimadaleno/vma",
+      "description": "Give an AI agent a VirtualBox machine: its screen, mouse and keyboard, and the scripts and files inside it. One small Windows executable, a CLI and an MCP server.",
+      "pushedAt": "2026-11-28",
+      "license": "MIT",
+      "stars": 1,
+      "evidence": [
+        "https://api.github.com/search/repositories?q=virtualbox+mcp+in%3Aname%2Cdescription&per_page=50&sort=updated",
+        "https://github.com/guimadaleno/vma"
+      ],
+      "freshnessDays": 2,
+      "status": "new_review",
+      "riskFlags": []
+    },
+    {
+      "repo": "jniltinho/kvm-gui",
+      "source": "github",
+      "url": "https://github.com/jniltinho/kvm-gui",
+      "description": "Create and run macOS, Linux and Windows VMs on Linux KVM from one Go binary: a VirtualBox-like desktop GUI (Wails), a CLI and an MCP server. OpenCore/OVMF built in, Reims vGPU's Metal display inside the app. Ubuntu, Debian, Rocky Linux. For home lab use.",
+      "pushedAt": "2026-11-09",
+      "license": "BSD-3-Clause",
+      "stars": 1,
+      "evidence": [
+        "https://api.github.com/search/repositories?q=virtualbox+mcp+in%3Aname%2Cdescription&per_page=50&sort=updated",
+        "https://github.com/jniltinho/kvm-gui"
+      ],
+      "freshnessDays": 21,
+      "status": "new_review",
+      "riskFlags": []
+    },
+    {
+      "repo": "kazuyakuza/vm-ssh-mcp",
+      "source": "github",
+      "url": "https://github.com/kazuyakuza/vm-ssh-mcp",
+      "description": "MCP stdio server that lets an AI agent check whether the local Alpine Linux VirtualBox VM is running and run allowlisted shell commands on it over SSH.",
+      "pushedAt": "2026-10-09",
+      "license": null,
+      "stars": 0,
+      "evidence": [
+        "https://api.github.com/search/repositories?q=virtualbox+mcp+in%3Aname%2Cdescription&per_page=50&sort=updated",
+        "https://github.com/kazuyakuza/vm-ssh-mcp"
+      ],
+      "freshnessDays": 52,
+      "status": "new_review",
+      "riskFlags": [
+        "license_unknown"
+      ]
+    },
+    {
+      "repo": "lancejames221b/VirtualBoxMCP",
+      "source": "github",
+      "url": "https://github.com/lancejames221b/VirtualBoxMCP",
+      "description": "A model context protocol interface for controlling virtualbox guests",
+      "pushedAt": "2025-06-23",
+      "license": null,
+      "stars": 0,
+      "evidence": [
+        "https://api.github.com/search/repositories?q=virtualbox+mcp+in%3Aname%2Cdescription&per_page=50&sort=updated",
+        "https://github.com/lancejames221b/VirtualBoxMCP"
+      ],
+      "freshnessDays": 525,
+      "status": "new_review",
+      "riskFlags": [
+        "license_unknown",
+        "stale"
+      ]
+    },
+    {
+      "repo": "lazarus1331/vagrant-mcp-server",
+      "source": "github",
+      "url": "https://github.com/lazarus1331/vagrant-mcp-server",
+      "description": "An MCP server to provide integration with Vagrant + Virtualbox.",
+      "pushedAt": "2025-08-22",
+      "license": "GPL-3.0",
+      "stars": 0,
+      "evidence": [
+        "https://api.github.com/search/repositories?q=virtualbox+mcp+in%3Aname%2Cdescription&per_page=50&sort=updated",
+        "https://github.com/lazarus1331/vagrant-mcp-server"
+      ],
+      "freshnessDays": 465,
+      "status": "new_review",
+      "riskFlags": [
+        "stale"
+      ]
+    },
+    {
+      "repo": "redteamronin/VirtualBox_MCP",
+      "source": "github",
+      "url": "https://github.com/redteamronin/VirtualBox_MCP",
+      "description": "Side project to entertain my curiosity in making an MCP server for VirtualBox.",
+      "pushedAt": "2025-12-24",
+      "license": "Apache-2.0",
+      "stars": 2,
+      "evidence": [
+        "https://api.github.com/search/repositories?q=virtualbox+mcp+in%3Aname%2Cdescription&per_page=50&sort=updated",
+        "https://github.com/redteamronin/VirtualBox_MCP"
+      ],
+      "freshnessDays": 341,
+      "status": "new_review",
+      "riskFlags": [
+        "stale"
+      ]
+    },
+    {
+      "repo": "sandraschi/vmcraft",
+      "source": "github",
+      "url": "https://github.com/sandraschi/vmcraft",
+      "description": "Local VM workstation for VirtualBox, Hyper-V, and Firecracker with CLI, MCP, and egui app.",
+      "pushedAt": "2026-11-28",
+      "license": null,
+      "stars": 0,
+      "evidence": [
+        "https://api.github.com/search/repositories?q=virtualbox+mcp+in%3Aname%2Cdescription&per_page=50&sort=updated",
+        "https://github.com/sandraschi/vmcraft"
+      ],
+      "freshnessDays": 2,
+      "status": "new_review",
+      "riskFlags": [
+        "license_unknown"
+      ]
+    }
+  ],
+  "errors": []
+}

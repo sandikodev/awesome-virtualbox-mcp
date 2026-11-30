@@ -1,0 +1,5 @@
+Name:                        LiberNT
+State:                       poweredoff
+Snapshots:                   1
+Storage Controller Name (0):  SATA
+SATA (0,0): /vms/LiberNT/LiberNT.vdi (UUID: 11111111-1111-1111-1111-111111111111)

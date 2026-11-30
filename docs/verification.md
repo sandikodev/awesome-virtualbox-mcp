@@ -1,0 +1,31 @@
+# Post-install verification
+
+Status: **implemented on 2026-11-30**. Script: `scripts/verify_install.mjs`.
+
+## What it does
+
+The verifier reads an MCP server entry from the OpenCode config, spawns it over stdio, performs an MCP handshake, lists tools, and calls `status` when that tool exists. It writes a full timestamped JSON-RPC transcript plus a short report to `/tmp/opencode/verify-<server>.json`.
+
+```bash
+node scripts/verify_install.mjs awesome-vbox
+node scripts/verify_install.mjs chryaner-mcp-virtualbox --out /tmp/opencode/verify-chryaner.json
+```
+
+## Report fields
+
+- `verdict`: `pass` or `fail`.
+- `negotiatedProtocol`: the protocol the server actually accepted.
+- `tools`: the advertised tool names.
+- `status`: structured `status` output when available.
+- `environmentKeys`: names of configured environment keys, never their values.
+- `errors`: empty on a pass.
+
+A server fails verification if it advertises no tools, reports `readOnly: false`, or reports `invokesVBoxManage: true`.
+
+## Real run
+
+`node scripts/verify_install.mjs awesome-vbox` returned `verdict: pass`, negotiated protocol `2025-11-25`, all six tools, `serverCount: 11`, `readOnly: true`, and `invokesVBoxManage: false`. Evidence: `/tmp/opencode/verify-awesome-vbox.json`.
+
+## Limits
+
+This is a handshake and tool-catalog smoke test. It does not prove that a server's VM operations work. Those must be tested against a disposable VM with explicit approval.

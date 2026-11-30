@@ -38,10 +38,14 @@ Data snapshot: 2026-11-30. Metrics source: GitHub REST API. Tool counts: each pr
 
 ## Architecture and roadmap
 
-This repository is the decision core of a larger agentic workflow, not an auto-installer. Implemented: static 11-server index and environment-first steering. Planned: live GitHub/Registry/Glama discovery, consent-gated provisioning, verification, and task runbooks. Hard gates stay in code; a future Laya/Jev-style adapter may score soft signals only. Exact constraints must never be delegated to a generative model.
+This repository is the decision core of a larger agentic workflow. The MCP server itself is read-only and never installs anything. Implemented around it: live read-only discovery into a review queue, a typed Jev/Laya-shaped soft-signal adapter that cannot override hard gates, a consent-gated provisioner with SHA pinning and rollback, a post-install smoke-test verifier, and a read-only disk-expansion planner. Guest mutation remains pending and belongs to the selected MCP. Exact constraints must never be delegated to a generative model.
 
 - docs/capabilities.md — six read-only tools, expectations versus reality, real test evidence.
 - docs/architecture.md — layer map, safety rules, discussion record, roadmap.
+- docs/discovery.md — live GitHub/Registry/Glama review queue; nothing is promoted automatically.
+- docs/decision-adapter.md — typed choice/score/noul/abstain/route from soft signals only.
+- docs/provisioning.md — plan, explicit approval token, hash check, config backup, rollback.
+- docs/verification.md — MCP handshake smoke test with a transcript in /tmp/opencode/.
 - docs/simulations.md — executed 100-case validation, observed results, and record schema; evidence files live in simulations/.
 - docs/runbooks/disk-expansion.md — why a new/expanded VHD may not increase guest space; Extension Pack is not the fix.
 

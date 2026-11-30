@@ -1,0 +1,28 @@
+{
+  "servers": [
+    {
+      "server": {
+        "name": "example/registry-vbox",
+        "description": "A VirtualBox MCP server published in the registry",
+        "websiteUrl": "https://example.test/registry-vbox"
+      },
+      "_meta": {
+        "io.modelcontextprotocol.registry/official": {
+          "updatedAt": "2026-11-25T00:00:00Z"
+        }
+      }
+    },
+    {
+      "server": {
+        "name": "ac.compare/air-conditioners",
+        "description": "US air conditioners with dated prices"
+      },
+      "_meta": {
+        "io.modelcontextprotocol.registry/official": {
+          "updatedAt": "2026-11-26T00:00:00Z"
+        }
+      }
+    }
+  ],
+  "metadata": {"count": 2}
+}

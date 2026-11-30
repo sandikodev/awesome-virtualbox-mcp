@@ -15,6 +15,7 @@ import {
   ProfileInputSchema,
   recommendWithSteering,
 } from "./steering.js";
+import { decorateWithRemoteDecision } from "./decision-adapter.js";
 
 function result(text: string, structuredContent: Record<string, unknown>) {
   return {
@@ -134,10 +135,14 @@ async function main(): Promise<void> {
       },
     },
     async (args) => {
-      const output = recommendWithSteering(landscape, steering, {
+      const gated = recommendWithSteering(landscape, steering, {
         profile: args.profile,
         topK: args.topK,
       });
+      const output = await decorateWithRemoteDecision(
+        gated,
+        process.env.AWESOME_VBOX_DECISION_ENDPOINT,
+      );
       return result(output.text, output.structured as Record<string, unknown>);
     },
   );

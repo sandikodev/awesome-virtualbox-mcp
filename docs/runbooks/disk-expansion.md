@@ -81,6 +81,27 @@ The `disk_resize` task class is implemented in `data/steering.json`. It adds fou
 
 Three cases in the 100-case simulation cover this scenario; see [`docs/simulations.md`](../simulations.md). They select `chryaner/mcp-virtualbox` at `0.764` for the standard Windows case. Selection does not execute anything: the mutations below still require the consent-gated operations layer.
 
+## Implemented read-only workflow
+
+`scripts/plan_disk_expansion.py` performs phases 1, 2, and 5. It never mutates a VM.
+
+```bash
+# Phase 1: read-only host diagnosis.
+python3 scripts/plan_disk_expansion.py diagnose --vm-uuid 79337b7d-b1eb-49c0-ab69-695c02def056
+
+# Phase 2: emit a gated step plan with before/after checkpoints.
+python3 scripts/plan_disk_expansion.py plan \
+  --diagnosis /tmp/opencode/disk-expansion/diagnosis-<timestamp>.json \
+  --guest-os windows --storage-action expanded_vhd
+
+# Phase 5: re-read host capacity and compare with the diagnosis.
+python3 scripts/plan_disk_expansion.py verify --plan /tmp/opencode/disk-expansion/disk-<timestamp>.json
+```
+
+The diagnosis parses power state, snapshot count, controller attachments, and disk capacity from `showvminfo` and `showhdinfo`. The plan emits step IDs `g1` (guest read-only baseline), `h1` (host resize, high risk, approval required), `g2` (guest partition/filesystem extension, high risk, approval required), and `v1` (guest verification). Mutating steps carry explicit `approvalId` values (`<plan-id>-h1` and `<plan-id>-g2`); read-only steps carry `null`. Guest commands are explicit templates with `<approved-size-mb>` and `<resize-command>` placeholders; no credentials are embedded. Guest execution requires the MCP selected by `recommend_for_client` and is not performed by this script.
+
+The verifier reports `host_changed` only when virtual capacity differs from the baseline. Guest filesystem space must still be confirmed through the guest command channel. See [`docs/verification.md`](../verification.md) for the MCP-level smoke test.
+
 ## Safety rules
 
 - Never delete or merge a snapshot without explicit approval and a backup.

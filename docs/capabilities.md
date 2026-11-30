@@ -21,12 +21,12 @@ For real VM work — start a VM, take a screenshot, install an OS from ISO — y
 
 | Expectation | Reality on `2026-11-30` |
 |---|---|
-| Find the best MCP from the internet or GitHub automatically | Static, dated snapshot of 11 repositories. No live discovery. |
-| A Laya/Jev-style model chooses the server | The *shape* only: typed `choice`/`score`/`route`/`abstain`. The local rule engine makes the decisions; no real model calls. |
-| Auto-install the chosen MCP and register it in the client | Not implemented. The server is deliberately read-only. |
-| Use the chosen MCP on a VM | Not implemented here. It recommends which external MCP to use for that. |
+| Find the best MCP from the internet or GitHub automatically | Live read-only discovery produces a review queue from GitHub and the MCP Registry; Glama is supported with an API key. Promotion into the curated snapshot is still a human decision. |
+| A Laya/Jev-style model chooses the server | A typed `choice`/`score`/`noul`/`abstain`/`route` adapter exists in local deterministic mode and optional remote mode. It reads soft signals only and cannot change hard gates. |
+| Auto-install the chosen MCP and register it in the client | A consent-gated plan/apply/rollback provisioner exists. Applying requires an explicit approval token and a hash-checked plan. No plan was applied in the recorded test. |
+| Use the chosen MCP on a VM | The decision layer recommends which external MCP to use. A read-only disk planner emits approval-gated steps; guest mutation still belongs to the selected MCP. |
 
-The repo is therefore a **map plus gatekeeper**, not an installer. It is still the correct foundation for a larger agentic system because it supplies a trustworthy decision substrate: a curated candidate set, hard gates in code, a typed route that refuses to guess, and evidence for every result.
+The MCP server itself remains a **map plus gatekeeper**, not an installer. The surrounding scripts form the rest of the loop, but every state-changing step is separated from the read-only decision layer.
 
 ## Does it pick the right MCP?
 
@@ -63,6 +63,14 @@ An agent using this repository must:
 
 See [`docs/steering.md`](steering.md) and [`data/steering.json`](../data/steering.json) for the full contract, gates, and weights.
 
-## What comes next
+## Supporting layers now available
 
-The missing capabilities — live discovery, provisioning, and verification — are specified in [`docs/architecture.md`](architecture.md). Validation results are in [`docs/simulations.md`](simulations.md). The first concrete operator scenario is in [`docs/runbooks/disk-expansion.md`](runbooks/disk-expansion.md).
+| Need | Component |
+|---|---|
+| Surface new candidates without changing the snapshot | [`docs/discovery.md`](discovery.md) |
+| Optional typed decision model that cannot override gates | [`docs/decision-adapter.md`](decision-adapter.md) |
+| Install a pinned MCP with approval and rollback | [`docs/provisioning.md`](provisioning.md) |
+| Smoke-test an installed MCP and save evidence | [`docs/verification.md`](verification.md) |
+| Diagnose and plan disk expansion read-only | [`docs/runbooks/disk-expansion.md`](runbooks/disk-expansion.md) |
+
+Validation results are in [`docs/simulations.md`](simulations.md). The full layer map and remaining guest-execution gap are in [`docs/architecture.md`](architecture.md).

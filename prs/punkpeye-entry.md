@@ -4,5 +4,5 @@
 Proposed entry (**Aggregators / Discovery** section):
 
 ```markdown
-- [awesome-virtualbox-mcp](https://github.com/sandikodev/awesome-virtualbox-mcp) [![Glama score](https://glama.ai/mcp/servers/sandikodev/awesome-virtualbox-mcp/badges/score.svg)](https://glama.ai/mcp/servers/sandikodev/awesome-virtualbox-mcp) - Read-only MCP discovery server for comparing community VirtualBox MCP servers by activity, feature coverage, client support, and blind spots. Six read-only stdio tools: `list_virtualbox_mcp_servers`, `compare_servers`, `get_blindspots`, `assess_environment`, `recommend_for_client`, `status`. Recommendations are gated by an environment-first decision layer. Never invokes `VBoxManage`.
+- [awesome-virtualbox-mcp](https://github.com/sandikodev/awesome-virtualbox-mcp) [Glama listing pending] - Read-only MCP discovery server for comparing community VirtualBox MCP servers by activity, feature coverage, client support, and blind spots. Six read-only stdio tools: `list_virtualbox_mcp_servers`, `compare_servers`, `get_blindspots`, `assess_environment`, `recommend_for_client`, `status`. Recommendations are gated by an environment-first decision layer. Never invokes `VBoxManage`.
 ```
