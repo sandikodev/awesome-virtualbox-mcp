@@ -1,6 +1,6 @@
 # LiberNT boot media and partition sizing report
 
-This file is the review-ready draft for a GitHub issue in [`LiberNT/LiberNT`](https://github.com/LiberNT/LiberNT). It is evidence-backed and intentionally framed as an investigation request, not as a definitive root-cause claim. No credentials or host-specific personal paths are included.
+This file was published as [LiberNT issue #1083](https://github.com/LiberNT/LiberNT/issues/1083). It is evidence-backed and intentionally framed as an investigation request, not as a definitive root-cause claim. No credentials or host-specific personal paths are included.
 
 ## Title
 
