@@ -1,0 +1,32 @@
+{
+  "name": "awesome-virtualbox-mcp-discovery",
+  "version": "1.0.0",
+  "description": "Read-only MCP discovery server for the VirtualBox MCP landscape",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "awesome-virtualbox-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "../data/servers.json",
+    "../README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "npm run build && node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "typescript": "^5.9.3"
+  }
+}

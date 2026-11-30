@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Tanya / diskusi
+    url: https://github.com/sandikodev/awesome-virtualbox-mcp/discussions
+    about: Gunakan Discussions untuk pertanyaan umum dan ide besar.
+  - name: Glama VirtualBox directory
+    url: https://glama.ai/mcp/servers/integrations/virtualbox
+    about: Cek apakah server sudah terdaftar di direktori Glama sebelum menambah.

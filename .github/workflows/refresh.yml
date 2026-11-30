@@ -1,0 +1,45 @@
+name: Refresh metrics
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Refresh GitHub metrics
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/refresh_metrics.py
+
+      - name: Validate refreshed data
+        run: python3 scripts/validate_data.py
+
+      - name: Open refresh PR
+        uses: peter-evans/create-pull-request@v6
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: automation/refresh-metrics
+          delete-branch: true
+          title: "chore: refresh VirtualBox MCP metrics"
+          body: |
+            Metrik star, fork, kontributor, release, commit 90 hari, dan tanggal push
+            di-refresh otomatis dari GitHub REST API.
+
+            - [x] Data divalidasi oleh `scripts/validate_data.py`
+            - [ ] Maintainer meninjau perubahan yang tidak wajar
+          labels: automation, data
+          committer: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
+          author: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>

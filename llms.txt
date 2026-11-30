@@ -1,0 +1,12 @@
+# awesome-virtualbox-mcp
+
+> Peta komunitas MCP server VirtualBox: aktivitas, cakupan fitur, blindspot, dan rekomendasi per client. Netral, ber-tanggal, dan read-only.
+
+- [README](README.md): ringkasan Bahasa Indonesia + English dan decision table.
+- [Matrix](docs/matrix.md): perbandingan metrik dan fitur.
+- [Blindspots](docs/blindspots.md): kelemahan per repo dan celah kontribusi.
+- [Verdicts](docs/verdicts.md): skor heuristik dengan rubrik.
+- [Data](data/servers.json): sumber tunggal berformat JSON.
+- [Mini MCP server](mcp/README.md): lima tool discovery read-only.
+
+Klien yang didokumentasikan: OpenCode, Antigravity, Claude, Codex, Gemini CLI, Pi, Cursor, VS Code.

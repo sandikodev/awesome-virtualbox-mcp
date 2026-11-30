@@ -1,0 +1,49 @@
+# awesome-virtualbox-mcp — full context
+
+Snapshot data: 2026-11-30. Sumber metrik: GitHub REST API. Jumlah tool: README masing-masing repo.
+
+## Kesimpulan cepat
+
+- Komunitas paling aktif: sandraschi/virtualization-mcp (20 star, 137 commit/90 hari, 6 release). Angka 137 hasil pagination GitHub API; hitungan awal 100 hanya halaman pertama.
+- Paling teruji: chryaner/mcp-virtualbox (33 tools, e2e CI, uji manual Windows 11 + VBox 7.2).
+- Tool terbanyak: Rishaad-AWN/mcp-virtualbox (54 tools, serial console, read-only, banyak preset client).
+- Paling aman secara desain: danielharderpi-png/mcp-virtualbox (annotasi MCP, redaksi kredensial, rate limit, PCAP/memory dump).
+- Paling hemat token & terdaftar di MCP Registry: bryanjbelanger/desktop-hypervisor-mcp (9 tools).
+- All-in-one Windows: nonoskygt/TCLLM (MCP HTTP+stdio, REST/OpenAPI, panel web, proxy Playwright, watchdog).
+
+## Daftar server
+
+1. sandraschi/virtualization-mcp — Python 3.12/FastMCP; VirtualBox + Hyper-V + VMware + Proxmox + libvirt + Windows Sandbox + Docker; webapp + noVNC; MIT.
+2. chryaner/mcp-virtualbox — npm mcp-virtualbox; TypeScript; 33 tools; vision loop; MIT; shared folder guest Windows bermasalah.
+3. Rishaad-AWN/mcp-virtualbox — Go binary; 54 tools; serial console; GUI macro; VBOX_READONLY; MIT; konfigurasi untuk Claude/Antigravity/Cursor/VS Code/Gemini CLI/Codex.
+4. mb85/mcp-virtualbox — Go port 41 tools; VBOX_READONLY; WinRM; lisensi NOASSERTION; stale sejak Jul 2026.
+5. danielharderpi-png/mcp-virtualbox — Python; 32 tools; vbox://vms; annotasi tool; redaksi kredensial; rate limit; forensik; MIT.
+6. bryanjbelanger/desktop-hypervisor-mcp — Go; 9 tools; MCP Registry; .mcpb; VirtualBox + VMware; MIT; tanpa vision loop.
+7. usemanusai/Virtualbox-mcp-server — TypeScript; 38 tools; wajib Vagrant 2.3+; tanpa lisensi; stale sejak Feb 2026.
+8. axcel-blade/VirtualBox-MCP — TypeScript; Guest Control + terminal persisten; MIT; dokumentasi tipis.
+9. fajaryoedha/vbox-mcp — Python + vboxapi; scancode bekerja di boot screen; Linux/XPCOM; pin mcp 1.x.
+10. nonoskygt/TCLLM — Node/Windows; 7 release; REST + MCP + panel + Playwright proxy + watchdog; docs Spanyol.
+11. carterlasalle/system_information_mcp — Python; inventory/deteksi VirtualBox saja, bukan kontrol VM.
+
+## Blindspot lintas ekosistem
+
+- Tidak ada server resmi Oracle; bus factor umumnya 1.
+- Guest VM sering tertukar dengan desktop host Windows.
+- vboxwebsrv tanpa auth pada port 18083.
+- Kredensial guest bisa bocor lewat argumen VBoxManage guestcontrol.
+- Drift protokol MCP 2026-07-28 memecah sebagian client.
+- Jumlah tool tidak sama dengan kualitas atau verifikasi.
+- Path Windows dan dokumentasi non-Inggris sering menyebabkan error config.
+- Link rot: violet-05/xiaozhi-butler- sudah 404.
+
+## Mini MCP server
+
+Lima tool read-only, tidak memanggil VBoxManage:
+
+- list_virtualbox_mcp_servers
+- compare_servers
+- get_blindspots
+- recommend_for_client
+- status
+
+Baca docs/matrix.md, docs/blindspots.md, docs/verdicts.md, dan docs/clients/ untuk detail.

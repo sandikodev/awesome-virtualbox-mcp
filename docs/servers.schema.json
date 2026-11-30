@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VirtualBox MCP landscape data",
+  "type": "object",
+  "required": ["generatedAt", "servers"],
+  "properties": {
+    "generatedAt": { "type": "string", "format": "date" },
+    "note": { "type": "string" },
+    "servers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "repo", "description", "features", "blindspots", "lastChecked"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "name": { "type": "string" },
+          "repo": { "type": "string" },
+          "url": { "type": "string" },
+          "description": { "type": "string" },
+          "stars": { "type": ["integer", "null"] },
+          "forks": { "type": ["integer", "null"] },
+          "contributors": { "type": ["integer", "null"] },
+          "commits90d": { "type": ["integer", "null"] },
+          "releases": { "type": ["integer", "null"] },
+          "pushedAt": { "type": ["string", "null"] },
+          "language": { "type": "string" },
+          "license": { "type": ["string", "null"] },
+          "runtime": { "type": "string" },
+          "transport": { "type": "array", "items": { "type": "string" } },
+          "os": { "type": "array", "items": { "type": "string" } },
+          "toolCount": { "type": ["integer", "null"] },
+          "features": {
+            "type": "object",
+            "additionalProperties": { "type": "boolean" }
+          },
+          "clients": { "type": "array", "items": { "type": "string" } },
+          "blindspots": { "type": "array", "items": { "type": "string" } },
+          "bestFor": { "type": "string" },
+          "lastChecked": { "type": "string", "format": "date" }
+        }
+      }
+    },
+    "deadOrRenamed": { "type": "array" },
+    "crossEcosystemBlindspots": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "sources": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    }
+  }
+}

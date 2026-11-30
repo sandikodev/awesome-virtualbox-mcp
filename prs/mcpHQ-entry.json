@@ -1,0 +1,16 @@
+{
+  "name": "awesome-virtualbox-mcp",
+  "url": "https://github.com/sandikodev/awesome-virtualbox-mcp",
+  "description": "Read-only MCP discovery server that compares community VirtualBox MCP servers by activity, features, client support, and blind spots.",
+  "category": "developer-tools-and-code-intelligence",
+  "language": "TypeScript",
+  "provider": "Community",
+  "tags": ["virtualbox", "mcp", "discovery", "read-only", "landscape"],
+  "official": false,
+  "repository": "https://github.com/sandikodev/awesome-virtualbox-mcp",
+  "license": "MIT",
+  "pricing": "free",
+  "transport": ["stdio"],
+  "auth": ["none"],
+  "verified": "2026-11-30"
+}

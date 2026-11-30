@@ -1,0 +1,38 @@
+name: Report breakage
+description: Laporkan server yang mati, renamed, atau tidak lagi kompatibel.
+title: "broken: <repo>"
+labels: ["breakage"]
+body:
+  - type: input
+    id: repo
+    attributes:
+      label: Repo / entri yang bermasalah
+      placeholder: owner/repo atau docs/clients/xxx.md
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Jenis masalah
+      options:
+        - 404 / renamed
+        - Tidak bisa install
+        - Handshake MCP gagal
+        - Tool berubah / hilang
+        - Konfigurasi client usang
+        - Lainnya
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: Windows 11, VirtualBox 7.2.22, Node 20, Claude Code 2.x
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Langkah & error
+    validations:
+      required: true

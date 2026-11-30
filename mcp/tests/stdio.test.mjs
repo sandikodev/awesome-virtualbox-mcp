@@ -1,0 +1,36 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
+
+const entry = new URL("../dist/index.js", import.meta.url).pathname;
+const cleanEnv = Object.fromEntries(Object.entries(process.env).filter(([, value]) => value !== undefined));
+
+test("server stdio mengekspos lima tool read-only", async (t) => {
+  const client = new Client({ name: "awesome-virtualbox-mcp-test", version: "1.0.0" });
+  const transport = new StdioClientTransport({
+    command: process.execPath,
+    args: [entry],
+    env: cleanEnv,
+  });
+  await client.connect(transport);
+  t.after(() => client.close());
+
+  const { tools } = await client.listTools();
+  assert.deepEqual(
+    tools.map((tool) => tool.name).sort(),
+    [
+      "compare_servers",
+      "get_blindspots",
+      "list_virtualbox_mcp_servers",
+      "recommend_for_client",
+      "status",
+    ].sort(),
+  );
+  assert.ok(tools.every((tool) => tool.annotations?.readOnlyHint === true));
+
+  const response = await client.callTool({ name: "status", arguments: {} });
+  assert.equal(response.isError, undefined);
+  assert.match(response.content[0].text, /awesome-virtualbox-mcp/);
+  assert.equal(response.structuredContent.serverCount, 11);
+});

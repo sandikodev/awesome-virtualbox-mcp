@@ -1,0 +1,614 @@
+{
+  "$schema": "../docs/servers.schema.json",
+  "generatedAt": "2026-11-30",
+  "note": "Community-maintained snapshot. Metrics from GitHub API on 2026-11-30. Tool counts are from each project's README, not independently verified unless stated in verifiedOn.",
+  "servers": [
+    {
+      "id": "sandraschi-virtualization-mcp",
+      "name": "virtualization-mcp",
+      "repo": "sandraschi/virtualization-mcp",
+      "url": "https://github.com/sandraschi/virtualization-mcp",
+      "description": "Paling aktif; VirtualBox + Hyper-V + Windows Sandbox + VMware + Proxmox + libvirt/KVM + Docker, webapp dan noVNC.",
+      "stars": 20,
+      "forks": 2,
+      "contributors": 2,
+      "commits90d": 137,
+      "releases": 6,
+      "pushedAt": "2026-11-20",
+      "language": "Python",
+      "license": "MIT",
+      "runtime": "Python 3.12+ / FastMCP",
+      "transport": [
+        "stdio",
+        "http"
+      ],
+      "os": [
+        "Windows",
+        "Linux"
+      ],
+      "toolCount": null,
+      "features": {
+        "lifecycle": true,
+        "screen": true,
+        "mouse": false,
+        "keyboard": false,
+        "guestExec": true,
+        "ssh": false,
+        "winrm": false,
+        "serial": false,
+        "snapshot": true,
+        "network": true,
+        "forensics": false,
+        "multiHypervisor": true,
+        "readOnlyMode": false,
+        "toolAnnotations": false
+      },
+      "clients": [
+        "claude-desktop",
+        "cursor",
+        "opencode",
+        "any-mcp-client"
+      ],
+      "blindspots": [
+        "Python 3.12+ dan FastMCP membuatnya paling berat untuk dipasang.",
+        "VirtualBox hanya salah satu dari banyak backend; tidak ada vision loop GUI.",
+        "Hampir semua aktivitas berasal dari dua kontributor saja."
+      ],
+      "bestFor": "Tim yang ingin satu MCP untuk banyak hypervisor sekaligus.",
+      "lastChecked": "2026-11-30"
+    },
+    {
+      "id": "chryaner-mcp-virtualbox",
+      "name": "mcp-virtualbox (chryaner)",
+      "repo": "chryaner/mcp-virtualbox",
+      "url": "https://github.com/chryaner/mcp-virtualbox",
+      "description": "Paling teruji: 33 tools, vision loop screenshot→klik→ketik, e2e CI, diuji manual di Windows 11 + VBox 7.2.",
+      "stars": 9,
+      "forks": 0,
+      "contributors": 1,
+      "commits90d": 7,
+      "releases": 2,
+      "pushedAt": "2026-11-26",
+      "language": "TypeScript",
+      "license": "MIT",
+      "runtime": "Node.js 18+ / npm mcp-virtualbox",
+      "transport": [
+        "stdio"
+      ],
+      "os": [
+        "Windows",
+        "Linux",
+        "macOS"
+      ],
+      "toolCount": 33,
+      "features": {
+        "lifecycle": true,
+        "screen": true,
+        "mouse": true,
+        "keyboard": true,
+        "guestExec": true,
+        "ssh": true,
+        "winrm": true,
+        "serial": false,
+        "snapshot": true,
+        "network": true,
+        "forensics": false,
+        "multiHypervisor": false,
+        "readOnlyMode": false,
+        "toolAnnotations": false
+      },
+      "clients": [
+        "claude-code",
+        "claude-desktop",
+        "any-mcp-client"
+      ],
+      "blindspots": [
+        "Shared folder pada guest Windows tercatat gagal di README-nya.",
+        "Tidak ada switch VBOX_READONLY yang terdokumentasi.",
+        "Mouse absolut presisi memerlukan USB tablet pada VM yang dibuat di tempat lain."
+      ],
+      "bestFor": "Instalasi OS dari ISO dan otomasi GUI lintas OS dengan bukti e2e.",
+      "lastChecked": "2026-11-30"
+    },
+    {
+      "id": "rishaad-awn-mcp-virtualbox",
+      "name": "mcp-virtualbox (Rishaad-AWN)",
+      "repo": "Rishaad-AWN/mcp-virtualbox",
+      "url": "https://github.com/Rishaad-AWN/mcp-virtualbox",
+      "description": "Jumlah tool terbanyak (54), binary Windows, serial console, GUI macro, mode read-only, config untuk hampir semua client.",
+      "stars": 0,
+      "forks": 0,
+      "contributors": 1,
+      "commits90d": 2,
+      "releases": 2,
+      "pushedAt": "2026-11-07",
+      "language": "Go",
+      "license": "MIT",
+      "runtime": "Single static Go binary",
+      "transport": [
+        "stdio"
+      ],
+      "os": [
+        "Windows",
+        "Linux",
+        "macOS"
+      ],
+      "toolCount": 54,
+      "features": {
+        "lifecycle": true,
+        "screen": true,
+        "mouse": true,
+        "keyboard": true,
+        "guestExec": true,
+        "ssh": true,
+        "winrm": true,
+        "serial": true,
+        "snapshot": true,
+        "network": true,
+        "forensics": false,
+        "multiHypervisor": false,
+        "readOnlyMode": true,
+        "toolAnnotations": false
+      },
+      "clients": [
+        "claude-code",
+        "claude-desktop",
+        "antigravity",
+        "cursor",
+        "vscode",
+        "gemini-cli",
+        "codex",
+        "any-mcp-client"
+      ],
+      "blindspots": [
+        "Repo sangat baru (Nov 2026) dan belum ada bukti CI/e2e publik.",
+        "54 tools berarti beban schema besar; perlu exposure lazy/deferred pada client.",
+        "Satu kontributor, belum ada komunitas kontributor."
+      ],
+      "bestFor": "Kebutuhan tool paling lengkap + dukungan serial console dan multi-client.",
+      "lastChecked": "2026-11-30"
+    },
+    {
+      "id": "mb85-mcp-virtualbox",
+      "name": "mcp-virtualbox (mb85)",
+      "repo": "mb85/mcp-virtualbox",
+      "url": "https://github.com/mb85/mcp-virtualbox",
+      "description": "Go port 41 tools dari chryaner; single binary, mouse via vboxwebsrv tanpa Python, WinRM pustaka, mode read-only.",
+      "stars": 1,
+      "forks": 0,
+      "contributors": 1,
+      "commits90d": 0,
+      "releases": 3,
+      "pushedAt": "2026-07-24",
+      "language": "Go",
+      "license": "NOASSERTION",
+      "runtime": "Single static Go binary",
+      "transport": [
+        "stdio"
+      ],
+      "os": [
+        "Windows",
+        "Linux",
+        "macOS"
+      ],
+      "toolCount": 41,
+      "features": {
+        "lifecycle": true,
+        "screen": true,
+        "mouse": true,
+        "keyboard": true,
+        "guestExec": true,
+        "ssh": true,
+        "winrm": true,
+        "serial": false,
+        "snapshot": true,
+        "network": true,
+        "forensics": false,
+        "multiHypervisor": false,
+        "readOnlyMode": true,
+        "toolAnnotations": false
+      },
+      "clients": [
+        "claude-code",
+        "claude-desktop",
+        "any-mcp-client"
+      ],
+      "blindspots": [
+        "Tidak ada commit sejak 24 Jul 2026.",
+        "Lisensi tercatat NOASSERTION, perlu klarifikasi sebelum adopsi produksi.",
+        "Lineage sama dengan chryaner, jadi blindspot serupa tetap berlaku."
+      ],
+      "bestFor": "Lingkungan tanpa Python yang ingin read-only + WinRM.",
+      "lastChecked": "2026-11-30"
+    },
+    {
+      "id": "danielharderpi-mcp-virtualbox",
+      "name": "mcp-virtualbox (danielharderpi-png)",
+      "repo": "danielharderpi-png/mcp-virtualbox",
+      "url": "https://github.com/danielharderpi-png/mcp-virtualbox",
+      "description": "Paling aman secara desain: annotasi MCP, redaksi kredensial, rate limiting, PCAP, memory dump, resource vbox://vms.",
+      "stars": 0,
+      "forks": 0,
+      "contributors": 1,
+      "commits90d": 5,
+      "releases": 0,
+      "pushedAt": "2026-11-23",
+      "language": "Python",
+      "license": "MIT",
+      "runtime": "Python 3.10+ / FastMCP",
+      "transport": [
+        "stdio"
+      ],
+      "os": [
+        "Windows",
+        "Linux",
+        "macOS"
+      ],
+      "toolCount": 32,
+      "features": {
+        "lifecycle": true,
+        "screen": true,
+        "mouse": false,
+        "keyboard": true,
+        "guestExec": true,
+        "ssh": false,
+        "winrm": false,
+        "serial": false,
+        "snapshot": true,
+        "network": true,
+        "forensics": true,
+        "multiHypervisor": false,
+        "readOnlyMode": false,
+        "toolAnnotations": true
+      },
+      "clients": [
+        "claude-desktop",
+        "cline",
+        "cursor",
+        "any-mcp-client"
+      ],
+      "blindspots": [
+        "Belum punya release tag.",
+        "Ada bias provisioning Kali Linux agent VM.",
+        "Tidak ada read-only global switch; mengandalkan annotasi tool."
+      ],
+      "bestFor": "Lab keamanan, forensik ringan, dan agent yang peduli tool annotations.",
+      "lastChecked": "2026-11-30"
+    },
+    {
+      "id": "bryanjbelanger-desktop-hypervisor-mcp",
+      "name": "Desktop Hypervisor MCP",
+      "repo": "bryanjbelanger/desktop-hypervisor-mcp",
+      "url": "https://github.com/bryanjbelanger/desktop-hypervisor-mcp",
+      "description": "Server netral VirtualBox + VMware, 9 tools, terdaftar di MCP Registry, bundle .mcpb, hemat token.",
+      "stars": 0,
+      "forks": 0,
+      "contributors": 1,
+      "commits90d": 0,
+      "releases": 8,
+      "pushedAt": "2026-08-16",
+      "language": "Go",
+      "license": "MIT",
+      "runtime": "Single static Go binary / .mcpb",
+      "transport": [
+        "stdio"
+      ],
+      "os": [
+        "Windows",
+        "Linux",
+        "macOS"
+      ],
+      "toolCount": 9,
+      "features": {
+        "lifecycle": true,
+        "screen": true,
+        "mouse": false,
+        "keyboard": false,
+        "guestExec": true,
+        "ssh": false,
+        "winrm": false,
+        "serial": false,
+        "snapshot": true,
+        "network": true,
+        "forensics": false,
+        "multiHypervisor": true,
+        "readOnlyMode": false,
+        "toolAnnotations": false
+      },
+      "clients": [
+        "claude-code",
+        "any-mcp-client",
+        "mcp-registry-aware-clients"
+      ],
+      "blindspots": [
+        "Tidak ada vision loop klik/ketik.",
+        "Tidak ada commit sejak 16 Aug 2026.",
+        "Hanya 9 tools, sehingga beberapa operasi harus lewat execute_command."
+      ],
+      "bestFor": "Lingkungan multi-hypervisor dengan budget token ketat.",
+      "lastChecked": "2026-11-30"
+    },
+    {
+      "id": "usemanusai-virtualbox-mcp-server",
+      "name": "Virtualbox MCP Server (usemanusai)",
+      "repo": "usemanusai/Virtualbox-mcp-server",
+      "url": "https://github.com/usemanusai/Virtualbox-mcp-server",
+      "description": "38 tools via Vagrant dengan observabilitas, progress tracking, dan sinkronisasi file.",
+      "stars": 8,
+      "forks": 5,
+      "contributors": 1,
+      "commits90d": 0,
+      "releases": 0,
+      "pushedAt": "2026-02-05",
+      "language": "TypeScript",
+      "license": null,
+      "runtime": "Node.js 18+ / Vagrant 2.3+",
+      "transport": [
+        "stdio"
+      ],
+      "os": [
+        "Windows",
+        "Linux",
+        "macOS"
+      ],
+      "toolCount": 38,
+      "features": {
+        "lifecycle": true,
+        "screen": false,
+        "mouse": false,
+        "keyboard": false,
+        "guestExec": true,
+        "ssh": false,
+        "winrm": false,
+        "serial": false,
+        "snapshot": true,
+        "network": false,
+        "forensics": false,
+        "multiHypervisor": false,
+        "readOnlyMode": false,
+        "toolAnnotations": false
+      },
+      "clients": [
+        "any-mcp-client"
+      ],
+      "blindspots": [
+        "Wajib Vagrant 2.3+, kurang cocok untuk VM yang sudah ada di luar Vagrant.",
+        "Lisensi tidak tercantum.",
+        "Tidak ada commit sejak 5 Feb 2026."
+      ],
+      "bestFor": "Workflow dev environment berbasis Vagrant.",
+      "lastChecked": "2026-11-30"
+    },
+    {
+      "id": "axcel-blade-virtualbox-mcp",
+      "name": "VirtualBox MCP (axcel-blade)",
+      "repo": "axcel-blade/VirtualBox-MCP",
+      "url": "https://github.com/axcel-blade/VirtualBox-MCP",
+      "description": "Guest Control via Bash/sh/PowerShell/CMD plus persistent terminal dan file management.",
+      "stars": 0,
+      "forks": 0,
+      "contributors": 1,
+      "commits90d": 8,
+      "releases": 0,
+      "pushedAt": "2026-11-02",
+      "language": "TypeScript",
+      "license": "MIT",
+      "runtime": "Node.js / TypeScript",
+      "transport": [
+        "stdio"
+      ],
+      "os": [
+        "Windows",
+        "Linux"
+      ],
+      "toolCount": null,
+      "features": {
+        "lifecycle": true,
+        "screen": false,
+        "mouse": false,
+        "keyboard": false,
+        "guestExec": true,
+        "ssh": true,
+        "winrm": true,
+        "serial": false,
+        "snapshot": false,
+        "network": false,
+        "forensics": false,
+        "multiHypervisor": false,
+        "readOnlyMode": false,
+        "toolAnnotations": false
+      },
+      "clients": [
+        "any-mcp-client"
+      ],
+      "blindspots": [
+        "Dokumentasi sangat tipis.",
+        "Belum ada release tag.",
+        "Tidak ada mode read-only."
+      ],
+      "bestFor": "Guest command lintas shell dengan terminal persisten.",
+      "lastChecked": "2026-11-30"
+    },
+    {
+      "id": "fajaryoedha-vbox-mcp",
+      "name": "vbox-mcp",
+      "repo": "fajaryoedha/vbox-mcp",
+      "url": "https://github.com/fajaryoedha/vbox-mcp",
+      "description": "Pakai VirtualBox Main API (vboxapi) langsung; scancode keyboard bekerja di boot screen; screenshot bisa crop/zoom.",
+      "stars": 0,
+      "forks": 0,
+      "contributors": 1,
+      "commits90d": 2,
+      "releases": 0,
+      "pushedAt": "2026-11-22",
+      "language": "Python",
+      "license": "MIT",
+      "runtime": "Python + vboxapi (XPCOM di Linux)",
+      "transport": [
+        "stdio"
+      ],
+      "os": [
+        "Linux"
+      ],
+      "toolCount": 17,
+      "features": {
+        "lifecycle": true,
+        "screen": true,
+        "mouse": true,
+        "keyboard": true,
+        "guestExec": true,
+        "ssh": false,
+        "winrm": false,
+        "serial": false,
+        "snapshot": false,
+        "network": false,
+        "forensics": false,
+        "multiHypervisor": false,
+        "readOnlyMode": false,
+        "toolAnnotations": false
+      },
+      "clients": [
+        "claude-code",
+        "any-mcp-client"
+      ],
+      "blindspots": [
+        "Berorientasi Linux/XPCOM; host Windows belum terdokumentasi.",
+        "Mem-pin mcp 1.x karena protokol 2026-07-28 memecah handshake Claude Code.",
+        "Sangat baru dan satu kontributor."
+      ],
+      "bestFor": "Kontrol GUI level boot screen dengan scancode.",
+      "lastChecked": "2026-11-30"
+    },
+    {
+      "id": "nonoskygt-tcllm",
+      "name": "TCLLM",
+      "repo": "nonoskygt/TCLLM",
+      "url": "https://github.com/nonoskygt/TCLLM",
+      "description": "All-in-one Windows: MCP HTTP+stdio, REST/OpenAPI, panel web, proxy Playwright MCP, tools windows_/services_, watchdog.",
+      "stars": 0,
+      "forks": 0,
+      "contributors": 1,
+      "commits90d": 25,
+      "releases": 7,
+      "pushedAt": "2026-10-07",
+      "language": "JavaScript",
+      "license": "MIT",
+      "runtime": "Node.js bundled / installer Windows",
+      "transport": [
+        "stdio",
+        "streamable-http"
+      ],
+      "os": [
+        "Windows"
+      ],
+      "toolCount": 36,
+      "features": {
+        "lifecycle": true,
+        "screen": true,
+        "mouse": false,
+        "keyboard": true,
+        "guestExec": true,
+        "ssh": true,
+        "winrm": false,
+        "serial": false,
+        "snapshot": false,
+        "network": false,
+        "forensics": false,
+        "multiHypervisor": false,
+        "readOnlyMode": false,
+        "toolAnnotations": false
+      },
+      "clients": [
+        "claude-code",
+        "codex",
+        "opencode",
+        "qwen-code",
+        "gemini-cli",
+        "cursor",
+        "windsurf"
+      ],
+      "blindspots": [
+        "Windows-only dan dokumentasi berbahasa Spanyol.",
+        "Installer membuat scheduled task + API key + profil browser persisten.",
+        "Belum ada bintang komunitas meski 7 release."
+      ],
+      "bestFor": "Stack Windows yang ingin VM + browser + window management dalam satu server.",
+      "lastChecked": "2026-11-30"
+    },
+    {
+      "id": "carterlasalle-system-information-mcp",
+      "name": "DevEnvInfoServer",
+      "repo": "carterlasalle/system_information_mcp",
+      "url": "https://github.com/carterlasalle/system_information_mcp",
+      "description": "Deteksi instalasi VirtualBox dan inventory VM; bukan server kontrol.",
+      "stars": 6,
+      "forks": 5,
+      "contributors": 2,
+      "commits90d": 1,
+      "releases": 0,
+      "pushedAt": "2026-11-14",
+      "language": "Python",
+      "license": "MIT",
+      "runtime": "Python",
+      "transport": [
+        "stdio"
+      ],
+      "os": [
+        "Windows",
+        "Linux",
+        "macOS"
+      ],
+      "toolCount": null,
+      "features": {
+        "lifecycle": false,
+        "screen": false,
+        "mouse": false,
+        "keyboard": false,
+        "guestExec": false,
+        "ssh": false,
+        "winrm": false,
+        "serial": false,
+        "snapshot": false,
+        "network": false,
+        "forensics": false,
+        "multiHypervisor": false,
+        "readOnlyMode": true,
+        "toolAnnotations": false
+      },
+      "clients": [
+        "cursor",
+        "any-mcp-client"
+      ],
+      "blindspots": [
+        "Hanya inventory/deteksi, bukan kontrol VM.",
+        "Satu commit dalam 90 hari."
+      ],
+      "bestFor": "Agent yang hanya perlu tahu VM apa yang terdaftar.",
+      "lastChecked": "2026-11-30"
+    }
+  ],
+  "deadOrRenamed": [
+    {
+      "repo": "violet-05/xiaozhi-butler-",
+      "listedBy": "Glama VirtualBox integrations",
+      "status": "404 / renamed at 2026-11-30",
+      "lesson": "Contoh link rot pada direktori MCP."
+    }
+  ],
+  "crossEcosystemBlindspots": [
+    "Tidak ada server MCP VirtualBox resmi dari Oracle; semua proyek adalah komunitas dengan bus factor umumnya 1.",
+    "Mayoritas server mengontrol guest VM via VBoxManage, bukan desktop host Windows. Jangan campurkan dengan Windows-MCP.",
+    "vboxwebsrv untuk mouse sering dijalankan dengan websrvauthlibrary null, sehingga port 18083 menjadi anonim.",
+    "Kredensial guest yang dikirim sebagai argumen VBoxManage guestcontrol berisiko muncul di log atau error.",
+    "Revisi protokol MCP 2026-07-28 sudah memecah sebagian client; fajaryoedha/vbox-mcp terpaksa pin mcp 1.x.",
+    "Jumlah tool tidak sama dengan cakupan terverifikasi; 54 tools belum tentu lebih baik daripada 9 tools yang ada di MCP Registry.",
+    "Path Windows ber-backslash di JSON dan dokumentasi non-Inggris masih sering jadi sumber error konfigurasi.",
+    "Direktori MCP mengalami link rot; violet-05/xiaozhi-butler- sudah 404 pada 2026-11-30."
+  ],
+  "sources": {
+    "metrics": "GitHub REST API, 2026-11-30",
+    "tools": "README masing-masing repo, 2026-11-30",
+    "directory": "https://glama.ai/mcp/servers/integrations/virtualbox",
+    "clientDocs": "Antigravity, Pi, OpenCode, Claude, Codex, Gemini CLI, VS Code documentation"
+  }
+}
