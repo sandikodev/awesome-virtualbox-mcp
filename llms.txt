@@ -7,7 +7,11 @@
 - [Blind spots](docs/blindspots.md): per-repo weaknesses and contribution gaps.
 - [Verdicts](docs/verdicts.md): heuristic scores with the rubric.
 - [Developer profiles](docs/profiles.md): profile-to-server mapping.
+- [Capabilities and boundaries](docs/capabilities.md): what works today and what does not.
+- [Architecture and roadmap](docs/architecture.md): discovery, decision, provisioning, verification layers.
 - [Environment-first steering](docs/steering.md): agent contract for gated recommendations.
+- [100-case simulation plan](docs/simulations.md): approved validation design.
+- [Disk-expansion runbook](docs/runbooks/disk-expansion.md): first end-to-end operator scenario.
 - [Data](data/servers.json): server index source of truth.
 - [Steering rules](data/steering.json): required profile fields, hard gates, and weights.
 - [Mini MCP server](mcp/README.md): six read-only discovery tools.

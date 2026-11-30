@@ -36,6 +36,15 @@ Data snapshot: 2026-11-30. Metrics source: GitHub REST API. Tool counts: each pr
 - Windows paths and non-English documentation often cause configuration errors.
 - Link rot: violet-05/xiaozhi-butler- is already 404.
 
+## Architecture and roadmap
+
+This repository is the decision core of a larger agentic workflow, not an auto-installer. Implemented: static 11-server index and environment-first steering. Planned: live GitHub/Registry/Glama discovery, consent-gated provisioning, verification, and task runbooks. Hard gates stay in code; a future Laya/Jev-style adapter may score soft signals only. Exact constraints must never be delegated to a generative model.
+
+- docs/capabilities.md — six read-only tools, expectations versus reality, real test evidence.
+- docs/architecture.md — layer map, safety rules, discussion record, roadmap.
+- docs/simulations.md — approved 100-case validation design and record schema.
+- docs/runbooks/disk-expansion.md — why a new/expanded VHD may not increase guest space; Extension Pack is not the fix.
+
 ## Environment-first steering
 
 Recommendations are gated by a JEV/Laya-shaped decision layer. The agent must first collect the user's confirmed host, guest, workflow, client, and safety facts, then call assess_environment. Missing required fields return needs_input; unconfirmed gate facts return review. Only route=auto permits ranking. Exact requirements are enforced by deterministic hard gates in data/steering.json; only soft fit signals are scored. Never infer a value from stars, README tone, or a previous session.

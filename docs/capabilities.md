@@ -1,0 +1,67 @@
+# Capabilities and boundaries
+
+Status: **implemented** as of `2026-11-30`. This document records what the repository can actually do today, so that expectations stay aligned with evidence.
+
+## What you can command today
+
+The installable MCP server is a **read-only directory and decision layer**. It never runs `VBoxManage`, stores no credentials, and changes no VM. It exposes six tools:
+
+| Tool | Example command in an agent | What it returns |
+|---|---|---|
+| `status` | "How fresh is the VirtualBox MCP index?" | Snapshot date, server count, `readOnly: true`, `invokesVBoxManage: false` |
+| `list_virtualbox_mcp_servers` | "List servers with a serial console" / "show token-efficient ones" | Filtered servers with activity metrics |
+| `compare_servers` | "Compare chryaner and Rishaad-AWN on tools and read-only" | Side-by-side metric and feature matrix for 2–5 servers |
+| `get_blindspots` | "What are the blind spots of TCLLM?" | Per-server or cross-ecosystem weaknesses |
+| `assess_environment` | "Host Windows 11, VBox 7.2.22, guest Windows 11 existing VM, client OpenCode, budget 40, e2e required — assess" | Typed `needs_input` / `review` / `auto` route |
+| `recommend_for_client` | "Recommend a server for that confirmed profile" | Ranked servers with `why`, `why_not`, evidence, and next checks |
+
+For real VM work — start a VM, take a screenshot, install an OS from ISO — you use the **recommended external MCP**. This server decides which one fits; it does not perform the operation.
+
+## Expectation versus reality
+
+| Expectation | Reality on `2026-11-30` |
+|---|---|
+| Find the best MCP from the internet or GitHub automatically | Static, dated snapshot of 11 repositories. No live discovery. |
+| A Laya/Jev-style model chooses the server | The *shape* only: typed `choice`/`score`/`route`/`abstain`. The local rule engine makes the decisions; no real model calls. |
+| Auto-install the chosen MCP and register it in the client | Not implemented. The server is deliberately read-only. |
+| Use the chosen MCP on a VM | Not implemented here. It recommends which external MCP to use for that. |
+
+The repo is therefore a **map plus gatekeeper**, not an installer. It is still the correct foundation for a larger agentic system because it supplies a trustworthy decision substrate: a curated candidate set, hard gates in code, a typed route that refuses to guess, and evidence for every result.
+
+## Does it pick the right MCP?
+
+Conditionally yes, by design:
+
+- Missing required profile fields → `needs_input`, zero recommendations.
+- Unconfirmed gate facts → `review`, zero recommendations.
+- Complete profile → `auto`, ten hard gates first, then composite scoring: workflow fit 30%, evidence 20%, safety 20%, activity 10%, token fit 10%, portability 5%, docs 5%.
+
+"Right" means *the best candidate that survived the hard gates under the stated constraints*, with evidence attached. It is a transparent heuristic, not a benchmark and not a guarantee. It will not invent a value or silently relax a constraint.
+
+## Real test evidence
+
+On `2026-11-30`, with OpenCode v2.4.3:
+
+- `opencode mcp list` reported `awesome-vbox connected` alongside `windows connected`.
+- A raw stdio JSON-RPC probe negotiated protocol `2025-11-25` and listed all six tools.
+- An empty profile returned `needs_input` with 11 missing fields and zero recommendations.
+- A confirmed Windows 11 / VBox 7.2.22 / GUI-automation profile returned `auto`, `1 of 11` servers passed, and ranked `chryaner/mcp-virtualbox` at `0.764`.
+- The full timestamped transcript was saved to `/tmp/opencode/awesome-vbox-real-test.log` (local evidence file, not part of the repository).
+
+Two defects were found by that test and fixed in commit `5fd24af`: an over-broad credential gate and an unsupported `2026-07-28` protocol pin. Both are documented in [`docs/clients/opencode.md`](clients/opencode.md).
+
+## Agent contract
+
+An agent using this repository must:
+
+1. Call `assess_environment` with confirmed user facts.
+2. Stop on `needs_input`, asking only for missing fields.
+3. Stop on `review`, presenting assumptions for confirmation.
+4. Call `recommend_for_client` only on `auto`.
+5. Use the recommended external MCP for any actual VM operation, under that tool's own permissions.
+
+See [`docs/steering.md`](steering.md) and [`data/steering.json`](../data/steering.json) for the full contract, gates, and weights.
+
+## What comes next
+
+The missing capabilities — live discovery, provisioning, and verification — are specified in [`docs/architecture.md`](architecture.md). The validation plan is in [`docs/simulations.md`](simulations.md). The first concrete operator scenario is in [`docs/runbooks/disk-expansion.md`](runbooks/disk-expansion.md).

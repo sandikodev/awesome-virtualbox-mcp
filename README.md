@@ -24,6 +24,10 @@ This repository is not a fork of any individual server. It is a **neutral index 
 
 Full detail: [`docs/matrix.md`](docs/matrix.md) · known blind spots: [`docs/blindspots.md`](docs/blindspots.md) · scoring method: [`docs/verdicts.md`](docs/verdicts.md) · developer profiles: [`docs/profiles.md`](docs/profiles.md).
 
+## Architecture, capabilities, and runbooks
+
+This repository is the decision core of a larger agentic workflow, not an auto-installer. See [`docs/capabilities.md`](docs/capabilities.md) for what works today, [`docs/architecture.md`](docs/architecture.md) for the discovery → decision → provisioning → verification roadmap, [`docs/simulations.md`](docs/simulations.md) for the agreed 100-case validation plan, and [`docs/runbooks/disk-expansion.md`](docs/runbooks/disk-expansion.md) for the first end-to-end operator scenario.
+
 ## Environment-first steering
 
 Recommendations are gated by a JEV/Laya-shaped decision layer: the agent must first collect the user's host, guest, workflow, client, and safety context, then call `assess_environment`. Missing required facts return `needs_input` and stop the ranking. See [`docs/steering.md`](docs/steering.md) and [`data/steering.json`](data/steering.json).
@@ -73,6 +77,10 @@ See [`CONTRIBUTING.md`](CONTRIBUTING.md). The most valuable contributions are bl
 - Blind spots and contribution gaps: [`docs/blindspots.md`](docs/blindspots.md)
 - Heuristic scores and rubric: [`docs/verdicts.md`](docs/verdicts.md)
 - Developer profile mapping: [`docs/profiles.md`](docs/profiles.md)
+- Capabilities and boundaries: [`docs/capabilities.md`](docs/capabilities.md)
+- Architecture and roadmap: [`docs/architecture.md`](docs/architecture.md)
+- 100-case simulation plan: [`docs/simulations.md`](docs/simulations.md)
+- Disk-expansion runbook: [`docs/runbooks/disk-expansion.md`](docs/runbooks/disk-expansion.md)
 - Agent-readable summaries: [`llms.txt`](llms.txt) / [`llms-full.txt`](llms-full.txt)
 - Ready-to-use external list submissions: [`prs/`](prs/)
 
