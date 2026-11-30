@@ -272,12 +272,17 @@ function applyGate(gateId: string, server: ServerEntry, profile: Profile): GateR
         !server.features.toolAnnotations
         ? { id: gateId, reason: "The candidate cannot satisfy the required read-only policy." }
         : null;
-    case "guest_credentials":
+    case "guest_credentials": {
+      const explicitExposure =
+        text.includes("credential") &&
+        (text.includes("argument") || text.includes("log") || text.includes("guestcontrol"));
       return getPath(profile, "safety.allowGuestCredentials") === false &&
         server.features.guestExec &&
+        explicitExposure &&
         !text.includes("redaction")
         ? { id: gateId, reason: "Credential exposure is prohibited by the stated policy." }
         : null;
+    }
     case "vboxwebsrv_auth":
       return getPath(profile, "host.vboxwebsrvAllowed") === false && text.includes("vboxwebsrv")
         ? { id: gateId, reason: "Anonymous vboxwebsrv is prohibited by the stated network policy." }

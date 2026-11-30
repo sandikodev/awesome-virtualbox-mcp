@@ -93,6 +93,26 @@ test("Windows GUI workflow with e2e evidence selects chryaner", () => {
   assert.ok(output.structured.rejected.some((item) => item.repo === "Rishaad-AWN/mcp-virtualbox"));
 });
 
+test("guest-exec alone does not trigger the credential gate", () => {
+  const output = recommendWithSteering(landscape, steering, {
+    profile: profile({
+      safety: { readOnlyRequired: false, allowGuestCredentials: false },
+      evidence: { requireE2e: false },
+    }),
+    topK: 11,
+  });
+  assert.equal(output.structured.route, "auto");
+  const chryaner = output.structured.recommendations.find(
+    (item) => item.server.repo === "chryaner/mcp-virtualbox",
+  );
+  assert.ok(chryaner, "chryaner should pass when no credential-argument evidence exists");
+  assert.ok(
+    !output.structured.rejected.some((item) =>
+      item.gates.some((gate) => gate.id === "guest_credentials"),
+    ),
+  );
+});
+
 test("read-only requirement excludes servers without safety features", () => {
   const output = recommendWithSteering(landscape, steering, {
     profile: profile({

@@ -27,4 +27,6 @@ In OpenCode V2, tools are named `<server>_<tool>`, e.g. `awesome-vbox_status`. B
 
 For older servers that have trouble with the new revision's handshake, add `"protocol": "legacy"`. For this server, `"protocol": "auto"` (the default) is sufficient.
 
+Verified on 2026-11-30 with OpenCode v2.4.3: pinning `"protocol": "2026-07-28"` makes `opencode mcp list` report `Version negotiation failed: the server did not offer pinned protocol version 2026-07-28 via server/discover`. The reason is upstream: `@modelcontextprotocol/sdk` v1.x implements only up to `2025-11-25`; `2026-07-28` support is in SDK v2. Without the pin, the negotiated protocol is `2025-11-25` and all six tools connect. Keep this server unpinned until an SDK v2 migration is completed.
+
 Note: Windows paths in JSON may use `/` or `\\`. Do not use a single `\`.
