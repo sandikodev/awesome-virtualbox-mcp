@@ -113,6 +113,56 @@ test("guest-exec alone does not trigger the credential gate", () => {
   );
 });
 
+test("disk_resize requires storage facts before ranking", () => {
+  const output = recommendWithSteering(landscape, steering, {
+    profile: profile({ workflow: { taskClass: "disk_resize" } }),
+  });
+  assert.equal(output.structured.route, "needs_input");
+  assert.ok(output.structured.missing.includes("workflow.storageAction"));
+  assert.ok(output.structured.missing.includes("host.diskIdentifier"));
+  assert.ok(output.structured.missing.includes("host.snapshotPolicy"));
+  assert.ok(output.structured.missing.includes("guest.existingVmUuid"));
+  assert.deepEqual(output.structured.recommendations, []);
+});
+
+test("disk_resize routes to guest-exec servers with a command channel", () => {
+  const output = recommendWithSteering(landscape, steering, {
+    profile: profile({
+      host: { diskIdentifier: "LiberNT.vhd", snapshotPolicy: "preserve" },
+      guest: { existingVmUuid: "79337b7d-b1eb-49c0-ab69-695c02def056" },
+      workflow: { taskClass: "disk_resize", storageAction: "expanded_vhd", needsVisionLoop: false },
+      safety: { readOnlyRequired: false, allowGuestCredentials: false },
+      evidence: { requireE2e: false },
+    }),
+    topK: 5,
+  });
+  assert.equal(output.structured.route, "auto");
+  assert.ok(output.structured.recommendations.length > 0);
+  for (const item of output.structured.recommendations) {
+    assert.ok(item.server.features.guestExec);
+    assert.ok(item.server.features.ssh || item.server.features.winrm);
+    assert.ok(item.why.some((reason) => /Guest exec feature$/.test(reason)));
+  }
+});
+
+test("zero workflow fit is rejected instead of being ranked", () => {
+  const output = recommendWithSteering(landscape, steering, {
+    profile: profile({
+      workflow: { taskClass: "vagrant" },
+      constraints: { tokenBudget: 10 },
+      evidence: { requireE2e: false },
+    }),
+    topK: 5,
+  });
+  assert.equal(output.structured.route, "auto");
+  assert.deepEqual(output.structured.recommendations, []);
+  const inventory = output.structured.rejected.find(
+    (item) => item.repo === "carterlasalle/system_information_mcp",
+  );
+  assert.ok(inventory);
+  assert.ok(inventory.gates.some((gate) => gate.id === "workflow_fit"));
+});
+
 test("read-only requirement excludes servers without safety features", () => {
   const output = recommendWithSteering(landscape, steering, {
     profile: profile({

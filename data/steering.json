@@ -25,11 +25,14 @@
   "optionalProfileFields": [
     "host.vboxwebsrvAllowed",
     "host.networkPolicy",
+    "host.diskIdentifier",
+    "host.snapshotPolicy",
     "guest.existingVmUuid",
     "guest.installFromIso",
     "workflow.needsSerial",
     "workflow.needsVisionLoop",
     "workflow.needsForensics",
+    "workflow.storageAction",
     "client.protocolRevision",
     "client.lazyToolLoading",
     "constraints.productionUse",
@@ -43,6 +46,14 @@
     "constraints.productionUse",
     "evidence.requireE2e"
   ],
+  "taskRequiredFields": {
+    "disk_resize": [
+      "guest.existingVmUuid",
+      "host.diskIdentifier",
+      "host.snapshotPolicy",
+      "workflow.storageAction"
+    ]
+  },
   "questions": {
     "environment_readiness": {
       "type": "score",
@@ -61,7 +72,8 @@
         "vagrant": "Vagrant-managed development environments",
         "inventory": "Read VM inventory only",
         "multi_hypervisor": "One MCP across several hypervisors",
-        "browser_orchestration": "VM plus browser or window automation"
+        "browser_orchestration": "VM plus browser or window automation",
+        "disk_resize": "Add disk capacity or extend a guest partition and filesystem"
       }
     },
     "host_support": {
@@ -169,6 +181,18 @@
       "when": "workflow.taskClass is not vagrant and candidate requires Vagrant 2.3+ with an existing non-Vagrant VM",
       "action": "disqualify",
       "reason": "The candidate requires Vagrant-managed VMs."
+    },
+    {
+      "id": "guest_command_channel",
+      "when": "workflow.taskClass is disk_resize and candidate has neither SSH nor WinRM",
+      "action": "disqualify",
+      "reason": "Disk expansion requires a guest command channel for partition and filesystem work."
+    },
+    {
+      "id": "workflow_fit",
+      "when": "candidate has zero workflow fit for workflow.taskClass",
+      "action": "disqualify",
+      "reason": "The candidate provides none of the capabilities required by the stated task class."
     }
   ],
   "compositeScoring": {

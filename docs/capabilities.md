@@ -34,7 +34,7 @@ Conditionally yes, by design:
 
 - Missing required profile fields → `needs_input`, zero recommendations.
 - Unconfirmed gate facts → `review`, zero recommendations.
-- Complete profile → `auto`, ten hard gates first, then composite scoring: workflow fit 30%, evidence 20%, safety 20%, activity 10%, token fit 10%, portability 5%, docs 5%.
+- Complete profile → `auto`, twelve hard gates first, then composite scoring: workflow fit 30%, evidence 20%, safety 20%, activity 10%, token fit 10%, portability 5%, docs 5%.
 
 "Right" means *the best candidate that survived the hard gates under the stated constraints*, with evidence attached. It is a transparent heuristic, not a benchmark and not a guarantee. It will not invent a value or silently relax a constraint.
 
@@ -42,6 +42,7 @@ Conditionally yes, by design:
 
 On `2026-11-30`, with OpenCode v2.4.3:
 
+- 100 stratified simulations ran over the real stdio transport with 400 typed tool calls; all five validation assertions passed and decisions were deterministic in 100/100 cases. See [`docs/simulations.md`](simulations.md).
 - `opencode mcp list` reported `awesome-vbox connected` alongside `windows connected`.
 - A raw stdio JSON-RPC probe negotiated protocol `2025-11-25` and listed all six tools.
 - An empty profile returned `needs_input` with 11 missing fields and zero recommendations.
@@ -64,4 +65,4 @@ See [`docs/steering.md`](steering.md) and [`data/steering.json`](../data/steerin
 
 ## What comes next
 
-The missing capabilities — live discovery, provisioning, and verification — are specified in [`docs/architecture.md`](architecture.md). The validation plan is in [`docs/simulations.md`](simulations.md). The first concrete operator scenario is in [`docs/runbooks/disk-expansion.md`](runbooks/disk-expansion.md).
+The missing capabilities — live discovery, provisioning, and verification — are specified in [`docs/architecture.md`](architecture.md). Validation results are in [`docs/simulations.md`](simulations.md). The first concrete operator scenario is in [`docs/runbooks/disk-expansion.md`](runbooks/disk-expansion.md).

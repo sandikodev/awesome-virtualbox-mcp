@@ -12,6 +12,7 @@ const SteeringSchema = z
     requiredProfileFields: z.array(z.string()).min(1),
     optionalProfileFields: z.array(z.string()).default([]),
     autoRequiredOptional: z.array(z.string()).default([]),
+    taskRequiredFields: z.record(z.string(), z.array(z.string())).default({}),
     questions: z.record(z.string(), z.unknown()).default({}),
     hardGates: z
       .array(
@@ -51,6 +52,8 @@ export const ProfileInputSchema = z
         privileges: OptionalText,
         vboxwebsrvAllowed: z.boolean().optional(),
         networkPolicy: OptionalText,
+        diskIdentifier: OptionalText,
+        snapshotPolicy: OptionalText,
       })
       .partial()
       .default({}),
@@ -69,6 +72,7 @@ export const ProfileInputSchema = z
         needsSerial: z.boolean().optional(),
         needsVisionLoop: z.boolean().optional(),
         needsForensics: z.boolean().optional(),
+        storageAction: OptionalText,
       })
       .partial()
       .default({}),
@@ -138,9 +142,13 @@ const QUESTIONS: Record<string, string> = {
   "host.accessMode": "Will the MCP server run locally over stdio or remotely over HTTP?",
   "host.privileges": "What privileges does the agent process have on the host?",
   "host.vboxwebsrvAllowed": "Is anonymous vboxwebsrv on port 18083 allowed by your network policy?",
+  "host.diskIdentifier": "Which virtual disk is involved? Give its path, name, or UUID.",
+  "host.snapshotPolicy": "What is the snapshot policy for this VM: none, preserve existing snapshots, or merge allowed?",
   "guest.os": "Which operating system runs in the guest VM?",
   "guest.mode": "Is the VM existing, created from ISO, or Vagrant-managed?",
+  "guest.existingVmUuid": "Which VM UUID should be changed?",
   "workflow.taskClass": "Which workflow class matches your task? ",
+  "workflow.storageAction": "Did you attach a new VHD or expand an existing virtual disk?",
   "client.name": "Which MCP client will call this server?",
   "client.protocolRevision": "Which MCP protocol revision does your client use?",
   "client.lazyToolLoading": "Does your client support lazy or deferred tool loading?",
@@ -163,14 +171,16 @@ function criteriaFor(steering: Steering, id: string): string[] {
 }
 
 export function assessEnvironment(steering: Steering, profile: Profile) {
-  const missing = steering.requiredProfileFields.filter((path) => !present(getPath(profile, path)));
+  const taskClass = getPath(profile, "workflow.taskClass");
+  const conditionalFields = taskClass ? steering.taskRequiredFields[String(taskClass)] ?? [] : [];
+  const requiredPaths = [...new Set([...steering.requiredProfileFields, ...conditionalFields])];
+  const missing = requiredPaths.filter((path) => !present(getPath(profile, path)));
   const pendingOptional = steering.autoRequiredOptional.filter((path) => !present(getPath(profile, path)));
 
   const route: Route = missing.length ? "needs_input" : pendingOptional.length ? "review" : "auto";
   const readiness = missing.length ? "missing" : pendingOptional.length ? "partial" : "complete";
   const nextQuestions = [...missing, ...pendingOptional].map(questionFor);
 
-  const taskClass = getPath(profile, "workflow.taskClass");
   const structured = {
     status: route,
     route,
@@ -299,6 +309,20 @@ function applyGate(gateId: string, server: ServerEntry, profile: Profile): GateR
       return taskClass !== "vagrant" && norm(server.repo).includes("usemanusai")
         ? { id: gateId, reason: "The candidate requires Vagrant-managed VMs." }
         : null;
+    case "guest_command_channel":
+      return taskClass === "disk_resize" && !server.features.ssh && !server.features.winrm
+        ? {
+            id: gateId,
+            reason: "Disk expansion requires a guest command channel for partition and filesystem work.",
+          }
+        : null;
+    case "workflow_fit":
+      return workflowFit(server, profile).score === 0
+        ? {
+            id: gateId,
+            reason: "The candidate provides none of the capabilities required by the stated task class.",
+          }
+        : null;
     default:
       return null;
   }
@@ -329,6 +353,23 @@ function workflowFit(server: ServerEntry, profile: Profile): { score: number; re
     return norm(server.repo).includes("tcllm")
       ? { score: 1, reasons: ["Playwright proxy"] }
       : { score: 0, reasons: [] };
+  }
+  if (task === "disk_resize") {
+    const reasons: string[] = [];
+    let score = 0;
+    if (server.features.guestExec) {
+      score += 0.5;
+      reasons.push(`${FEATURE_LABELS.guestExec} feature`);
+    }
+    if (server.features.winrm || server.features.ssh) {
+      score += 0.3;
+      reasons.push(`${FEATURE_LABELS[server.features.winrm ? "winrm" : "ssh"]} feature`);
+    }
+    if (server.features.snapshot) {
+      score += 0.2;
+      reasons.push(`${FEATURE_LABELS.snapshot} feature`);
+    }
+    return { score, reasons };
   }
 
   const required = FEATURE_SETS[task] ?? [];

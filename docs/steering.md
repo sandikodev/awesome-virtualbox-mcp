@@ -72,7 +72,9 @@ Never infer a value from a star count, a README tone, or a previous session. If 
 }
 ```
 
-Required fields are listed in [`data/steering.json`](../data/steering.json). Optional fields refine gates but never replace required ones.
+Required fields are listed in [`data/steering.json`](../data/steering.json). Optional fields refine gates but never replace required ones. Some task classes add conditional required fields: `disk_resize` requires `guest.existingVmUuid`, `host.diskIdentifier`, `host.snapshotPolicy`, and `workflow.storageAction` before any ranking can occur.
+
+The hard gates are `host_os`, `client_support`, `protocol_revision`, `license`, `read_only`, `guest_credentials`, `vboxwebsrv_auth`, `token_budget`, `required_evidence`, `vagrant_requirement`, `guest_command_channel`, and `workflow_fit`. The last two were added from real test findings: disk expansion needs SSH or WinRM, and a candidate with zero workflow fit must not be ranked just because it scores well elsewhere.
 
 ## Decision output
 

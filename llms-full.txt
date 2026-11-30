@@ -42,7 +42,7 @@ This repository is the decision core of a larger agentic workflow, not an auto-i
 
 - docs/capabilities.md — six read-only tools, expectations versus reality, real test evidence.
 - docs/architecture.md — layer map, safety rules, discussion record, roadmap.
-- docs/simulations.md — approved 100-case validation design and record schema.
+- docs/simulations.md — executed 100-case validation, observed results, and record schema; evidence files live in simulations/.
 - docs/runbooks/disk-expansion.md — why a new/expanded VHD may not increase guest space; Extension Pack is not the fix.
 
 ## Environment-first steering

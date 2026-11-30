@@ -75,9 +75,11 @@ Run these before proposing any change. Every command and its output goes into th
 | 4. Execution | Host resize if needed, then guest partition/filesystem extension | Pinned versions; no credentials in arguments; rollback path ready |
 | 5. Verification | Re-query guest free space and compare with the plan | Save evidence; feed finding back into the index |
 
-## Steering gap to close
+## Steering support
 
-The current `data/steering.json` `task_class` choices do not include storage expansion. Before this runbook can be routed correctly, add a `disk_resize` (or `storage_expansion`) task class and map it to candidates with `guestExec` plus `winrm`/`ssh` and read-only diagnostics. The 100-case simulation plan includes these cases; see [`docs/simulations.md`](../simulations.md).
+The `disk_resize` task class is implemented in `data/steering.json`. It adds four task-specific required fields — `guest.existingVmUuid`, `host.diskIdentifier`, `host.snapshotPolicy`, and `workflow.storageAction` — so an incomplete profile stops at `needs_input`. It also adds a `guest_command_channel` hard gate that disqualifies candidates with neither SSH nor WinRM, because partition and filesystem work cannot be done without one.
+
+Three cases in the 100-case simulation cover this scenario; see [`docs/simulations.md`](../simulations.md). They select `chryaner/mcp-virtualbox` at `0.764` for the standard Windows case. Selection does not execute anything: the mutations below still require the consent-gated operations layer.
 
 ## Safety rules
 

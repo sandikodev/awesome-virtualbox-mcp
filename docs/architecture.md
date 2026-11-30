@@ -20,7 +20,7 @@ The current repository covers steps 1–2 and part of step 3. Steps 4–6 requir
 | Layer | Responsibility | Status |
 |---|---|---|
 | 1. Discovery | Curated candidate set with activity, features, blind spots, and evidence | **Implemented**: static snapshot of 11 servers in `data/servers.json`. **Planned**: live GitHub API + MCP Registry + Glama connector. |
-| 2. Decision | Environment assessment, hard gates, composite scoring, typed route | **Implemented**: `mcp/src/steering.ts`, `data/steering.json`, `assess_environment`, gated `recommend_for_client`. **Planned**: optional real Laya/Jev adapter for soft signals only. |
+| 2. Decision | Environment assessment, hard gates, composite scoring, typed route | **Implemented and validated**: `mcp/src/steering.ts`, `data/steering.json`, `assess_environment`, gated `recommend_for_client`, plus 12 hard gates and a 100-case regression simulation. **Planned**: optional real Laya/Jev adapter for soft signals only. |
 | 3. Provisioning | Install a pinned version of the selected MCP and register it with the client | **Planned**: dry-run, explicit approval, version pinning, rollback. |
 | 4. Verification | Smoke-test the installed MCP, record which MCP was actually used, feed findings back | **Planned**. |
 | 5. Operations | Task-specific runbooks, starting with guest disk expansion | **Planned**: see [`docs/runbooks/disk-expansion.md`](runbooks/disk-expansion.md). |
@@ -80,7 +80,7 @@ The following questions were asked and answered during the design discussion:
 
 | Phase | Deliverable | Status |
 |---|---|---|
-| 1. Validate decisions | 100 stratified simulations with raw logs and a baseline hash file | Planned, approved |
+| 1. Validate decisions | 100 stratified simulations with raw logs and a baseline hash file | **Done**: 400 tool calls, 100/100 deterministic, five assertions passed; see `simulations/` |
 | 2. Live discovery | Read-only GitHub/Registry/Glama connector producing evidence-backed candidates | Planned |
 | 3. Optional model adapter | Local Laya/Jev-shaped soft-signals only; hard gates unchanged | Planned |
 | 4. Consent-gated provisioning | Install pinned MCP, register with client, dry-run and rollback | Planned |

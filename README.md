@@ -26,7 +26,7 @@ Full detail: [`docs/matrix.md`](docs/matrix.md) · known blind spots: [`docs/bli
 
 ## Architecture, capabilities, and runbooks
 
-This repository is the decision core of a larger agentic workflow, not an auto-installer. See [`docs/capabilities.md`](docs/capabilities.md) for what works today, [`docs/architecture.md`](docs/architecture.md) for the discovery → decision → provisioning → verification roadmap, [`docs/simulations.md`](docs/simulations.md) for the agreed 100-case validation plan, and [`docs/runbooks/disk-expansion.md`](docs/runbooks/disk-expansion.md) for the first end-to-end operator scenario.
+This repository is the decision core of a larger agentic workflow, not an auto-installer. See [`docs/capabilities.md`](docs/capabilities.md) for what works today, [`docs/architecture.md`](docs/architecture.md) for the discovery → decision → provisioning → verification roadmap, [`docs/simulations.md`](docs/simulations.md) plus the captured evidence in [`simulations/`](simulations/) for the completed 100-case validation, and [`docs/runbooks/disk-expansion.md`](docs/runbooks/disk-expansion.md) for the first end-to-end operator scenario.
 
 ## Environment-first steering
 
@@ -79,7 +79,7 @@ See [`CONTRIBUTING.md`](CONTRIBUTING.md). The most valuable contributions are bl
 - Developer profile mapping: [`docs/profiles.md`](docs/profiles.md)
 - Capabilities and boundaries: [`docs/capabilities.md`](docs/capabilities.md)
 - Architecture and roadmap: [`docs/architecture.md`](docs/architecture.md)
-- 100-case simulation plan: [`docs/simulations.md`](docs/simulations.md)
+- 100-case simulation results: [`docs/simulations.md`](docs/simulations.md) and [`simulations/`](simulations/)
 - Disk-expansion runbook: [`docs/runbooks/disk-expansion.md`](docs/runbooks/disk-expansion.md)
 - Agent-readable summaries: [`llms.txt`](llms.txt) / [`llms-full.txt`](llms-full.txt)
 - Ready-to-use external list submissions: [`prs/`](prs/)

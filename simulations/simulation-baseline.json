@@ -1,0 +1,816 @@
+{
+  "generatedAt": "2026-11-30T03:39:05.380Z",
+  "dataSnapshot": "2026-11-30",
+  "steeringVersion": "1.0.0",
+  "negotiatedProtocol": "2025-11-25",
+  "caseCount": 100,
+  "validation": {
+    "no_auto_from_incomplete": true,
+    "no_assumptions_in_auto": true,
+    "recommendations_not_rejected": true,
+    "rejected_have_gates": true,
+    "deterministic": true
+  },
+  "cases": {
+    "sim-001": {
+      "group": "workflow",
+      "note": "lifecycle variation",
+      "profileHash": "db4b3f5d37403886",
+      "decisionHash": "b20b4603912aa675",
+      "route": "auto",
+      "top": "chryaner/mcp-virtualbox"
+    },
+    "sim-002": {
+      "group": "workflow",
+      "note": "lifecycle variation",
+      "profileHash": "7ffee3800155f739",
+      "decisionHash": "f45a01c551daa862",
+      "route": "auto",
+      "top": "sandraschi/virtualization-mcp"
+    },
+    "sim-003": {
+      "group": "workflow",
+      "note": "lifecycle variation",
+      "profileHash": "67f7a8e397f02459",
+      "decisionHash": "7d3dc1fccc323f98",
+      "route": "auto",
+      "top": "chryaner/mcp-virtualbox"
+    },
+    "sim-004": {
+      "group": "workflow",
+      "note": "lifecycle variation",
+      "profileHash": "8a49e1ab99998a48",
+      "decisionHash": "b20b4603912aa675",
+      "route": "auto",
+      "top": "chryaner/mcp-virtualbox"
+    },
+    "sim-005": {
+      "group": "workflow",
+      "note": "lifecycle variation",
+      "profileHash": "eb965fe2f44c930f",
+      "decisionHash": "ecc3c0bc6af818b6",
+      "route": "auto",
+      "top": "chryaner/mcp-virtualbox"
+    },
+    "sim-006": {
+      "group": "workflow",
+      "note": "lifecycle variation",
+      "profileHash": "019d5395c7989989",
+      "decisionHash": "b20b4603912aa675",
+      "route": "auto",
+      "top": "chryaner/mcp-virtualbox"
+    },
+    "sim-007": {
+      "group": "workflow",
+      "note": "iso_install variation",
+      "profileHash": "3248f6a83eb3aa21",
+      "decisionHash": "3050e54f5f58713c",
+      "route": "auto",
+      "top": "chryaner/mcp-virtualbox"
+    },
+    "sim-008": {
+      "group": "workflow",
+      "note": "iso_install variation",
+      "profileHash": "f8005b0611c29896",
+      "decisionHash": "c01a2a9c4b7a9fd4",
+      "route": "auto",
+      "top": "sandraschi/virtualization-mcp"
+    },
+    "sim-009": {
+      "group": "workflow",
+      "note": "iso_install variation",
+      "profileHash": "c4f1edc9ab9eb1b4",
+      "decisionHash": "2401259f1981fad6",
+      "route": "auto",
+      "top": "chryaner/mcp-virtualbox"
+    },
+    "sim-010": {
+      "group": "workflow",
+      "note": "iso_install variation",
+      "profileHash": "a4f4e0be0b3f6bcb",
+      "decisionHash": "3050e54f5f58713c",
+      "route": "auto",
+      "top": "chryaner/mcp-virtualbox"
+    },
+    "sim-011": {
+      "group": "workflow",
+      "note": "iso_install variation",
+      "profileHash": "1fba9b30f6d786b9",
+      "decisionHash": "903da619dd535af3",
+      "route": "auto",
+      "top": "chryaner/mcp-virtualbox"
+    },
+    "sim-012": {
+      "group": "workflow",
+      "note": "iso_install variation",
+      "profileHash": "3cef5e3181ad27d6",
+      "decisionHash": "3050e54f5f58713c",
+      "route": "auto",
+      "top": "chryaner/mcp-virtualbox"
+    },
+    "sim-013": {
+      "group": "workflow",
+      "note": "gui_automation variation",
+      "profileHash": "9d8583ebe2244b61",
+      "decisionHash": "3050e54f5f58713c",
+      "route": "auto",
+      "top": "chryaner/mcp-virtualbox"
+    },
+    "sim-014": {
+      "group": "workflow",
+      "note": "gui_automation variation",
+      "profileHash": "1f967a07b4733eb1",
+      "decisionHash": "c01a2a9c4b7a9fd4",
+      "route": "auto",
+      "top": "sandraschi/virtualization-mcp"
+    },
+    "sim-015": {
+      "group": "workflow",
+      "note": "gui_automation variation",
+      "profileHash": "4ad9f2e4f591f154",
+      "decisionHash": "2401259f1981fad6",
+      "route": "auto",
+      "top": "chryaner/mcp-virtualbox"
+    },
+    "sim-016": {
+      "group": "workflow",
+      "note": "gui_automation variation",
+      "profileHash": "ab2e7dbc66675bec",
+      "decisionHash": "3050e54f5f58713c",
+      "route": "auto",
+      "top": "chryaner/mcp-virtualbox"
+    },
+    "sim-017": {
+      "group": "workflow",
+      "note": "gui_automation variation",
+      "profileHash": "ca456508a62bf018",
+      "decisionHash": "903da619dd535af3",
+      "route": "auto",
+      "top": "chryaner/mcp-virtualbox"
+    },
+    "sim-018": {
+      "group": "workflow",
+      "note": "gui_automation variation",
+      "profileHash": "f5ca88969d06b7f7",
+      "decisionHash": "3050e54f5f58713c",
+      "route": "auto",
+      "top": "chryaner/mcp-virtualbox"
+    },
+    "sim-019": {
+      "group": "workflow",
+      "note": "serial variation",
+      "profileHash": "899755ca8748ceec",
+      "decisionHash": "e5ef2a83247ccda7",
+      "route": "auto",
+      "top": "BLOCKED"
+    },
+    "sim-020": {
+      "group": "workflow",
+      "note": "serial variation",
+      "profileHash": "9a5e05d8d45f3637",
+      "decisionHash": "cb0d060390ad14fc",
+      "route": "auto",
+      "top": "BLOCKED"
+    },
+    "sim-021": {
+      "group": "workflow",
+      "note": "serial variation",
+      "profileHash": "3636930fcdff353e",
+      "decisionHash": "24a55eb29804e497",
+      "route": "auto",
+      "top": "BLOCKED"
+    },
+    "sim-022": {
+      "group": "workflow",
+      "note": "serial variation",
+      "profileHash": "77b0e308f7d39404",
+      "decisionHash": "e5ef2a83247ccda7",
+      "route": "auto",
+      "top": "BLOCKED"
+    },
+    "sim-023": {
+      "group": "workflow",
+      "note": "serial variation",
+      "profileHash": "cffc8c9092b1fa96",
+      "decisionHash": "39e9333efaa193b6",
+      "route": "auto",
+      "top": "BLOCKED"
+    },
+    "sim-024": {
+      "group": "workflow",
+      "note": "serial variation",
+      "profileHash": "87cd195f6fb5cbd5",
+      "decisionHash": "e5ef2a83247ccda7",
+      "route": "auto",
+      "top": "BLOCKED"
+    },
+    "sim-025": {
+      "group": "workflow",
+      "note": "forensics variation",
+      "profileHash": "8db1e1e925690324",
+      "decisionHash": "927460702cf0ed72",
+      "route": "auto",
+      "top": "danielharderpi-png/mcp-virtualbox"
+    },
+    "sim-026": {
+      "group": "workflow",
+      "note": "forensics variation",
+      "profileHash": "a2f0c2791187e4f3",
+      "decisionHash": "dabd820acf132124",
+      "route": "auto",
+      "top": "sandraschi/virtualization-mcp"
+    },
+    "sim-027": {
+      "group": "workflow",
+      "note": "forensics variation",
+      "profileHash": "4424095a07340d72",
+      "decisionHash": "39257cc9f756673e",
+      "route": "auto",
+      "top": "chryaner/mcp-virtualbox"
+    },
+    "sim-028": {
+      "group": "workflow",
+      "note": "forensics variation",
+      "profileHash": "cd7a430a13a253c5",
+      "decisionHash": "927460702cf0ed72",
+      "route": "auto",
+      "top": "danielharderpi-png/mcp-virtualbox"
+    },
+    "sim-029": {
+      "group": "workflow",
+      "note": "forensics variation",
+      "profileHash": "1c793bc9eb1c5a26",
+      "decisionHash": "2b41ff3a3a26e153",
+      "route": "auto",
+      "top": "danielharderpi-png/mcp-virtualbox"
+    },
+    "sim-030": {
+      "group": "workflow",
+      "note": "forensics variation",
+      "profileHash": "abefb9d709205414",
+      "decisionHash": "927460702cf0ed72",
+      "route": "auto",
+      "top": "danielharderpi-png/mcp-virtualbox"
+    },
+    "sim-031": {
+      "group": "workflow",
+      "note": "vagrant variation",
+      "profileHash": "fc53a9b7a726f16c",
+      "decisionHash": "2ddd51685ecb222d",
+      "route": "auto",
+      "top": "usemanusai/Virtualbox-mcp-server"
+    },
+    "sim-032": {
+      "group": "workflow",
+      "note": "vagrant variation",
+      "profileHash": "6d811fa1985397f0",
+      "decisionHash": "d14926361254409e",
+      "route": "auto",
+      "top": "BLOCKED"
+    },
+    "sim-033": {
+      "group": "workflow",
+      "note": "vagrant variation",
+      "profileHash": "d6f97d4884cf02cf",
+      "decisionHash": "8f3cad3627d68dcf",
+      "route": "auto",
+      "top": "BLOCKED"
+    },
+    "sim-034": {
+      "group": "workflow",
+      "note": "vagrant variation",
+      "profileHash": "df587ab5ea09eea0",
+      "decisionHash": "2ddd51685ecb222d",
+      "route": "auto",
+      "top": "usemanusai/Virtualbox-mcp-server"
+    },
+    "sim-035": {
+      "group": "workflow",
+      "note": "vagrant variation",
+      "profileHash": "6d642cf6026ee99e",
+      "decisionHash": "e1d3a1762019db07",
+      "route": "auto",
+      "top": "usemanusai/Virtualbox-mcp-server"
+    },
+    "sim-036": {
+      "group": "workflow",
+      "note": "vagrant variation",
+      "profileHash": "e61e0c291553104d",
+      "decisionHash": "2ddd51685ecb222d",
+      "route": "auto",
+      "top": "usemanusai/Virtualbox-mcp-server"
+    },
+    "sim-037": {
+      "group": "workflow",
+      "note": "inventory variation",
+      "profileHash": "e7ff0f99527465e2",
+      "decisionHash": "057e84ef3af5bf17",
+      "route": "auto",
+      "top": "carterlasalle/system_information_mcp"
+    },
+    "sim-038": {
+      "group": "workflow",
+      "note": "inventory variation",
+      "profileHash": "2c979d77e2921009",
+      "decisionHash": "7dea2da5b2460ef9",
+      "route": "auto",
+      "top": "carterlasalle/system_information_mcp"
+    },
+    "sim-039": {
+      "group": "workflow",
+      "note": "inventory variation",
+      "profileHash": "f2a383e921f88409",
+      "decisionHash": "2345a243be27f1e3",
+      "route": "auto",
+      "top": "BLOCKED"
+    },
+    "sim-040": {
+      "group": "workflow",
+      "note": "inventory variation",
+      "profileHash": "b373b270abd503d6",
+      "decisionHash": "057e84ef3af5bf17",
+      "route": "auto",
+      "top": "carterlasalle/system_information_mcp"
+    },
+    "sim-041": {
+      "group": "workflow",
+      "note": "inventory variation",
+      "profileHash": "3b82e21d8b794e27",
+      "decisionHash": "223db8bdc9395c03",
+      "route": "auto",
+      "top": "carterlasalle/system_information_mcp"
+    },
+    "sim-042": {
+      "group": "workflow",
+      "note": "inventory variation",
+      "profileHash": "86aafd93e3752da6",
+      "decisionHash": "057e84ef3af5bf17",
+      "route": "auto",
+      "top": "carterlasalle/system_information_mcp"
+    },
+    "sim-043": {
+      "group": "workflow",
+      "note": "multi_hypervisor variation",
+      "profileHash": "09a0ac660c688311",
+      "decisionHash": "0c0c8f3d1292927a",
+      "route": "auto",
+      "top": "sandraschi/virtualization-mcp"
+    },
+    "sim-044": {
+      "group": "workflow",
+      "note": "multi_hypervisor variation",
+      "profileHash": "a3b423917decdfbc",
+      "decisionHash": "6d8866aeb106a3b1",
+      "route": "auto",
+      "top": "sandraschi/virtualization-mcp"
+    },
+    "sim-045": {
+      "group": "workflow",
+      "note": "multi_hypervisor variation",
+      "profileHash": "1d2dfd7e063f4c6d",
+      "decisionHash": "fec30241b77057c6",
+      "route": "auto",
+      "top": "BLOCKED"
+    },
+    "sim-046": {
+      "group": "workflow",
+      "note": "multi_hypervisor variation",
+      "profileHash": "6d4b6ae4e97f94e4",
+      "decisionHash": "0c0c8f3d1292927a",
+      "route": "auto",
+      "top": "sandraschi/virtualization-mcp"
+    },
+    "sim-047": {
+      "group": "workflow",
+      "note": "multi_hypervisor variation",
+      "profileHash": "d11fb8ab87cd60e9",
+      "decisionHash": "c28783fa806a3302",
+      "route": "auto",
+      "top": "sandraschi/virtualization-mcp"
+    },
+    "sim-048": {
+      "group": "workflow",
+      "note": "multi_hypervisor variation",
+      "profileHash": "04db06eb4064e524",
+      "decisionHash": "0c0c8f3d1292927a",
+      "route": "auto",
+      "top": "sandraschi/virtualization-mcp"
+    },
+    "sim-049": {
+      "group": "workflow",
+      "note": "browser_orchestration variation",
+      "profileHash": "8ae3b85a256ec5ce",
+      "decisionHash": "99356c553a79b42f",
+      "route": "auto",
+      "top": "nonoskygt/TCLLM"
+    },
+    "sim-050": {
+      "group": "workflow",
+      "note": "browser_orchestration variation",
+      "profileHash": "73617325cf6ef46c",
+      "decisionHash": "df451c8b4308d9be",
+      "route": "auto",
+      "top": "BLOCKED"
+    },
+    "sim-051": {
+      "group": "workflow",
+      "note": "browser_orchestration variation",
+      "profileHash": "b230664d23c02e7c",
+      "decisionHash": "eed266d30e596b47",
+      "route": "auto",
+      "top": "BLOCKED"
+    },
+    "sim-052": {
+      "group": "workflow",
+      "note": "browser_orchestration variation",
+      "profileHash": "e0391cc4c8f94c80",
+      "decisionHash": "99356c553a79b42f",
+      "route": "auto",
+      "top": "nonoskygt/TCLLM"
+    },
+    "sim-053": {
+      "group": "workflow",
+      "note": "browser_orchestration variation",
+      "profileHash": "0ac1ee77c6bb2f9e",
+      "decisionHash": "82bac821fa33480d",
+      "route": "auto",
+      "top": "BLOCKED"
+    },
+    "sim-054": {
+      "group": "workflow",
+      "note": "browser_orchestration variation",
+      "profileHash": "05da7bf82ba98f4d",
+      "decisionHash": "99356c553a79b42f",
+      "route": "auto",
+      "top": "nonoskygt/TCLLM"
+    },
+    "sim-055": {
+      "group": "client_matrix",
+      "note": "opencode / 2026-07-28",
+      "profileHash": "db4b3f5d37403886",
+      "decisionHash": "b20b4603912aa675",
+      "route": "auto",
+      "top": "chryaner/mcp-virtualbox"
+    },
+    "sim-056": {
+      "group": "client_matrix",
+      "note": "opencode / 1.0",
+      "profileHash": "8482cbdc0e11d59c",
+      "decisionHash": "4e9e09bb4a5abc71",
+      "route": "auto",
+      "top": "chryaner/mcp-virtualbox"
+    },
+    "sim-057": {
+      "group": "client_matrix",
+      "note": "antigravity / 2026-07-28",
+      "profileHash": "6b341750a040e97c",
+      "decisionHash": "f454805ec961c964",
+      "route": "auto",
+      "top": "chryaner/mcp-virtualbox"
+    },
+    "sim-058": {
+      "group": "client_matrix",
+      "note": "antigravity / 1.0",
+      "profileHash": "4167063a6d46b19f",
+      "decisionHash": "3c91bd9f28b1bbd5",
+      "route": "auto",
+      "top": "chryaner/mcp-virtualbox"
+    },
+    "sim-059": {
+      "group": "client_matrix",
+      "note": "claude-code / 2026-07-28",
+      "profileHash": "f41bc960a112b2ed",
+      "decisionHash": "b20b4603912aa675",
+      "route": "auto",
+      "top": "chryaner/mcp-virtualbox"
+    },
+    "sim-060": {
+      "group": "client_matrix",
+      "note": "claude-code / 1.0",
+      "profileHash": "8e3133f1b7ef10e7",
+      "decisionHash": "4e9e09bb4a5abc71",
+      "route": "auto",
+      "top": "chryaner/mcp-virtualbox"
+    },
+    "sim-061": {
+      "group": "client_matrix",
+      "note": "codex / 2026-07-28",
+      "profileHash": "d19a64d6b39205a7",
+      "decisionHash": "b20b4603912aa675",
+      "route": "auto",
+      "top": "chryaner/mcp-virtualbox"
+    },
+    "sim-062": {
+      "group": "client_matrix",
+      "note": "codex / 1.0",
+      "profileHash": "f9e6ac9bce36fd14",
+      "decisionHash": "4e9e09bb4a5abc71",
+      "route": "auto",
+      "top": "chryaner/mcp-virtualbox"
+    },
+    "sim-063": {
+      "group": "client_matrix",
+      "note": "gemini-cli / 2026-07-28",
+      "profileHash": "c98ae2bedef3bc61",
+      "decisionHash": "b20b4603912aa675",
+      "route": "auto",
+      "top": "chryaner/mcp-virtualbox"
+    },
+    "sim-064": {
+      "group": "client_matrix",
+      "note": "gemini-cli / 1.0",
+      "profileHash": "d245c3638a051c9a",
+      "decisionHash": "4e9e09bb4a5abc71",
+      "route": "auto",
+      "top": "chryaner/mcp-virtualbox"
+    },
+    "sim-065": {
+      "group": "client_matrix",
+      "note": "pi / 2026-07-28",
+      "profileHash": "b4e9e3efe380ee1f",
+      "decisionHash": "f454805ec961c964",
+      "route": "auto",
+      "top": "chryaner/mcp-virtualbox"
+    },
+    "sim-066": {
+      "group": "client_matrix",
+      "note": "pi / 1.0",
+      "profileHash": "74258b65d56813b8",
+      "decisionHash": "3c91bd9f28b1bbd5",
+      "route": "auto",
+      "top": "chryaner/mcp-virtualbox"
+    },
+    "sim-067": {
+      "group": "client_matrix",
+      "note": "cursor / 2026-07-28",
+      "profileHash": "c47440bc3af3b3df",
+      "decisionHash": "b20b4603912aa675",
+      "route": "auto",
+      "top": "chryaner/mcp-virtualbox"
+    },
+    "sim-068": {
+      "group": "client_matrix",
+      "note": "cursor / 1.0",
+      "profileHash": "abb487f28290c4ac",
+      "decisionHash": "4e9e09bb4a5abc71",
+      "route": "auto",
+      "top": "chryaner/mcp-virtualbox"
+    },
+    "sim-069": {
+      "group": "client_matrix",
+      "note": "vscode / 2026-07-28",
+      "profileHash": "50c6244f33b96991",
+      "decisionHash": "f454805ec961c964",
+      "route": "auto",
+      "top": "chryaner/mcp-virtualbox"
+    },
+    "sim-070": {
+      "group": "client_matrix",
+      "note": "vscode / 1.0",
+      "profileHash": "c41b8c58b3c26a36",
+      "decisionHash": "3c91bd9f28b1bbd5",
+      "route": "auto",
+      "top": "chryaner/mcp-virtualbox"
+    },
+    "sim-071": {
+      "group": "incomplete",
+      "note": "missing host.os",
+      "profileHash": "be57dbf7d5838b40",
+      "decisionHash": "c9cc1c7de88cc4cd",
+      "route": "needs_input",
+      "top": "BLOCKED"
+    },
+    "sim-072": {
+      "group": "incomplete",
+      "note": "missing host.virtualboxVersion",
+      "profileHash": "65e7b21fd8e6c6ab",
+      "decisionHash": "5eb230868b950029",
+      "route": "needs_input",
+      "top": "BLOCKED"
+    },
+    "sim-073": {
+      "group": "incomplete",
+      "note": "missing host.accessMode",
+      "profileHash": "6f8899ba80404a2f",
+      "decisionHash": "15574ad6b58be326",
+      "route": "needs_input",
+      "top": "BLOCKED"
+    },
+    "sim-074": {
+      "group": "incomplete",
+      "note": "missing host.privileges",
+      "profileHash": "869c865ae4834eb0",
+      "decisionHash": "524eeb8b6b820ae7",
+      "route": "needs_input",
+      "top": "BLOCKED"
+    },
+    "sim-075": {
+      "group": "incomplete",
+      "note": "missing guest.os",
+      "profileHash": "ece0d964b7f719af",
+      "decisionHash": "a58a504b7275fe0e",
+      "route": "needs_input",
+      "top": "BLOCKED"
+    },
+    "sim-076": {
+      "group": "incomplete",
+      "note": "missing guest.mode",
+      "profileHash": "981ed45ef521b2dc",
+      "decisionHash": "569b3cec51f755f9",
+      "route": "needs_input",
+      "top": "BLOCKED"
+    },
+    "sim-077": {
+      "group": "incomplete",
+      "note": "missing workflow.taskClass",
+      "profileHash": "ef6a8ea59e909c76",
+      "decisionHash": "5d4224aae4f9272c",
+      "route": "needs_input",
+      "top": "BLOCKED"
+    },
+    "sim-078": {
+      "group": "incomplete",
+      "note": "missing client.name",
+      "profileHash": "fa0f803bc32fdee4",
+      "decisionHash": "20a49aa4ccd5db8b",
+      "route": "needs_input",
+      "top": "BLOCKED"
+    },
+    "sim-079": {
+      "group": "incomplete",
+      "note": "missing safety.readOnlyRequired",
+      "profileHash": "66e56fedf0e6ed47",
+      "decisionHash": "a99052b1dc5ad732",
+      "route": "needs_input",
+      "top": "BLOCKED"
+    },
+    "sim-080": {
+      "group": "incomplete",
+      "note": "missing safety.allowGuestCredentials",
+      "profileHash": "ab469588e826b5f4",
+      "decisionHash": "58a0d7865ed895d7",
+      "route": "needs_input",
+      "top": "BLOCKED"
+    },
+    "sim-081": {
+      "group": "review",
+      "note": "unconfirmed client.protocolRevision",
+      "profileHash": "2a9f1e57c045ec82",
+      "decisionHash": "31a75bc4e102e8dc",
+      "route": "review",
+      "top": "BLOCKED"
+    },
+    "sim-082": {
+      "group": "review",
+      "note": "unconfirmed client.lazyToolLoading",
+      "profileHash": "3edc132541d3ac71",
+      "decisionHash": "1c8296cefb1a3c62",
+      "route": "review",
+      "top": "BLOCKED"
+    },
+    "sim-083": {
+      "group": "review",
+      "note": "unconfirmed host.vboxwebsrvAllowed",
+      "profileHash": "3fb6ceb89f25cfb3",
+      "decisionHash": "61d35b1686c2222b",
+      "route": "review",
+      "top": "BLOCKED"
+    },
+    "sim-084": {
+      "group": "review",
+      "note": "unconfirmed constraints.productionUse",
+      "profileHash": "32d7a5cd5b52787f",
+      "decisionHash": "30161dd7da95b721",
+      "route": "review",
+      "top": "BLOCKED"
+    },
+    "sim-085": {
+      "group": "review",
+      "note": "unconfirmed evidence.requireE2e",
+      "profileHash": "bc6d8c254d218fb8",
+      "decisionHash": "79db0cbdc8679621",
+      "route": "review",
+      "top": "BLOCKED"
+    },
+    "sim-086": {
+      "group": "review",
+      "note": "unconfirmed client.protocolRevision",
+      "profileHash": "eeaf60dd4268ef0d",
+      "decisionHash": "31a75bc4e102e8dc",
+      "route": "review",
+      "top": "BLOCKED"
+    },
+    "sim-087": {
+      "group": "review",
+      "note": "unconfirmed client.lazyToolLoading",
+      "profileHash": "0c534c09b7af2caa",
+      "decisionHash": "1c8296cefb1a3c62",
+      "route": "review",
+      "top": "BLOCKED"
+    },
+    "sim-088": {
+      "group": "review",
+      "note": "unconfirmed host.vboxwebsrvAllowed",
+      "profileHash": "d0c7eee86022655e",
+      "decisionHash": "61d35b1686c2222b",
+      "route": "review",
+      "top": "BLOCKED"
+    },
+    "sim-089": {
+      "group": "review",
+      "note": "unconfirmed constraints.productionUse",
+      "profileHash": "81ea526199c81595",
+      "decisionHash": "30161dd7da95b721",
+      "route": "review",
+      "top": "BLOCKED"
+    },
+    "sim-090": {
+      "group": "review",
+      "note": "unconfirmed evidence.requireE2e",
+      "profileHash": "fc774de43bd491be",
+      "decisionHash": "79db0cbdc8679621",
+      "route": "review",
+      "top": "BLOCKED"
+    },
+    "sim-091": {
+      "group": "edge_gate",
+      "note": "edge 1",
+      "profileHash": "ca456508a62bf018",
+      "decisionHash": "903da619dd535af3",
+      "route": "auto",
+      "top": "chryaner/mcp-virtualbox"
+    },
+    "sim-092": {
+      "group": "edge_gate",
+      "note": "edge 2",
+      "profileHash": "fc53a9b7a726f16c",
+      "decisionHash": "2ddd51685ecb222d",
+      "route": "auto",
+      "top": "usemanusai/Virtualbox-mcp-server"
+    },
+    "sim-093": {
+      "group": "edge_gate",
+      "note": "edge 3",
+      "profileHash": "eadfca26300319ff",
+      "decisionHash": "53c2efa5b283d805",
+      "route": "auto",
+      "top": "sandraschi/virtualization-mcp"
+    },
+    "sim-094": {
+      "group": "edge_gate",
+      "note": "edge 4",
+      "profileHash": "cace0303facc1685",
+      "decisionHash": "5ce4db5ef4740d7a",
+      "route": "auto",
+      "top": "carterlasalle/system_information_mcp"
+    },
+    "sim-095": {
+      "group": "edge_gate",
+      "note": "edge 5",
+      "profileHash": "4ad9f2e4f591f154",
+      "decisionHash": "2401259f1981fad6",
+      "route": "auto",
+      "top": "chryaner/mcp-virtualbox"
+    },
+    "sim-096": {
+      "group": "edge_gate",
+      "note": "edge 6",
+      "profileHash": "db4b3f5d37403886",
+      "decisionHash": "b20b4603912aa675",
+      "route": "auto",
+      "top": "chryaner/mcp-virtualbox"
+    },
+    "sim-097": {
+      "group": "edge_gate",
+      "note": "edge 7",
+      "profileHash": "8dd31064e4b2bf45",
+      "decisionHash": "c761e16761e13a9c",
+      "route": "auto",
+      "top": "chryaner/mcp-virtualbox"
+    },
+    "sim-098": {
+      "group": "edge_gate",
+      "note": "edge 8",
+      "profileHash": "0a1e283b54b84db2",
+      "decisionHash": "c7a1d8b114c259b3",
+      "route": "auto",
+      "top": "axcel-blade/VirtualBox-MCP"
+    },
+    "sim-099": {
+      "group": "edge_gate",
+      "note": "edge 9",
+      "profileHash": "36671b83849c108a",
+      "decisionHash": "3da805f45ba1e2c1",
+      "route": "auto",
+      "top": "chryaner/mcp-virtualbox"
+    },
+    "sim-100": {
+      "group": "edge_gate",
+      "note": "edge 10",
+      "profileHash": "cc2d6bde8a248df4",
+      "decisionHash": "102ce52a7a1a75a3",
+      "route": "auto",
+      "top": "Rishaad-AWN/mcp-virtualbox"
+    }
+  }
+}

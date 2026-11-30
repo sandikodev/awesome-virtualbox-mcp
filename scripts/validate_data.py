@@ -86,6 +86,20 @@ def main() -> int:
     for field in steering.get("autoRequiredOptional") or []:
         if field not in optional:
             errors.append(f"steering.json: autoRequiredOptional field {field} is not in optionalProfileFields")
+    task_classes = set((steering.get("questions", {}).get("task_class", {}).get("criteria") or {}).keys())
+    task_required = steering.get("taskRequiredFields") or {}
+    if not isinstance(task_required, dict):
+        errors.append("steering.json: taskRequiredFields must be an object")
+    else:
+        for task, fields in task_required.items():
+            if task not in task_classes:
+                errors.append(f"steering.json: taskRequiredFields references unknown task class {task}")
+            if not isinstance(fields, list) or not fields:
+                errors.append(f"steering.json: taskRequiredFields.{task} must be a non-empty array")
+                continue
+            for field in fields:
+                if field not in optional and field not in steering["requiredProfileFields"]:
+                    errors.append(f"steering.json: taskRequiredFields.{task} field {field} is not defined")
     for route in ("needs_input", "review", "auto"):
         if route not in (steering.get("routes") or {}):
             errors.append(f"steering.json: missing route {route}")
