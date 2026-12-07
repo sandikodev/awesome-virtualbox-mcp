@@ -1,6 +1,6 @@
 {
   "$schema": "../docs/servers.schema.json",
-  "generatedAt": "2026-11-30",
+  "generatedAt": "2026-12-07",
   "note": "Community-maintained snapshot. Metrics from GitHub API on 2026-11-30. Tool counts are from each project's README, not independently verified unless stated in verifiedOn.",
   "servers": [
     {
@@ -9,10 +9,10 @@
       "repo": "sandraschi/virtualization-mcp",
       "url": "https://github.com/sandraschi/virtualization-mcp",
       "description": "Most active; VirtualBox + Hyper-V + Windows Sandbox + VMware + Proxmox + libvirt/KVM + Docker, web app, and noVNC.",
-      "stars": 20,
+      "stars": 21,
       "forks": 2,
       "contributors": 2,
-      "commits90d": 137,
+      "commits90d": 136,
       "releases": 6,
       "pushedAt": "2026-11-20",
       "language": "Python",
@@ -55,7 +55,7 @@
         "Almost all activity comes from only two contributors."
       ],
       "bestFor": "Teams that want one MCP for many hypervisors at once.",
-      "lastChecked": "2026-11-30"
+      "lastChecked": "2026-12-07"
     },
     {
       "id": "chryaner-mcp-virtualbox",
@@ -68,7 +68,7 @@
       "contributors": 1,
       "commits90d": 7,
       "releases": 2,
-      "pushedAt": "2026-11-26",
+      "pushedAt": "2026-12-01",
       "language": "TypeScript",
       "license": "MIT",
       "runtime": "Node.js 18+ / npm mcp-virtualbox",
@@ -108,7 +108,7 @@
         "Precise absolute mouse movement requires a USB tablet for VMs created elsewhere."
       ],
       "bestFor": "Installing an OS from ISO and cross-platform GUI automation with e2e evidence.",
-      "lastChecked": "2026-11-30"
+      "lastChecked": "2026-12-07"
     },
     {
       "id": "rishaad-awn-mcp-virtualbox",
@@ -166,7 +166,7 @@
         "One contributor; no contributor community yet."
       ],
       "bestFor": "Most complete tool coverage plus serial console and multi-client support.",
-      "lastChecked": "2026-11-30"
+      "lastChecked": "2026-12-07"
     },
     {
       "id": "mb85-mcp-virtualbox",
@@ -219,7 +219,7 @@
         "Same lineage as chryaner, so similar blind spots still apply."
       ],
       "bestFor": "Python-free environments that want read-only mode plus WinRM.",
-      "lastChecked": "2026-11-30"
+      "lastChecked": "2026-12-07"
     },
     {
       "id": "danielharderpi-mcp-virtualbox",
@@ -273,7 +273,7 @@
         "No global read-only switch; it relies on tool annotations."
       ],
       "bestFor": "Security labs, light forensics, and agents that care about tool annotations.",
-      "lastChecked": "2026-11-30"
+      "lastChecked": "2026-12-07"
     },
     {
       "id": "bryanjbelanger-desktop-hypervisor-mcp",
@@ -326,7 +326,7 @@
         "Only 9 tools, so some operations must go through execute_command."
       ],
       "bestFor": "Multi-hypervisor environments with a tight token budget.",
-      "lastChecked": "2026-11-30"
+      "lastChecked": "2026-12-07"
     },
     {
       "id": "usemanusai-virtualbox-mcp-server",
@@ -377,7 +377,7 @@
         "No commits since 5 Feb 2026."
       ],
       "bestFor": "Vagrant-based development environment workflows.",
-      "lastChecked": "2026-11-30"
+      "lastChecked": "2026-12-07"
     },
     {
       "id": "axcel-blade-virtualbox-mcp",
@@ -427,7 +427,7 @@
         "No read-only mode."
       ],
       "bestFor": "Cross-shell guest commands with a persistent terminal.",
-      "lastChecked": "2026-11-30"
+      "lastChecked": "2026-12-07"
     },
     {
       "id": "fajaryoedha-vbox-mcp",
@@ -477,7 +477,7 @@
         "Very new and maintained by one contributor."
       ],
       "bestFor": "Boot-screen GUI control using scancodes.",
-      "lastChecked": "2026-11-30"
+      "lastChecked": "2026-12-07"
     },
     {
       "id": "nonoskygt-tcllm",
@@ -533,7 +533,7 @@
         "No community stars despite 7 releases."
       ],
       "bestFor": "Windows stacks that want VMs, browser, and window management in one server.",
-      "lastChecked": "2026-11-30"
+      "lastChecked": "2026-12-07"
     },
     {
       "id": "carterlasalle-system-information-mcp",
@@ -584,7 +584,7 @@
         "One commit in 90 days."
       ],
       "bestFor": "Agents that only need to know which VMs are registered.",
-      "lastChecked": "2026-11-30"
+      "lastChecked": "2026-12-07"
     }
   ],
   "deadOrRenamed": [
@@ -606,7 +606,7 @@
     "MCP directories suffer from link rot; violet-05/xiaozhi-butler- was already 404 on 2026-11-30."
   ],
   "sources": {
-    "metrics": "GitHub REST API, 2026-11-30",
+    "metrics": "GitHub REST API, 2026-12-07",
     "tools": "Each project's README, 2026-11-30",
     "directory": "https://glama.ai/mcp/servers/integrations/virtualbox",
     "clientDocs": "Antigravity, Pi, OpenCode, Claude, Codex, Gemini CLI, VS Code documentation"
