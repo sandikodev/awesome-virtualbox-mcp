@@ -20,6 +20,7 @@
 - [Guest operations contract](docs/guest-operations.md): approval-bound, non-executing operation scaffold.
 - [Data](data/servers.json): server index source of truth.
 - [Steering rules](data/steering.json): required profile fields, hard gates, and weights.
-- [Mini MCP server](mcp/README.md): six read-only discovery tools.
+- [Mini MCP server](mcp/README.md): eight read-only discovery, capability-mapping, and provisioning-plan tools.
+- [Host & Lab Inspector](scripts/inspect_vbox_env.py): read-only local VirtualBox, GNS3, headless/GUI, and client detector.
 
 Documented clients: OpenCode, Antigravity, Claude, Codex, Gemini CLI, Pi, Cursor, VS Code.

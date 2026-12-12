@@ -5,8 +5,9 @@ Status: **implemented on 2026-11-30**. Script: `scripts/provision_mcp.py`. This 
 ## Commands
 
 ```bash
-# 1. Read-only plan. Resolves a pinned commit and prints exact commands and config diff.
-python3 scripts/provision_mcp.py plan --repo chryaner/mcp-virtualbox
+# 1. Read-only plan (single repo or multi-repo stack). Resolves pinned commits and prints config diffs.
+python3 scripts/provision_mcp.py plan --repo chryaner/mcp-virtualbox --client antigravity
+python3 scripts/provision_mcp.py plan-stack --repos Rishaad-AWN/mcp-virtualbox,danielharderpi-png/mcp-virtualbox --client opencode
 
 # 2. Inspect a stored plan.
 python3 scripts/provision_mcp.py show --plan /tmp/opencode/provision/<id>.json
@@ -14,7 +15,7 @@ python3 scripts/provision_mcp.py show --plan /tmp/opencode/provision/<id>.json
 # 3. After review, mark it executable. The token must equal the plan id.
 python3 scripts/provision_mcp.py approve --plan /tmp/opencode/provision/<id>.json --approve <id>
 
-# 4. Execute only the approved, re-signed plan.
+# 4. Execute only the approved, re-signed plan (--init-config creates a new client config if absent).
 python3 scripts/provision_mcp.py apply --plan /tmp/opencode/provision/<id>.json --approve <id>
 
 # 5. Restore the config backup.
@@ -34,9 +35,11 @@ python3 scripts/provision_mcp.py rollback --plan /tmp/opencode/provision/<id>.js
 - OpenCode is **not** reloaded automatically. The operator controls reload.
 - Duplicate server names are refused instead of overwritten.
 
-## Runtime detection
+## Runtime and multi-client detection
 
-Plans detect `node` for TypeScript/JavaScript repos and `python` for Python repos. Node plans include clone, checkout of the pinned SHA, `npm install`, and `npm run build`. Python plans stop before execution because the module entry point cannot be inferred safely; the plan is marked `entryConfirmed: false` and must be edited before approval.
+Plans detect `node` (TypeScript/JavaScript), `go` (Go static binaries), and `python` (Python repos). Node plans include clone, pinned SHA checkout, `npm install`, and `npm run build`. Go plans include clone, pinned SHA checkout, and `go build`. Python plans stop before execution unless `--entry` is provided explicitly, so module entry points are never guessed silently.
+
+Supported `--client` formats: `opencode` (`mcp.servers`), `vscode` (`servers`), and `antigravity`, `claude-code`, `claude-desktop`, `cursor`, `gemini-cli`, `pi` (`mcpServers`). Curated repos with `readOnlyMode` automatically receive `VBOX_READONLY=1` in their generated config environment.
 
 ## What was actually run in this repository
 

@@ -55,6 +55,7 @@ export const ProfileInputSchema = z
         networkPolicy: OptionalText,
         diskIdentifier: OptionalText,
         snapshotPolicy: OptionalText,
+        displayMode: z.enum(["headless", "gui", "hybrid"]).optional(),
       })
       .partial()
       .default({}),
@@ -70,6 +71,7 @@ export const ProfileInputSchema = z
     workflow: z
       .object({
         taskClass: OptionalText,
+        labType: z.enum(["personal_lab", "gns3", "enterprise", "sandbox"]).optional(),
         needsSerial: z.boolean().optional(),
         needsVisionLoop: z.boolean().optional(),
         needsForensics: z.boolean().optional(),
@@ -145,10 +147,12 @@ const QUESTIONS: Record<string, string> = {
   "host.vboxwebsrvAllowed": "Is anonymous vboxwebsrv on port 18083 allowed by your network policy?",
   "host.diskIdentifier": "Which virtual disk is involved? Give its path, name, or UUID.",
   "host.snapshotPolicy": "What is the snapshot policy for this VM: none, preserve existing snapshots, or merge allowed?",
+  "host.displayMode": "Will VMs run headless, GUI, or hybrid?",
   "guest.os": "Which operating system runs in the guest VM?",
   "guest.mode": "Is the VM existing, created from ISO, or Vagrant-managed?",
   "guest.existingVmUuid": "Which VM UUID should be changed?",
   "workflow.taskClass": "Which workflow class matches your task? ",
+  "workflow.labType": "Which lab environment are you managing (personal_lab, gns3, enterprise, sandbox)?",
   "workflow.storageAction": "Did you attach a new VHD or expand an existing virtual disk?",
   "client.name": "Which MCP client will call this server?",
   "client.protocolRevision": "Which MCP protocol revision does your client use?",
@@ -218,24 +222,56 @@ export function assessEnvironment(steering: Steering, profile: Profile) {
   return { text: lines.filter(Boolean).join("\n"), structured };
 }
 
+const OS_FAMILY_MAP: Array<[RegExp, string]> = [
+  [/^(win|windows|win10|win11|server)/, "windows"],
+  [/^(linux|ubuntu|debian|kali|fedora|arch|rhel|centos|rocky|alma|alpine|suse|opensuse|mint|pop|manjaro|wsl)/, "linux"],
+  [/^(mac|macos|osx|darwin)/, "macos"],
+];
+
+export function normalizeOsFamily(osInput: string): string {
+  const cleaned = norm(osInput).split(/[^a-z0-9]+/)[0] ?? "";
+  for (const [pattern, family] of OS_FAMILY_MAP) {
+    if (pattern.test(cleaned)) return family;
+  }
+  return cleaned;
+}
+
+const CLIENT_ALIAS_MAP: Record<string, string> = {
+  claude: "claude-code",
+  "claude code": "claude-code",
+  "claude desktop": "claude-desktop",
+  "vs code": "vscode",
+  "vs-code": "vscode",
+  "gemini cli": "gemini-cli",
+  gemini: "gemini-cli",
+  "antigravity-cli": "antigravity",
+  "antigravity-ide": "antigravity",
+  "pi-coding-agent": "pi",
+};
+
+export function normalizeClientName(clientInput: string): string {
+  const cleaned = norm(clientInput);
+  return CLIENT_ALIAS_MAP[cleaned] ?? cleaned;
+}
+
 function osSupported(server: ServerEntry, osInput: string): boolean {
-  const wanted = norm(osInput).split(/[^a-z]+/)[0] ?? "";
+  const wanted = normalizeOsFamily(osInput);
   if (!wanted) return false;
   return (server.os ?? []).some((value) => {
-    const candidate = norm(value);
-    return candidate.includes(wanted) || wanted.includes(candidate);
+    const candidate = normalizeOsFamily(value);
+    return candidate === wanted || candidate.includes(wanted) || wanted.includes(candidate);
   });
 }
 
 function clientSupported(server: ServerEntry, clientInput: string): boolean {
-  const wanted = norm(clientInput);
-  const clients = (server.clients ?? []).map(norm);
+  const wanted = normalizeClientName(clientInput);
+  const clients = (server.clients ?? []).map(normalizeClientName);
   return clients.includes(wanted) || clients.includes("any-mcp-client");
 }
 
 function explicitClientSupported(server: ServerEntry, clientInput: string): boolean {
-  const wanted = norm(clientInput);
-  return (server.clients ?? []).some((value) => norm(value) === wanted);
+  const wanted = normalizeClientName(clientInput);
+  return (server.clients ?? []).some((value) => normalizeClientName(value) === wanted);
 }
 
 function evidenceText(server: ServerEntry): string {
@@ -354,6 +390,82 @@ function workflowFit(server: ServerEntry, profile: Profile): { score: number; re
     return norm(server.repo).includes("tcllm")
       ? { score: 1, reasons: ["Playwright proxy"] }
       : { score: 0, reasons: [] };
+  }
+  if (task === "gns3_lab") {
+    const reasons: string[] = [];
+    let score = 0;
+    if (server.features.serial) {
+      score += 0.35;
+      reasons.push(`${FEATURE_LABELS.serial} feature`);
+    }
+    if (server.features.network) {
+      score += 0.3;
+      reasons.push(`${FEATURE_LABELS.network} feature`);
+    }
+    if (server.features.lifecycle) {
+      score += 0.2;
+      reasons.push(`${FEATURE_LABELS.lifecycle} feature`);
+    }
+    if (server.features.snapshot) {
+      score += 0.15;
+      reasons.push(`${FEATURE_LABELS.snapshot} feature`);
+    }
+    return { score: Number(score.toFixed(3)), reasons };
+  }
+  if (task === "headless_lab") {
+    const reasons: string[] = [];
+    let score = 0;
+    if (server.features.lifecycle) {
+      score += 0.3;
+      reasons.push(`${FEATURE_LABELS.lifecycle} feature`);
+    }
+    if (server.features.snapshot) {
+      score += 0.2;
+      reasons.push(`${FEATURE_LABELS.snapshot} feature`);
+    }
+    if (server.features.network) {
+      score += 0.2;
+      reasons.push(`${FEATURE_LABELS.network} feature`);
+    }
+    if (server.features.guestExec) {
+      score += 0.15;
+      reasons.push(`${FEATURE_LABELS.guestExec} feature`);
+    }
+    if (server.features.ssh || server.features.winrm || server.features.serial) {
+      score += 0.15;
+      const channel = server.features.serial ? "serial" : server.features.ssh ? "ssh" : "winrm";
+      reasons.push(`${FEATURE_LABELS[channel]} feature`);
+    }
+    return { score: Number(score.toFixed(3)), reasons };
+  }
+  if (task === "personal_lab") {
+    const reasons: string[] = [];
+    let score = 0;
+    if (server.features.lifecycle) {
+      score += 0.25;
+      reasons.push(`${FEATURE_LABELS.lifecycle} feature`);
+    }
+    if (server.features.snapshot) {
+      score += 0.2;
+      reasons.push(`${FEATURE_LABELS.snapshot} feature`);
+    }
+    if (server.features.network) {
+      score += 0.2;
+      reasons.push(`${FEATURE_LABELS.network} feature`);
+    }
+    if (server.features.guestExec) {
+      score += 0.2;
+      reasons.push(`${FEATURE_LABELS.guestExec} feature`);
+    }
+    const displayMode = norm(String(getPath(profile, "host.displayMode") ?? ""));
+    if (displayMode === "gui" && server.features.screen && (server.features.mouse || server.features.keyboard)) {
+      score += 0.15;
+      reasons.push("GUI control");
+    } else if (server.features.ssh || server.features.winrm || server.features.serial || server.features.screen) {
+      score += 0.15;
+      reasons.push("remote/headless channel");
+    }
+    return { score: Number(score.toFixed(3)), reasons };
   }
   if (task === "disk_resize") {
     const reasons: string[] = [];

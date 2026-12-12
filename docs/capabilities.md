@@ -4,16 +4,18 @@ Status: **implemented** as of `2026-11-30`. This document records what the repos
 
 ## What you can command today
 
-The installable MCP server is a **read-only directory and decision layer**. It never runs `VBoxManage`, stores no credentials, and changes no VM. It exposes six tools:
+The installable MCP server is a **read-only directory, capability mapper, and decision layer**. It never runs `VBoxManage`, stores no credentials, and changes no VM. It exposes eight tools:
 
 | Tool | Example command in an agent | What it returns |
 |---|---|---|
 | `status` | "How fresh is the VirtualBox MCP index?" | Snapshot date, server count, `readOnly: true`, `invokesVBoxManage: false` |
-| `list_virtualbox_mcp_servers` | "List servers with a serial console" / "show token-efficient ones" | Filtered servers with activity metrics |
+| `list_virtualbox_mcp_servers` | "List servers with a serial console" / "show gns3 or headless options" | Filtered servers with activity metrics |
 | `compare_servers` | "Compare chryaner and Rishaad-AWN on tools and read-only" | Side-by-side metric and feature matrix for 2–5 servers |
 | `get_blindspots` | "What are the blind spots of TCLLM?" | Per-server or cross-ecosystem weaknesses |
-| `assess_environment` | "Host Windows 11, VBox 7.2.22, guest Windows 11 existing VM, client OpenCode, budget 40, e2e required — assess" | Typed `needs_input` / `review` / `auto` route |
+| `assess_environment` | "Host Ubuntu 24.04, VBox 7.2.22, headless GNS3 lab, client Antigravity — assess" | Typed `needs_input` / `review` / `auto` route |
 | `recommend_for_client` | "Recommend a server for that confirmed profile" | Ranked servers with `why`, `why_not`, evidence, and next checks |
+| `map_lab_capabilities` | "Map a GNS3 or personal headless/GUI virtual lab stack across repos" | Primary + companion multi-repo capability matrix and warnings |
+| `plan_provisioning` | "Generate a pinned install plan and Antigravity config for this stack" | Client config snippet (`mcpServers`/`servers`/`mcp.servers`/TOML) and exact `provision_mcp.py` CLI steps |
 
 For real VM work — start a VM, take a screenshot, install an OS from ISO — you use the **recommended external MCP**. This server decides which one fits; it does not perform the operation.
 
@@ -67,6 +69,7 @@ See [`docs/steering.md`](steering.md) and [`data/steering.json`](../data/steerin
 
 | Need | Component |
 |---|---|
+| Inspect local VirtualBox, GNS3, display mode, and MCP clients read-only | `scripts/inspect_vbox_env.py` |
 | Surface new candidates without changing the snapshot | [`docs/discovery.md`](discovery.md) |
 | Print a reviewable promotion diff | [`docs/promotion.md`](promotion.md) |
 | Optional typed decision model that cannot override gates | [`docs/decision-adapter.md`](decision-adapter.md) |

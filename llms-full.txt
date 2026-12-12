@@ -59,13 +59,15 @@ Read docs/steering.md and data/steering.json for the full agent contract, requir
 
 ## Mini MCP server
 
-Six read-only tools backed by local data only; it never invokes VBoxManage:
+Eight read-only tools backed by local data only; it never invokes VBoxManage:
 
 - list_virtualbox_mcp_servers
 - compare_servers
 - get_blindspots
 - assess_environment
 - recommend_for_client
+- map_lab_capabilities
+- plan_provisioning
 - status
 
 Read docs/matrix.md, docs/blindspots.md, docs/verdicts.md, docs/steering.md, and docs/clients/ for detail.

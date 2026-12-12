@@ -27,8 +27,10 @@
     "host.networkPolicy",
     "host.diskIdentifier",
     "host.snapshotPolicy",
+    "host.displayMode",
     "guest.existingVmUuid",
     "guest.installFromIso",
+    "workflow.labType",
     "workflow.needsSerial",
     "workflow.needsVisionLoop",
     "workflow.needsForensics",
@@ -73,7 +75,10 @@
         "inventory": "Read VM inventory only",
         "multi_hypervisor": "One MCP across several hypervisors",
         "browser_orchestration": "VM plus browser or window automation",
-        "disk_resize": "Add disk capacity or extend a guest partition and filesystem"
+        "disk_resize": "Add disk capacity or extend a guest partition and filesystem",
+        "gns3_lab": "GNS3 network topologies on VirtualBox (headless routers, serial console, virtual networking, snapshots)",
+        "headless_lab": "Headless VirtualBox VMs (VBoxHeadless/VRDP, SSH/WinRM/guest exec, snapshots, zero GUI needed)",
+        "personal_lab": "Personal multi-VM virtual lab lifecycle, snapshots, networking, and guest control"
       }
     },
     "host_support": {

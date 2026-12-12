@@ -203,3 +203,34 @@ test("Linux host disqualifies the Windows-only all-in-one server", () => {
   assert.ok(tc, "TCLLM should be rejected on a Linux host");
   assert.ok(tc.gates.some((gate) => gate.id === "host_os"));
 });
+
+test("OS family normalization accepts Ubuntu 24.04 and client aliases like VS Code", () => {
+  const output = recommendWithSteering(landscape, steering, {
+    profile: profile({
+      host: { os: "Ubuntu 24.04", displayMode: "headless" },
+      workflow: { taskClass: "gns3_lab", labType: "gns3", needsVisionLoop: false, needsSerial: true },
+      client: { name: "VS Code", protocolRevision: "2025-11-25", lazyToolLoading: true },
+      constraints: { tokenBudget: 60, productionUse: false },
+      evidence: { requireE2e: false },
+    }),
+    topK: 3,
+  });
+  assert.equal(output.structured.route, "auto");
+  assert.equal(output.structured.recommendations[0].server.repo, "Rishaad-AWN/mcp-virtualbox");
+});
+
+test("headless_lab and personal_lab profiles rank valid non-GUI VirtualBox servers", () => {
+  const output = recommendWithSteering(landscape, steering, {
+    profile: profile({
+      host: { os: "Debian 12", displayMode: "headless" },
+      workflow: { taskClass: "headless_lab", labType: "personal_lab", needsVisionLoop: false },
+      client: { name: "antigravity-cli", protocolRevision: "2025-11-25", lazyToolLoading: true },
+      safety: { readOnlyRequired: false, allowGuestCredentials: false },
+      constraints: { tokenBudget: 40, productionUse: true },
+      evidence: { requireE2e: false },
+    }),
+    topK: 5,
+  });
+  assert.equal(output.structured.route, "auto");
+  assert.ok(output.structured.recommendations.length > 0);
+});

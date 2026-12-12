@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 280" width="980" height="280" role="img" aria-label="Agentic VirtualBox Orchestrator Pipeline">
+  <defs>
+    <linearGradient id="panelBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="980" height="280" rx="16" fill="url(#panelBg)" stroke="#1E293B" stroke-width="1.5"/>
+
+  <!-- Subtle background grid -->
+  <g stroke="#1E293B" stroke-opacity="0.45" stroke-width="1">
+    <line x1="0" y1="70" x2="980" y2="70"/>
+    <line x1="0" y1="140" x2="980" y2="140"/>
+    <line x1="0" y1="210" x2="980" y2="210"/>
+    <line x1="196" y1="0" x2="196" y2="280"/>
+    <line x1="392" y1="0" x2="392" y2="280"/>
+    <line x1="588" y1="0" x2="588" y2="280"/>
+    <line x1="784" y1="0" x2="784" y2="280"/>
+  </g>
+
+  <!-- Title -->
+  <text x="28" y="34" fill="#E2E8F0" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" letter-spacing="0.04em">
+    AGENTIC VIRTUALBOX CONTROL PLANE — READ-ONLY BRAIN + CONSENT-GATED EXECUTION
+  </text>
+  <rect x="758" y="18" width="194" height="24" rx="12" fill="#10B981" fill-opacity="0.14" stroke="#10B981" stroke-opacity="0.5"/>
+  <circle cx="773" cy="30" r="4" fill="#10B981">
+    <animate attributeName="opacity" values="1;0.3;1" dur="1.6s" repeatCount="indefinite"/>
+  </circle>
+  <text x="784" y="34" fill="#6EE7B7" font-family="ui-monospace, monospace" font-size="11" font-weight="600">8 READ-ONLY MCP TOOLS</text>
+
+  <!-- Main Backbone Connectors -->
+  <path id="mainPipe" d="M 110 135 L 870 135" fill="none" stroke="url(#lineGrad)" stroke-width="3" stroke-opacity="0.4"/>
+  <path d="M 110 135 L 870 135" fill="none" stroke="url(#lineGrad)" stroke-width="2" stroke-dasharray="8 8">
+    <animate attributeName="stroke-dashoffset" from="32" to="0" dur="1.2s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- Traveling pulse packets -->
+  <circle r="4.5" fill="#38BDF8" filter="url(#softGlow)">
+    <animateMotion dur="3.6s" repeatCount="indefinite" path="M 110 135 L 870 135"/>
+  </circle>
+  <circle r="4.5" fill="#10B981" filter="url(#softGlow)">
+    <animateMotion dur="3.6s" begin="1.8s" repeatCount="indefinite" path="M 110 135 L 870 135"/>
+  </circle>
+
+  <!-- Step 1: Inspect -->
+  <g transform="translate(26,72)">
+    <rect width="166" height="126" rx="12" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.65" stroke-width="1.5"/>
+    <rect x="12" y="12" width="54" height="20" rx="6" fill="#38BDF8" fill-opacity="0.16"/>
+    <text x="20" y="26" fill="#7DD3FC" font-family="ui-monospace, monospace" font-size="10" font-weight="700">STEP 1</text>
+    <text x="12" y="54" fill="#F8FAFC" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">Inspect Host &amp; Lab</text>
+    <text x="12" y="75" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="10">inspect_vbox_env.py</text>
+    <text x="12" y="92" fill="#94A3B8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">• VBoxManage &amp; VMs</text>
+    <text x="12" y="108" fill="#94A3B8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">• GNS3 / Headless / GUI</text>
+  </g>
+
+  <!-- Step 2: Steering & 12 Hard Gates -->
+  <g transform="translate(216,72)">
+    <rect width="166" height="126" rx="12" fill="#0F172A" stroke="#6366F1" stroke-opacity="0.7" stroke-width="1.5"/>
+    <rect x="12" y="12" width="54" height="20" rx="6" fill="#6366F1" fill-opacity="0.2"/>
+    <text x="20" y="26" fill="#A5B4FC" font-family="ui-monospace, monospace" font-size="10" font-weight="700">STEP 2</text>
+    <text x="12" y="54" fill="#F8FAFC" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">12 Hard Gates</text>
+    <text x="12" y="75" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="10">assess_environment</text>
+    <text x="12" y="92" fill="#94A3B8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">• OS, Client, Protocol</text>
+    <text x="12" y="108" fill="#94A3B8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">• Safety &amp; Token Budget</text>
+  </g>
+
+  <!-- Step 3: Capability Mapper -->
+  <g transform="translate(406,72)">
+    <rect width="166" height="126" rx="12" fill="#0F172A" stroke="#8B5CF6" stroke-opacity="0.7" stroke-width="1.5"/>
+    <rect x="12" y="12" width="54" height="20" rx="6" fill="#8B5CF6" fill-opacity="0.2"/>
+    <text x="20" y="26" fill="#C4B5FD" font-family="ui-monospace, monospace" font-size="10" font-weight="700">STEP 3</text>
+    <text x="12" y="54" fill="#F8FAFC" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">Map Multi-Repo Stack</text>
+    <text x="12" y="75" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="10">map_lab_capabilities</text>
+    <text x="12" y="92" fill="#94A3B8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">• Primary + Companion</text>
+    <text x="12" y="108" fill="#94A3B8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">• 11 Community Repos</text>
+  </g>
+
+  <!-- Step 4: Consent-Gated Auto-Install -->
+  <g transform="translate(596,72)">
+    <rect width="166" height="126" rx="12" fill="#0F172A" stroke="#06B6D4" stroke-opacity="0.7" stroke-width="1.5"/>
+    <rect x="12" y="12" width="54" height="20" rx="6" fill="#06B6D4" fill-opacity="0.2"/>
+    <text x="20" y="26" fill="#67E8F9" font-family="ui-monospace, monospace" font-size="10" font-weight="700">STEP 4</text>
+    <text x="12" y="54" fill="#F8FAFC" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">Pinned Auto-Install</text>
+    <text x="12" y="75" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="10">provision_mcp.py</text>
+    <text x="12" y="92" fill="#94A3B8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">• SHA Pin + Hash Guard</text>
+    <text x="12" y="108" fill="#94A3B8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">• 8 Client Configs + Rollback</text>
+  </g>
+
+  <!-- Step 5: Operate & Verify -->
+  <g transform="translate(786,72)">
+    <rect width="166" height="126" rx="12" fill="#0F172A" stroke="#10B981" stroke-opacity="0.75" stroke-width="1.5"/>
+    <rect x="12" y="12" width="54" height="20" rx="6" fill="#10B981" fill-opacity="0.2"/>
+    <text x="20" y="26" fill="#6EE7B7" font-family="ui-monospace, monospace" font-size="10" font-weight="700">STEP 5</text>
+    <text x="12" y="54" fill="#F8FAFC" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">Operate &amp; Verify</text>
+    <text x="12" y="75" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="10">verify_install.mjs</text>
+    <text x="12" y="92" fill="#94A3B8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">• Personal Lab / GNS3</text>
+    <text x="12" y="108" fill="#94A3B8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">• Headless &amp; GUI VMs</text>
+  </g>
+
+  <!-- Bottom Footer Bar -->
+  <text x="28" y="242" fill="#64748B" font-family="ui-monospace, monospace" font-size="11">
+    Safety invariants: Read-only MCP discovery • Zero credentials in CLI args • Explicit --approve tokens • Config backup &amp; rollback
+  </text>
+</svg>

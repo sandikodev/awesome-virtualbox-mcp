@@ -4,11 +4,12 @@ Status: **implemented on 2026-11-30**. Script: `scripts/verify_install.mjs`.
 
 ## What it does
 
-The verifier reads an MCP server entry from the OpenCode config, spawns it over stdio, performs an MCP handshake, lists tools, and calls `status` when that tool exists. It writes a full timestamped JSON-RPC transcript plus a short report to `/tmp/opencode/verify-<server>.json`.
+The verifier reads an MCP server entry from OpenCode (`mcp.servers`), Antigravity/Claude/Cursor/Gemini/Pi (`mcpServers`), or VS Code (`servers`) configs, spawns it over stdio, performs an MCP handshake, lists tools, and calls `status` when that tool exists. It writes a full timestamped JSON-RPC transcript plus a short report to `/tmp/opencode/verify-<server>.json`.
 
 ```bash
 node scripts/verify_install.mjs awesome-vbox
-node scripts/verify_install.mjs chryaner-mcp-virtualbox --out /tmp/opencode/verify-chryaner.json
+node scripts/verify_install.mjs rishaad-awn-mcp-virtualbox --client antigravity --allow-mutating
+node scripts/verify_install.mjs chryaner-mcp-virtualbox --out /tmp/opencode/verify-chryaner.json --allow-mutating
 ```
 
 ## Report fields

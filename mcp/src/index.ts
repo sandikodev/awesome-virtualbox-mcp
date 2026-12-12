@@ -16,6 +16,7 @@ import {
   recommendWithSteering,
 } from "./steering.js";
 import { decorateWithRemoteDecision } from "./decision-adapter.js";
+import { mapLabCapabilities, planProvisioning } from "./orchestrator.js";
 
 function result(text: string, structuredContent: Record<string, unknown>) {
   return {
@@ -143,6 +144,78 @@ async function main(): Promise<void> {
         gated,
         process.env.AWESOME_VBOX_DECISION_ENDPOINT,
       );
+      return result(output.text, output.structured as Record<string, unknown>);
+    },
+  );
+
+  server.registerTool(
+    "map_lab_capabilities",
+    {
+      title: "Map VirtualBox lab capabilities across repos",
+      description:
+        "Map personal virtual lab, GNS3 topology, headless VirtualBox, GUI desktop, ISO install, forensics, or disk-resize requirements to a composed multi-repo MCP stack. Read-only.",
+      annotations: readOnlyAnnotations,
+      inputSchema: {
+        scenario: z
+          .enum([
+            "personal_lab",
+            "gns3_lab",
+            "headless_lab",
+            "gui_desktop",
+            "iso_install",
+            "forensics_lab",
+            "disk_resize",
+            "multi_hypervisor",
+          ])
+          .describe("Target VirtualBox lab or VM workflow scenario."),
+        displayMode: z
+          .enum(["headless", "gui", "hybrid"])
+          .optional()
+          .describe("Whether VMs run headless, GUI, or hybrid."),
+        hostOs: z.string().optional().describe("Host OS (for example Windows 11, Ubuntu 24.04, macOS)."),
+        client: z.string().optional().describe("MCP client name (for example antigravity, opencode, claude-code, cursor)."),
+        readOnlyRequired: z.boolean().default(false).describe("Require readOnlyMode or toolAnnotations."),
+        allowVboxwebsrv: z.boolean().default(false).describe("Allow candidates that rely on vboxwebsrv."),
+      },
+    },
+    async (args) => {
+      const output = mapLabCapabilities(landscape, args);
+      return result(output.text, output.structured as Record<string, unknown>);
+    },
+  );
+
+  server.registerTool(
+    "plan_provisioning",
+    {
+      title: "Generate consent-gated multi-client provisioning plan",
+      description:
+        "Produce a read-only provisioning plan, client config snippet (Antigravity, OpenCode, Claude, Cursor, VS Code, Gemini CLI, Pi, Codex), and exact scripts/provision_mcp.py commands. Never installs or modifies files.",
+      annotations: readOnlyAnnotations,
+      inputSchema: {
+        repos: z
+          .array(z.string().min(1))
+          .min(1)
+          .max(5)
+          .describe("Server IDs, GitHub repos (owner/name), or names to include in the stack."),
+        client: z
+          .enum([
+            "opencode",
+            "antigravity",
+            "claude-code",
+            "claude-desktop",
+            "cursor",
+            "vscode",
+            "gemini-cli",
+            "pi",
+            "codex",
+          ])
+          .default("antigravity")
+          .describe("Target MCP client config format."),
+        installDir: z.string().optional().describe("Optional target directory for cloned MCP servers."),
+      },
+    },
+    async (args) => {
+      const output = planProvisioning(landscape, args);
       return result(output.text, output.structured as Record<string, unknown>);
     },
   );

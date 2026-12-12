@@ -72,7 +72,7 @@ def parse_showvminfo(text: str) -> dict[str, Any]:
     snapshots = None
     disks: list[dict[str, str]] = []
     disk_pattern = re.compile(
-        r"^(?:IDE|SATA|SCSI|NVMe|SAS)\s*\(\d+,\d+\):\s+(.+?)(?:\s+\(UUID:\s*([^)]+)\))?\s*$"
+        r"^(?:IDE|SATA|SCSI|NVMe|SAS|VirtIO)[^:]*\(\d+,\s*\d+\):\s+(.+?)(?:\s+\(UUID:\s*([^)]+)\))?\s*$"
     )
     for line in text.splitlines():
         match = re.match(r"^State:\s+(.+)$", line)
@@ -111,14 +111,16 @@ def collect(args: argparse.Namespace) -> dict[str, Any]:
     volumes = run_read_command([vbox, "list", "volumes"], args.fixtures, "listvolumes")
     parsed = parse_showvminfo(info["stdout"])
     disks = []
+    detail_commands: list[dict[str, Any]] = []
     for index, disk in enumerate(parsed["disks"]):
         detail = run_read_command(
             [vbox, "showhdinfo", disk["path"]], args.fixtures, f"showhdinfo{index}"
         )
+        detail_commands.append(detail)
         disks.append({**disk, **parse_showhdinfo(detail["stdout"])})
     errors = [
         item["stderr"]
-        for item in [info, volumes, *[]]
+        for item in [info, volumes, *detail_commands]
         if item.get("stderr") and not item.get("fixture")
     ]
     return {

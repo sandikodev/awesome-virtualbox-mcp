@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/** Read-only smoke test for an installed MCP server entry. */
+/** Read-only smoke test for an installed MCP server entry across clients. */
 
 import { spawn } from "node:child_process";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
@@ -7,37 +7,60 @@ import path from "node:path";
 import os from "node:os";
 import { buildFeedback } from "./lib/verify-feedback.mjs";
 
-const CONFIG = process.env.OPENCODE_CONFIG ?? path.join(os.homedir(), ".config", "opencode", "opencode.json");
-const serverName = process.argv[2] ?? process.env.AWESOME_VBOX_VERIFY_SERVER;
+const CLIENT_CONFIG_DEFAULTS = {
+  opencode: process.env.OPENCODE_CONFIG ?? path.join(os.homedir(), ".config", "opencode", "opencode.json"),
+  antigravity: path.join(os.homedir(), ".gemini", "config", "mcp_config.json"),
+  "claude-code": path.join(os.homedir(), ".claude.json"),
+  "claude-desktop": path.join(os.homedir(), ".config", "Claude", "claude_desktop_config.json"),
+  cursor: path.join(os.homedir(), ".cursor", "mcp.json"),
+  vscode: path.join(process.cwd(), ".vscode", "mcp.json"),
+  "gemini-cli": path.join(os.homedir(), ".gemini", "settings.json"),
+  pi: path.join(os.homedir(), ".pi", "agent", "mcp.json"),
+};
+
+function flagValue(flag) {
+  const index = process.argv.indexOf(flag);
+  return index >= 0 ? process.argv[index + 1] : undefined;
+}
+
+const serverName = (process.argv[2] && !process.argv[2].startsWith("--") ? process.argv[2] : undefined) ?? process.env.AWESOME_VBOX_VERIFY_SERVER;
 if (!serverName) {
-  console.error("usage: node scripts/verify_install.mjs <server-name> [--out PATH] [--feedback PATH]");
+  console.error("usage: node scripts/verify_install.mjs <server-name> [--client CLIENT] [--config PATH] [--out PATH] [--feedback PATH] [--allow-mutating]");
   process.exit(2);
 }
-const outIndex = process.argv.indexOf("--out");
-const OUT = outIndex >= 0
-  ? process.argv[outIndex + 1]
-  : path.join(os.tmpdir(), "opencode", `verify-${serverName}.json`);
-const feedbackIndex = process.argv.indexOf("--feedback");
-const FEEDBACK = feedbackIndex >= 0
-  ? process.argv[feedbackIndex + 1]
-  : OUT.endsWith(".json")
-    ? OUT.replace(/\.json$/, "-feedback.json")
-    : `${OUT}.feedback.json`;
+
+const clientName = flagValue("--client") ?? "opencode";
+const CONFIG = flagValue("--config") ?? CLIENT_CONFIG_DEFAULTS[clientName] ?? CLIENT_CONFIG_DEFAULTS.opencode;
+const allowMutating = process.argv.includes("--allow-mutating");
+const OUT = flagValue("--out") ?? path.join(os.tmpdir(), "opencode", `verify-${serverName}.json`);
+const FEEDBACK = flagValue("--feedback") ?? (OUT.endsWith(".json") ? OUT.replace(/\.json$/, "-feedback.json") : `${OUT}.feedback.json`);
 
 const config = JSON.parse(readFileSync(CONFIG, "utf8"));
-const entry = config?.mcp?.servers?.[serverName];
+const entry =
+  config?.mcp?.servers?.[serverName] ??
+  config?.mcpServers?.[serverName] ??
+  config?.servers?.[serverName];
+
 if (!entry) {
   console.error(`server ${serverName} is not present in ${CONFIG}`);
   process.exit(2);
 }
-if (!Array.isArray(entry.command) || entry.command.length === 0) {
-  console.error(`server ${serverName} has no command array`);
+
+const commandList = Array.isArray(entry.command)
+  ? entry.command
+  : typeof entry.command === "string"
+    ? [entry.command, ...(Array.isArray(entry.args) ? entry.args : [])]
+    : [];
+
+if (commandList.length === 0) {
+  console.error(`server ${serverName} has no command array or string`);
   process.exit(2);
 }
 
+const envMap = entry.environment ?? entry.env ?? {};
 const log = [];
-const child = spawn(entry.command[0], entry.command.slice(1), {
-  env: { ...process.env, ...(entry.environment ?? {}) },
+const child = spawn(commandList[0], commandList.slice(1), {
+  env: { ...process.env, ...envMap },
   stdio: ["pipe", "pipe", "pipe"],
 });
 let buffer = "";
@@ -87,9 +110,10 @@ function send(method, params, notify = false) {
 const report = {
   verifiedAt: new Date().toISOString(),
   server: serverName,
+  client: clientName,
   configPath: CONFIG,
-  command: entry.command,
-  environmentKeys: Object.keys(entry.environment ?? {}),
+  command: commandList,
+  environmentKeys: Object.keys(envMap),
   configuredProtocol: entry.protocol ?? "auto",
   negotiatedProtocol: null,
   tools: [],
@@ -123,8 +147,8 @@ try {
   const readOnly = report.status?.readOnly;
   const invokes = report.status?.invokesVBoxManage;
   if (report.tools.length === 0) report.errors.push("no tools advertised");
-  if (readOnly === false) report.errors.push("server does not report readOnly");
-  if (invokes === true) report.errors.push("server reports VBoxManage invocation");
+  if (!allowMutating && readOnly === false) report.errors.push("server does not report readOnly");
+  if (!allowMutating && invokes === true) report.errors.push("server reports VBoxManage invocation");
   report.verdict = report.errors.length === 0 ? "pass" : "fail";
 } catch (error) {
   report.errors.push(String(error));
